@@ -1,5 +1,33 @@
-// CV. Bagasmandiri - Multi-Language Dictionary & i18n Engine
+// CV. Bagasmandiri - Multi-Language Dictionary, SVG Flags & Liquid Glass i18n Engine
 // Supported languages: id (Bahasa Indonesia), en (English), zh (简体中文), ja (日本語), ko (한국어)
+
+const BM_LANG_META = {
+    id: {
+        short: "ID",
+        native: "Indonesia",
+        flagSvg: `<svg viewBox="0 0 28 20" class="w-5 h-3.5 rounded-[3px] shadow-sm shrink-0 ring-1 ring-white/20" aria-hidden="true"><rect width="28" height="10" fill="#E11D2E"/><rect y="10" width="28" height="10" fill="#FFFFFF"/></svg>`
+    },
+    en: {
+        short: "EN",
+        native: "English",
+        flagSvg: `<svg viewBox="0 0 28 20" class="w-5 h-3.5 rounded-[3px] overflow-hidden shadow-sm shrink-0 ring-1 ring-white/20" aria-hidden="true"><rect width="28" height="20" fill="#012169"/><path d="M0 0L28 20M28 0L0 20" stroke="#FFFFFF" stroke-width="3.8"/><path d="M0 0L28 20M28 0L0 20" stroke="#C8102E" stroke-width="1.8"/><path d="M14 0V20M0 10H28" stroke="#FFFFFF" stroke-width="6"/><path d="M14 0V20M0 10H28" stroke="#C8102E" stroke-width="3.4"/></svg>`
+    },
+    zh: {
+        short: "中文",
+        native: "简体中文",
+        flagSvg: `<svg viewBox="0 0 28 20" class="w-5 h-3.5 rounded-[3px] shadow-sm shrink-0 ring-1 ring-white/20" aria-hidden="true"><rect width="28" height="20" fill="#DE2910"/><polygon points="5.5,2.6 6.4,5.3 9.2,5.3 6.9,7 7.8,9.7 5.5,8 3.2,9.7 4.1,7 1.8,5.3 4.6,5.3" fill="#FFDE00"/><circle cx="11.2" cy="2.6" r="0.85" fill="#FFDE00"/><circle cx="13" cy="4.6" r="0.85" fill="#FFDE00"/><circle cx="13" cy="7.2" r="0.85" fill="#FFDE00"/><circle cx="11.2" cy="9.2" r="0.85" fill="#FFDE00"/></svg>`
+    },
+    ja: {
+        short: "JP",
+        native: "日本語",
+        flagSvg: `<svg viewBox="0 0 28 20" class="w-5 h-3.5 rounded-[3px] shadow-sm shrink-0 ring-1 ring-white/20" aria-hidden="true"><rect width="28" height="20" fill="#FFFFFF"/><circle cx="14" cy="10" r="5.5" fill="#BC002D"/></svg>`
+    },
+    ko: {
+        short: "KR",
+        native: "한국어",
+        flagSvg: `<svg viewBox="0 0 28 20" class="w-5 h-3.5 rounded-[3px] shadow-sm shrink-0 ring-1 ring-white/20" aria-hidden="true"><rect width="28" height="20" fill="#FFFFFF"/><g transform="translate(14,10)"><path d="M-4.6,0 A4.6,4.6 0 0,1 4.6,0 A2.3,2.3 0 0,1 0,0 A2.3,2.3 0 0,0 -4.6,0 Z" fill="#CD2E3A"/><path d="M4.6,0 A4.6,4.6 0 0,1 -4.6,0 A2.3,2.3 0 0,1 0,0 A2.3,2.3 0 0,0 4.6,0 Z" fill="#0047A0"/></g><g stroke="#111827" stroke-width="1.15" stroke-linecap="butt"><line x1="4.2" y1="5.8" x2="7.4" y2="2.6"/><line x1="5.6" y1="7.2" x2="8.8" y2="4"/><line x1="20.6" y1="2.6" x2="23.8" y2="5.8"/><line x1="19.2" y1="4" x2="22.4" y2="7.2"/><line x1="4.2" y1="14.2" x2="7.4" y2="17.4"/><line x1="5.6" y1="12.8" x2="8.8" y2="16"/><line x1="20.6" y1="17.4" x2="23.8" y2="14.2"/><line x1="19.2" y1="16" x2="22.4" y2="12.8"/></g></svg>`
+    }
+};
 
 const BM_TRANSLATIONS = {
     id: {
@@ -771,6 +799,96 @@ function bmGetTranslation(key, lang = bmCurrentLang) {
     return dict[key] !== undefined ? dict[key] : (BM_TRANSLATIONS.id[key] || "");
 }
 
+function bmCloseAllLangMenus() {
+    document.querySelectorAll(".bm-lang-dropdown").forEach((wrap) => {
+        const menu = wrap.querySelector(".bm-lang-menu");
+        const btn = wrap.querySelector(".bm-lang-trigger");
+        const chev = wrap.querySelector(".bm-lang-chevron");
+        if (menu) menu.classList.remove("is-open");
+        if (btn) btn.setAttribute("aria-expanded", "false");
+        if (chev) chev.classList.remove("rotate-180");
+    });
+}
+
+function bmSyncLangDropdownUI(lang) {
+    const meta = BM_LANG_META[lang] || BM_LANG_META.id;
+
+    document.querySelectorAll(".bm-lang-dropdown").forEach((wrap) => {
+        const flagSlot = wrap.querySelector(".bm-lang-current-flag");
+        const codeSlot = wrap.querySelector(".bm-lang-current-code");
+        if (flagSlot) flagSlot.innerHTML = meta.flagSvg;
+        if (codeSlot) codeSlot.textContent = meta.short;
+
+        wrap.querySelectorAll(".bm-lang-option").forEach((optBtn) => {
+            const isActive = optBtn.getAttribute("data-lang") === lang;
+            optBtn.setAttribute("aria-selected", isActive ? "true" : "false");
+            optBtn.classList.toggle("is-active", isActive);
+            const checkIcon = optBtn.querySelector(".bm-lang-check");
+            if (checkIcon) checkIcon.classList.toggle("opacity-0", !isActive);
+        });
+    });
+}
+
+function bmBuildLangDropdowns() {
+    const langOrder = ["id", "en", "zh", "ja", "ko"];
+
+    document.querySelectorAll(".bm-lang-dropdown").forEach((wrap) => {
+        const menu = wrap.querySelector(".bm-lang-menu");
+        const trigger = wrap.querySelector(".bm-lang-trigger");
+        if (!menu || !trigger) return;
+
+        // Populate options with crisp SVG flags so flags display identically on Windows, macOS, Android & iOS
+        menu.innerHTML = langOrder.map((code) => {
+            const m = BM_LANG_META[code];
+            return `
+                <button type="button" role="option" data-lang="${code}" aria-selected="false"
+                    class="bm-lang-option w-full flex items-center justify-between gap-2.5 px-3 py-2 rounded-xl text-left text-xs font-medium text-white/90 hover:bg-white/15 transition-all duration-150">
+                    <span class="flex items-center gap-2.5 min-w-0">
+                        ${m.flagSvg}
+                        <span class="truncate">${m.native}</span>
+                    </span>
+                    <svg class="bm-lang-check w-3.5 h-3.5 text-brandOrange shrink-0 opacity-0 transition-opacity" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+                    </svg>
+                </button>
+            `;
+        }).join("");
+
+        trigger.addEventListener("click", (e) => {
+            e.stopPropagation();
+            const isOpen = menu.classList.contains("is-open");
+            bmCloseAllLangMenus();
+
+            // Close mobile nav drawer if open so menus never overlap
+            const mobileMenu = document.getElementById("mobile-menu");
+            if (mobileMenu && !mobileMenu.classList.contains("hidden")) {
+                mobileMenu.classList.add("hidden");
+            }
+
+            if (!isOpen) {
+                menu.classList.add("is-open");
+                trigger.setAttribute("aria-expanded", "true");
+                const chev = wrap.querySelector(".bm-lang-chevron");
+                if (chev) chev.classList.add("rotate-180");
+            }
+        });
+
+        menu.querySelectorAll(".bm-lang-option").forEach((optBtn) => {
+            optBtn.addEventListener("click", (e) => {
+                e.stopPropagation();
+                const chosenLang = optBtn.getAttribute("data-lang");
+                bmApplyLanguage(chosenLang);
+                bmCloseAllLangMenus();
+            });
+        });
+    });
+
+    document.addEventListener("click", () => bmCloseAllLangMenus());
+    document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") bmCloseAllLangMenus();
+    });
+}
+
 function bmApplyLanguage(lang) {
     if (!BM_TRANSLATIONS[lang]) lang = "id";
     bmCurrentLang = lang;
@@ -814,16 +932,16 @@ function bmApplyLanguage(lang) {
         }
     });
 
-    // Sync desktop & mobile language switchers
-    document.querySelectorAll(".bm-lang-switcher").forEach((selectEl) => {
-        if (selectEl.value !== lang) selectEl.value = lang;
-    });
+    // Sync custom Liquid Glass dropdowns (desktop & mobile)
+    bmSyncLangDropdownUI(lang);
 
     // Notify page scripts (e.g., live tracking card re-render)
     window.dispatchEvent(new CustomEvent("bmLanguageChanged", { detail: { lang } }));
 }
 
 function bmInitLanguage() {
+    bmBuildLangDropdowns();
+
     const params = new URLSearchParams(window.location.search);
     const urlLang = (params.get("lang") || "").toLowerCase();
     const savedLang = localStorage.getItem("bm_preferred_lang");
@@ -834,12 +952,6 @@ function bmInitLanguage() {
     } else if (savedLang && BM_TRANSLATIONS[savedLang]) {
         initialLang = savedLang;
     }
-
-    document.querySelectorAll(".bm-lang-switcher").forEach((selectEl) => {
-        selectEl.addEventListener("change", (e) => {
-            bmApplyLanguage(e.target.value);
-        });
-    });
 
     bmApplyLanguage(initialLang);
 }

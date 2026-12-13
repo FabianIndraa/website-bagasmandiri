@@ -31,8 +31,12 @@
         }
     </script>
 
-    <!-- CJK Typography & Multi-Language Layout Adjustments -->
+    <!-- CJK Typography, Anti-Overflow & Apple Liquid Glass System -->
     <style>
+        html, body {
+            max-width: 100%;
+            overflow-x: clip;
+        }
         body {
             font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
         }
@@ -50,30 +54,181 @@
             line-height: 1.7;
             word-break: keep-all;
         }
-        .bm-lang-switcher option {
-            background-color: #0A2540;
+
+        /* ===== Apple Liquid Glass UI System ===== */
+        .liquid-glass-nav {
+            background: linear-gradient(180deg, rgba(10, 37, 64, 0.88) 0%, rgba(10, 37, 64, 0.78) 100%);
+            -webkit-backdrop-filter: blur(22px) saturate(185%);
+            backdrop-filter: blur(22px) saturate(185%);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+            box-shadow: 0 8px 30px rgba(3, 12, 26, 0.24), inset 0 -1px 0 rgba(255, 255, 255, 0.06);
+        }
+
+        .liquid-btn {
+            position: relative;
+            overflow: hidden;
+            -webkit-backdrop-filter: blur(18px) saturate(190%);
+            backdrop-filter: blur(18px) saturate(190%);
+            transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+                        box-shadow 240ms cubic-bezier(0.22, 1, 0.36, 1),
+                        background 240ms ease,
+                        border-color 240ms ease;
+        }
+        .liquid-btn::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.36) 0%, rgba(255, 255, 255, 0.06) 44%, rgba(255, 255, 255, 0) 100%);
+            pointer-events: none;
+        }
+        .liquid-btn::after {
+            content: "";
+            position: absolute;
+            top: -40%;
+            left: -65%;
+            width: 45%;
+            height: 180%;
+            background: linear-gradient(105deg, transparent 0%, rgba(255, 255, 255, 0.35) 50%, transparent 100%);
+            transform: skewX(-20deg);
+            transition: left 550ms cubic-bezier(0.22, 1, 0.36, 1);
+            pointer-events: none;
+        }
+        .liquid-btn:hover::after {
+            left: 125%;
+        }
+        .liquid-btn:hover {
+            transform: translateY(-1.5px);
+        }
+        .liquid-btn:active {
+            transform: scale(0.975) translateY(0);
+        }
+
+        /* Tinted Brand Orange Liquid Glass (Primary CTA) */
+        .liquid-glass-primary {
+            background: linear-gradient(135deg, rgba(235, 134, 106, 0.9) 0%, rgba(224, 122, 95, 0.78) 55%, rgba(206, 94, 65, 0.88) 100%);
+            border: 1px solid rgba(255, 224, 212, 0.5);
+            box-shadow: 0 10px 26px -6px rgba(224, 122, 95, 0.55),
+                        inset 0 1px 1px rgba(255, 255, 255, 0.62),
+                        inset 0 -1px 2px rgba(130, 38, 16, 0.28);
             color: #ffffff;
+        }
+        .liquid-glass-primary:hover {
+            background: linear-gradient(135deg, rgba(242, 144, 116, 0.96) 0%, rgba(229, 127, 99, 0.86) 55%, rgba(214, 98, 68, 0.94) 100%);
+            box-shadow: 0 14px 32px -6px rgba(224, 122, 95, 0.68),
+                        inset 0 1px 1.5px rgba(255, 255, 255, 0.72),
+                        inset 0 -1px 2px rgba(130, 38, 16, 0.25);
+        }
+
+        /* Clear Frosted Liquid Glass (On Dark Backgrounds: Hero, Navbar, Contact) */
+        .liquid-glass-clear {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0.08) 52%, rgba(255, 255, 255, 0.14) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.34);
+            box-shadow: 0 8px 24px -8px rgba(2, 10, 24, 0.45),
+                        inset 0 1px 1px rgba(255, 255, 255, 0.5),
+                        inset 0 -1px 1px rgba(255, 255, 255, 0.1);
+            color: #ffffff;
+        }
+        .liquid-glass-clear:hover {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0.14) 52%, rgba(255, 255, 255, 0.22) 100%);
+            border-color: rgba(255, 255, 255, 0.5);
+            box-shadow: 0 12px 28px -8px rgba(2, 10, 24, 0.55),
+                        inset 0 1px 1.5px rgba(255, 255, 255, 0.65),
+                        inset 0 -1px 1px rgba(255, 255, 255, 0.15);
+        }
+
+        /* Deep Navy Liquid Glass (Buttons on Light Backgrounds) */
+        .liquid-glass-navy {
+            background: linear-gradient(135deg, rgba(20, 56, 94, 0.92) 0%, rgba(10, 37, 64, 0.84) 55%, rgba(7, 27, 48, 0.94) 100%);
+            border: 1px solid rgba(162, 198, 236, 0.42);
+            box-shadow: 0 10px 24px -8px rgba(10, 37, 64, 0.55),
+                        inset 0 1px 1px rgba(255, 255, 255, 0.45),
+                        inset 0 -1px 2px rgba(0, 0, 0, 0.35);
+            color: #ffffff;
+        }
+        .liquid-glass-navy:hover {
+            background: linear-gradient(135deg, rgba(28, 70, 114, 0.96) 0%, rgba(14, 47, 82, 0.9) 55%, rgba(10, 37, 64, 0.96) 100%);
+            box-shadow: 0 14px 28px -8px rgba(10, 37, 64, 0.65),
+                        inset 0 1px 1.5px rgba(255, 255, 255, 0.55);
+        }
+
+        /* Emerald Liquid Glass (Floating WhatsApp Pill) */
+        .liquid-glass-wa {
+            background: linear-gradient(135deg, rgba(37, 211, 102, 0.9) 0%, rgba(22, 163, 74, 0.82) 100%);
+            border: 1px solid rgba(187, 247, 208, 0.58);
+            box-shadow: 0 12px 28px -6px rgba(22, 163, 74, 0.58),
+                        inset 0 1px 1.5px rgba(255, 255, 255, 0.62),
+                        inset 0 -1px 2px rgba(6, 78, 59, 0.32);
+            color: #ffffff;
+        }
+        .liquid-glass-wa:hover {
+            background: linear-gradient(135deg, rgba(42, 222, 108, 0.96) 0%, rgba(21, 178, 80, 0.9) 100%);
+            box-shadow: 0 16px 32px -6px rgba(22, 163, 74, 0.72),
+                        inset 0 1px 2px rgba(255, 255, 255, 0.75);
+        }
+
+        /* Liquid Glass Pill Badge */
+        .liquid-glass-badge {
+            background: linear-gradient(135deg, rgba(224, 122, 95, 0.24) 0%, rgba(255, 255, 255, 0.08) 100%);
+            -webkit-backdrop-filter: blur(14px) saturate(170%);
+            backdrop-filter: blur(14px) saturate(170%);
+            border: 1px solid rgba(255, 192, 173, 0.32);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28);
+        }
+
+        /* Liquid Glass Floating Language Menu */
+        .bm-lang-menu {
+            background: linear-gradient(160deg, rgba(14, 42, 72, 0.88) 0%, rgba(8, 25, 45, 0.92) 100%);
+            -webkit-backdrop-filter: blur(26px) saturate(200%);
+            backdrop-filter: blur(26px) saturate(200%);
+            border: 1px solid rgba(255, 255, 255, 0.26);
+            box-shadow: 0 20px 44px -10px rgba(2, 10, 24, 0.68),
+                        inset 0 1px 1px rgba(255, 255, 255, 0.38);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-6px) scale(0.96);
+            transform-origin: top right;
+            transition: opacity 180ms ease, transform 220ms cubic-bezier(0.22, 1, 0.36, 1), visibility 180ms;
+        }
+        .bm-lang-menu.is-open {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0) scale(1);
+        }
+        .bm-lang-option.is-active {
+            background: rgba(255, 255, 255, 0.16);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24);
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        /* Mobile Drawer Liquid Glass */
+        .liquid-glass-drawer {
+            background: linear-gradient(180deg, rgba(10, 37, 64, 0.94) 0%, rgba(7, 25, 44, 0.96) 100%);
+            -webkit-backdrop-filter: blur(24px) saturate(185%);
+            backdrop-filter: blur(24px) saturate(185%);
         }
     </style>
 </head>
 <body class="bg-gray-50 text-gray-800 font-sans antialiased selection:bg-brandOrange selection:text-white relative">
 
     <!-- NAVIGATION BAR -->
-    <nav class="bg-brandBlue text-white sticky top-0 z-50 shadow-md">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between h-20 gap-3">
-                <div class="flex items-center shrink-0">
-                    <a href="#home" class="flex items-center space-x-3">
-                        <img src="images/logo.jpeg" alt="Logo CV. Bagasmandiri" class="h-12 w-auto object-contain rounded-md bg-white p-1">
-                        <div>
-                            <span class="font-bold text-base sm:text-lg block tracking-wide leading-tight">CV. BAGASMANDIRI</span>
-                            <span data-i18n="nav_subtitle" class="text-[11px] sm:text-xs text-gray-300 block tracking-wider">LOGISTIK &amp; TRUCKING</span>
+    <nav class="liquid-glass-nav text-white sticky top-0 z-50 w-full">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20 gap-2">
+                <!-- Brand Logo & Name -->
+                <div class="flex items-center min-w-0">
+                    <a href="#home" class="flex items-center space-x-2 sm:space-x-3 min-w-0">
+                        <img src="images/logo.jpeg" alt="Logo CV. Bagasmandiri" class="h-9 sm:h-12 w-auto object-contain rounded-lg bg-white p-0.5 sm:p-1 shrink-0 shadow-sm">
+                        <div class="min-w-0">
+                            <span class="font-bold text-sm sm:text-lg block tracking-wide leading-tight truncate">CV. BAGASMANDIRI</span>
+                            <span data-i18n="nav_subtitle" class="text-[10px] sm:text-xs text-gray-300 block tracking-wider truncate">LOGISTIK &amp; TRUCKING</span>
                         </div>
                     </a>
                 </div>
 
-                <!-- Desktop Menu + Language Switcher -->
-                <div class="hidden lg:flex items-center space-x-5 font-medium text-sm">
+                <!-- Desktop Menu + Liquid Glass Language Switcher -->
+                <div class="hidden lg:flex items-center space-x-5 font-medium text-sm shrink-0">
                     <a href="#home" data-i18n="nav_home" class="hover:text-brandOrange transition whitespace-nowrap">Home</a>
                     <a href="#tentang" data-i18n="nav_about" class="hover:text-brandOrange transition whitespace-nowrap">Tentang Kami</a>
                     <a href="#keunggulan" data-i18n="nav_advantages" class="hover:text-brandOrange transition whitespace-nowrap">Keunggulan</a>
@@ -83,31 +238,36 @@
                     <a href="#rfq" data-i18n="nav_rfq" class="hover:text-brandOrange transition whitespace-nowrap">Minta Penawaran</a>
                     <a href="#kontak" data-i18n="nav_contact" class="hover:text-brandOrange transition whitespace-nowrap">Kontak</a>
 
-                    <!-- Desktop Language Switcher -->
-                    <div class="relative flex items-center pl-2 border-l border-white/15">
-                        <label for="lang-switcher-desktop" class="sr-only">Pilih Bahasa / Select Language</label>
-                        <select id="lang-switcher-desktop" aria-label="Language selector" class="bm-lang-switcher bg-white/10 hover:bg-white/15 text-white text-xs font-semibold pl-2.5 pr-7 py-1.5 rounded-lg border border-white/20 focus:outline-none focus:ring-2 focus:ring-brandOrange cursor-pointer transition">
-                            <option value="id">🇮🇩 ID</option>
-                            <option value="en">🇬🇧 EN</option>
-                            <option value="zh">🇨🇳 中文</option>
-                            <option value="ja">🇯🇵 日本語</option>
-                            <option value="ko">🇰🇷 한국어</option>
-                        </select>
+                    <!-- Desktop Custom SVG Flag Liquid Glass Language Switcher -->
+                    <div class="bm-lang-dropdown relative pl-2 border-l border-white/15">
+                        <button type="button" aria-label="Select Language" aria-haspopup="listbox" aria-expanded="false"
+                            class="bm-lang-trigger liquid-btn liquid-glass-clear flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold cursor-pointer">
+                            <span class="bm-lang-current-flag flex items-center"></span>
+                            <span class="bm-lang-current-code tracking-wide">ID</span>
+                            <svg class="bm-lang-chevron w-3.5 h-3.5 text-white/80 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+                            </svg>
+                        </button>
+                        <div role="listbox" class="bm-lang-menu absolute right-0 mt-2.5 w-44 p-1.5 rounded-2xl z-50 space-y-0.5"></div>
                     </div>
                 </div>
 
-                <!-- Mobile Controls: Compact Language Switcher + Hamburger Button -->
-                <div class="lg:hidden flex items-center space-x-2">
-                    <label for="lang-switcher-mobile" class="sr-only">Pilih Bahasa / Select Language</label>
-                    <select id="lang-switcher-mobile" aria-label="Language selector" class="bm-lang-switcher bg-white/10 text-white text-xs font-semibold px-2 py-1.5 rounded-lg border border-white/20 focus:outline-none focus:ring-2 focus:ring-brandOrange cursor-pointer">
-                        <option value="id">🇮🇩 ID</option>
-                        <option value="en">🇬🇧 EN</option>
-                        <option value="zh">🇨🇳 中文</option>
-                        <option value="ja">🇯🇵 日本語</option>
-                        <option value="ko">🇰🇷 한국어</option>
-                    </select>
-                    <button id="mobile-menu-btn" aria-label="Toggle navigation menu" class="p-2 rounded-lg text-gray-300 hover:text-white hover:bg-white/10 focus:outline-none">
-                        <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <!-- Mobile Controls: Compact Liquid Glass Language Switcher + Hamburger Button -->
+                <div class="lg:hidden flex items-center space-x-1.5 shrink-0">
+                    <div class="bm-lang-dropdown relative">
+                        <button type="button" aria-label="Select Language" aria-haspopup="listbox" aria-expanded="false"
+                            class="bm-lang-trigger liquid-btn liquid-glass-clear flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-[11px] font-semibold cursor-pointer">
+                            <span class="bm-lang-current-flag flex items-center"></span>
+                            <span class="bm-lang-current-code tracking-wide">ID</span>
+                            <svg class="bm-lang-chevron w-3 h-3 text-white/80 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+                            </svg>
+                        </button>
+                        <div role="listbox" class="bm-lang-menu absolute right-0 mt-2.5 w-44 p-1.5 rounded-2xl z-50 space-y-0.5"></div>
+                    </div>
+
+                    <button id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" class="liquid-btn liquid-glass-clear p-2 rounded-full text-white focus:outline-none">
+                        <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
                         </svg>
                     </button>
@@ -116,38 +276,38 @@
         </div>
 
         <!-- Mobile Menu Dropdown -->
-        <div id="mobile-menu" class="hidden lg:hidden bg-brandBlue border-t border-white/10 px-4 pt-3 pb-5 space-y-2 text-sm font-medium">
-            <a href="#home" data-i18n="nav_home" class="block py-2 hover:text-brandOrange transition mobile-nav-link">Home</a>
-            <a href="#tentang" data-i18n="nav_about" class="block py-2 hover:text-brandOrange transition mobile-nav-link">Tentang Kami</a>
-            <a href="#keunggulan" data-i18n="nav_advantages" class="block py-2 hover:text-brandOrange transition mobile-nav-link">Keunggulan</a>
-            <a href="#armada" data-i18n="nav_fleet" class="block py-2 hover:text-brandOrange transition mobile-nav-link">Armada</a>
-            <a href="#tracking" data-i18n="nav_tracking_mobile" class="block py-2 hover:text-brandOrange transition mobile-nav-link">Cek Status Resi</a>
-            <a href="#testimoni" data-i18n="nav_testimonials_mobile" class="block py-2 hover:text-brandOrange transition mobile-nav-link">Testimoni Klien</a>
-            <a href="#rfq" data-i18n="nav_rfq" class="block py-2 hover:text-brandOrange transition mobile-nav-link">Minta Penawaran</a>
-            <a href="#kontak" data-i18n="nav_contact" class="block py-2 hover:text-brandOrange transition mobile-nav-link">Kontak</a>
+        <div id="mobile-menu" class="hidden lg:hidden liquid-glass-drawer border-t border-white/15 px-4 pt-3 pb-5 space-y-1.5 text-sm font-medium">
+            <a href="#home" data-i18n="nav_home" class="block py-2 px-3 rounded-xl hover:bg-white/10 hover:text-brandOrange transition mobile-nav-link">Home</a>
+            <a href="#tentang" data-i18n="nav_about" class="block py-2 px-3 rounded-xl hover:bg-white/10 hover:text-brandOrange transition mobile-nav-link">Tentang Kami</a>
+            <a href="#keunggulan" data-i18n="nav_advantages" class="block py-2 px-3 rounded-xl hover:bg-white/10 hover:text-brandOrange transition mobile-nav-link">Keunggulan</a>
+            <a href="#armada" data-i18n="nav_fleet" class="block py-2 px-3 rounded-xl hover:bg-white/10 hover:text-brandOrange transition mobile-nav-link">Armada</a>
+            <a href="#tracking" data-i18n="nav_tracking_mobile" class="block py-2 px-3 rounded-xl hover:bg-white/10 hover:text-brandOrange transition mobile-nav-link">Cek Status Resi</a>
+            <a href="#testimoni" data-i18n="nav_testimonials_mobile" class="block py-2 px-3 rounded-xl hover:bg-white/10 hover:text-brandOrange transition mobile-nav-link">Testimoni Klien</a>
+            <a href="#rfq" data-i18n="nav_rfq" class="block py-2 px-3 rounded-xl hover:bg-white/10 hover:text-brandOrange transition mobile-nav-link">Minta Penawaran</a>
+            <a href="#kontak" data-i18n="nav_contact" class="block py-2 px-3 rounded-xl hover:bg-white/10 hover:text-brandOrange transition mobile-nav-link">Kontak</a>
         </div>
     </nav>
 
     <!-- HERO SECTION -->
-    <section id="home" class="relative bg-brandBlue text-white py-24 md:py-32 overflow-hidden">
+    <section id="home" class="relative bg-brandBlue text-white py-20 sm:py-24 md:py-32 overflow-hidden">
         <div class="absolute inset-0 opacity-15 bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&q=80&w=1200');"></div>
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             <div class="max-w-3xl">
-                <span data-i18n="hero_badge" class="text-brandOrange font-bold tracking-wider uppercase bg-orange-500/10 px-3.5 py-1.5 rounded-full text-xs sm:text-sm inline-block mb-4">Spesialis Jasa Pengiriman Logistik &amp; Trucking</span>
-                <h1 data-i18n="hero_title" class="text-4xl sm:text-5xl md:text-6xl font-extrabold my-4 leading-tight">
+                <span data-i18n="hero_badge" class="liquid-glass-badge text-brandOrange font-bold tracking-wider uppercase px-4 py-1.5 rounded-full text-xs sm:text-sm inline-block mb-4">Spesialis Jasa Pengiriman Logistik &amp; Trucking</span>
+                <h1 data-i18n="hero_title" class="text-3xl sm:text-5xl md:text-6xl font-extrabold my-4 leading-tight">
                     Solusi Transportasi &amp; Rantai Pasok Industri Andal
                 </h1>
                 <p data-i18n="hero_desc" class="text-base sm:text-lg text-gray-300 mb-8 leading-relaxed">
                     Berdiri sejak tahun 2015, CV. Bagasmandiri menghadirkan solusi logistik regional yang aman, efisien, dan tepat waktu untuk berbagai industri manufaktur dan otomotif terkemuka.
                 </p>
-                <div class="flex flex-wrap gap-4 items-center">
-                    <a href="https://wa.me/6281211345055?text=Halo%20CV.%20Bagasmandiri,%20saya%20ingin%20berkonsultasi%20mengenai%20kebutuhan%20jasa%20logistik%20dan%20trucking." data-i18n-wa="wa_msg_hero" target="_blank" rel="noopener noreferrer" class="bg-brandOrange hover:bg-orange-600 text-white font-bold px-7 py-3.5 rounded-xl shadow-lg transition duration-200 flex items-center space-x-2">
+                <div class="flex flex-wrap gap-3.5 items-center">
+                    <a href="https://wa.me/6281211345055?text=Halo%20CV.%20Bagasmandiri,%20saya%20ingin%20berkonsultasi%20mengenai%20kebutuhan%20jasa%20logistik%20dan%20trucking." data-i18n-wa="wa_msg_hero" target="_blank" rel="noopener noreferrer" class="liquid-btn liquid-glass-primary font-bold px-7 py-3.5 rounded-full flex items-center space-x-2 text-sm sm:text-base">
                         <span data-i18n="hero_cta_wa">Hubungi via WhatsApp</span>
                     </a>
-                    <a href="#rfq" data-i18n="hero_cta_rfq" class="bg-white/10 hover:bg-white/20 border border-white/20 text-white font-semibold px-6 py-3.5 rounded-xl transition duration-200">
+                    <a href="#rfq" data-i18n="hero_cta_rfq" class="liquid-btn liquid-glass-clear font-semibold px-6 py-3.5 rounded-full text-sm sm:text-base">
                         Minta Estimasi Tarif
                     </a>
-                    <a href="images/compro-bagasmandiri.pdf" download="Company-Profile-CV-Bagasmandiri.pdf" target="_blank" class="bg-white/5 hover:bg-white/15 border border-white/25 hover:border-brandOrange text-white font-medium px-5 py-3.5 rounded-xl shadow-sm transition duration-200 flex items-center space-x-2 text-sm group">
+                    <a href="images/compro-bagasmandiri.pdf" download="Company-Profile-CV-Bagasmandiri.pdf" target="_blank" class="liquid-btn liquid-glass-clear font-medium px-5 py-3.5 rounded-full flex items-center space-x-2 text-sm group">
                         <svg class="w-4 h-4 text-brandOrange group-hover:scale-110 transition duration-200 fill-current shrink-0" viewBox="0 0 20 20">
                             <path fill-rule="evenodd" d="M6 2a2 2 0 00-2 2v12a2 2 0 002 2h8a2 2 0 002-2V7.414A2 2 0 0015.414 6L12 2.586A2 2 0 0010.586 2H6zm5 2l3 3h-3V4zm-4 7a1 1 0 011-1h4a1 1 0 110 2H8a1 1 0 01-1-1zm1 3a1 1 0 100 2h4a1 1 0 100-2H8z" clip-rule="evenodd"/>
                         </svg>
@@ -159,26 +319,28 @@
     </section>
 
     <!-- METRIK STATISTIK PENCAPAIAN OPERASIONAL -->
-    <section class="bg-white py-10 border-b border-gray-200 shadow-sm relative z-20 -mt-6 max-w-6xl mx-auto rounded-2xl">
-        <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center divide-y md:divide-y-0 md:divide-x divide-gray-200">
-            <div class="px-4">
-                <span class="text-3xl md:text-4xl font-extrabold text-brandBlue block">10+</span>
-                <span data-i18n="stat_exp_label" class="text-xs uppercase tracking-wider text-gray-500 font-medium">Tahun Pengalaman Logistik</span>
+    <div class="px-4 sm:px-6 lg:px-8 relative z-20 -mt-6">
+        <section class="bg-white py-8 sm:py-10 border border-gray-200/80 shadow-md max-w-6xl mx-auto rounded-2xl">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center divide-y md:divide-y-0 md:divide-x divide-gray-200">
+                <div class="px-3 sm:px-4">
+                    <span class="text-3xl md:text-4xl font-extrabold text-brandBlue block">10+</span>
+                    <span data-i18n="stat_exp_label" class="text-xs uppercase tracking-wider text-gray-500 font-medium">Tahun Pengalaman Logistik</span>
+                </div>
+                <div class="px-3 sm:px-4 pt-4 md:pt-0">
+                    <span class="text-3xl md:text-4xl font-extrabold text-brandOrange block">99.5%</span>
+                    <span data-i18n="stat_ontime_label" class="text-xs uppercase tracking-wider text-gray-500 font-medium">Ketepatan Waktu (On-Time JIT)</span>
+                </div>
+                <div class="px-3 sm:px-4 pt-4 md:pt-0">
+                    <span class="text-3xl md:text-4xl font-extrabold text-brandBlue block">100%</span>
+                    <span data-i18n="stat_kir_label" class="text-xs uppercase tracking-wider text-gray-500 font-medium">Armada Lulus Uji KIR</span>
+                </div>
+                <div class="px-3 sm:px-4 pt-4 md:pt-0">
+                    <span data-i18n="stat_incident_val" class="text-3xl md:text-4xl font-extrabold text-brandOrange block">Zero</span>
+                    <span data-i18n="stat_incident_label" class="text-xs uppercase tracking-wider text-gray-500 font-medium">Major Incident Record</span>
+                </div>
             </div>
-            <div class="px-4 pt-4 md:pt-0">
-                <span class="text-3xl md:text-4xl font-extrabold text-brandOrange block">99.5%</span>
-                <span data-i18n="stat_ontime_label" class="text-xs uppercase tracking-wider text-gray-500 font-medium">Ketepatan Waktu (On-Time JIT)</span>
-            </div>
-            <div class="px-4 pt-4 md:pt-0">
-                <span class="text-3xl md:text-4xl font-extrabold text-brandBlue block">100%</span>
-                <span data-i18n="stat_kir_label" class="text-xs uppercase tracking-wider text-gray-500 font-medium">Armada Lulus Uji KIR</span>
-            </div>
-            <div class="px-4 pt-4 md:pt-0">
-                <span data-i18n="stat_incident_val" class="text-3xl md:text-4xl font-extrabold text-brandOrange block">Zero</span>
-                <span data-i18n="stat_incident_label" class="text-xs uppercase tracking-wider text-gray-500 font-medium">Major Incident Record</span>
-            </div>
-        </div>
-    </section>
+        </section>
+    </div>
 
     <!-- TENTANG KAMI, VISI, & MISI -->
     <section id="tentang" class="py-20 bg-white">
@@ -393,8 +555,8 @@
             <p data-i18n="track_desc" class="text-gray-600 text-sm max-w-xl mx-auto mb-6">Masukkan nomor Surat Jalan atau nomor referensi DO pengiriman Anda untuk pengecekan cepat status unit operasional di rute.</p>
 
             <form id="tracking-form" class="flex flex-col sm:flex-row gap-3 max-w-lg mx-auto">
-                <input type="text" id="tracking-input" required data-i18n-placeholder="track_placeholder" placeholder="Contoh: BM-2026-089 atau 80154" class="flex-1 text-sm px-4 py-3 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-brandOrange">
-                <button type="submit" data-i18n="track_btn" class="bg-brandBlue hover:bg-slate-800 text-white font-bold px-6 py-3 rounded-xl text-sm transition whitespace-nowrap">
+                <input type="text" id="tracking-input" required data-i18n-placeholder="track_placeholder" placeholder="Contoh: BM-2026-089 atau 80154" class="flex-1 text-sm px-4 py-3 rounded-full border border-gray-300 focus:outline-none focus:ring-2 focus:ring-brandOrange">
+                <button type="submit" data-i18n="track_btn" class="liquid-btn liquid-glass-navy font-bold px-7 py-3 rounded-full text-sm whitespace-nowrap">
                     Lacak Status
                 </button>
             </form>
@@ -480,11 +642,11 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                         <label for="rfq-name" data-i18n="rfq_name_label" class="block text-xs font-semibold text-gray-700 mb-1">Nama Perusahaan / PIC *</label>
-                        <input type="text" id="rfq-name" required data-i18n-placeholder="rfq_name_ph" placeholder="PT / Bpk. ..." class="w-full text-sm px-3.5 py-2.5 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-brandOrange">
+                        <input type="text" id="rfq-name" required data-i18n-placeholder="rfq_name_ph" placeholder="PT / Bpk. ..." class="w-full text-sm px-3.5 py-2.5 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-brandOrange">
                     </div>
                     <div>
                         <label for="rfq-armada" data-i18n="rfq_fleet_label" class="block text-xs font-semibold text-gray-700 mb-1">Pilihan Unit Armada *</label>
-                        <select id="rfq-armada" class="w-full text-sm px-3.5 py-2.5 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-brandOrange bg-white">
+                        <select id="rfq-armada" class="w-full text-sm px-3.5 py-2.5 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-brandOrange bg-white">
                             <option value="CDD Long Wingbox" data-i18n="rfq_opt_1">Truck CDD Long Wingbox</option>
                             <option value="Engkel Box" data-i18n="rfq_opt_2">Engkel Box</option>
                             <option value="Pickup Box / Blindvan" data-i18n="rfq_opt_3">Pickup Box &amp; Blindvan</option>
@@ -496,20 +658,20 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                         <label for="rfq-origin" data-i18n="rfq_origin_label" class="block text-xs font-semibold text-gray-700 mb-1">Titik Asal Muat (Origin) *</label>
-                        <input type="text" id="rfq-origin" required data-i18n-placeholder="rfq_origin_ph" placeholder="Contoh: Kawasan MM2100 Cikarang" class="w-full text-sm px-3.5 py-2.5 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-brandOrange">
+                        <input type="text" id="rfq-origin" required data-i18n-placeholder="rfq_origin_ph" placeholder="Contoh: Kawasan MM2100 Cikarang" class="w-full text-sm px-3.5 py-2.5 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-brandOrange">
                     </div>
                     <div>
                         <label for="rfq-destination" data-i18n="rfq_dest_label" class="block text-xs font-semibold text-gray-700 mb-1">Titik Tujuan Bongkar (Destination) *</label>
-                        <input type="text" id="rfq-destination" required data-i18n-placeholder="rfq_dest_ph" placeholder="Contoh: KIIC Karawang Barat" class="w-full text-sm px-3.5 py-2.5 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-brandOrange">
+                        <input type="text" id="rfq-destination" required data-i18n-placeholder="rfq_dest_ph" placeholder="Contoh: KIIC Karawang Barat" class="w-full text-sm px-3.5 py-2.5 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-brandOrange">
                     </div>
                 </div>
 
                 <div>
                     <label for="rfq-notes" data-i18n="rfq_notes_label" class="block text-xs font-semibold text-gray-700 mb-1">Keterangan Tambahan / Jenis Muatan</label>
-                    <textarea id="rfq-notes" rows="2" data-i18n-placeholder="rfq_notes_ph" placeholder="Contoh: Muatan sparepart otomotif palet, estimasi 2 ritase/minggu" class="w-full text-sm px-3.5 py-2.5 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-brandOrange"></textarea>
+                    <textarea id="rfq-notes" rows="2" data-i18n-placeholder="rfq_notes_ph" placeholder="Contoh: Muatan sparepart otomotif palet, estimasi 2 ritase/minggu" class="w-full text-sm px-3.5 py-2.5 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-brandOrange"></textarea>
                 </div>
 
-                <button type="submit" id="rfq-submit-btn" class="w-full bg-brandOrange hover:bg-orange-600 text-white font-bold py-3.5 rounded-lg shadow-md transition duration-200 text-sm flex items-center justify-center space-x-2">
+                <button type="submit" id="rfq-submit-btn" class="liquid-btn liquid-glass-primary w-full font-bold py-3.5 rounded-full text-sm flex items-center justify-center space-x-2">
                     <span data-i18n="rfq_submit_btn">Kirim Permintaan Tarif via WhatsApp</span>
                 </button>
             </form>
@@ -552,7 +714,7 @@
     <!-- KONTAK SECTION -->
     <section id="kontak" class="py-20 bg-white">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="bg-brandBlue text-white rounded-3xl p-8 md:p-12 shadow-xl grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+            <div class="bg-brandBlue text-white rounded-3xl p-6 sm:p-8 md:p-12 shadow-xl grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
                 <div>
                     <h2 data-i18n="contact_title" class="text-3xl font-bold mb-4">Mulai Kerja Sama Dengan Kami</h2>
                     <p data-i18n="contact_desc" class="text-gray-300 mb-8">Butuh penawaran harga kontrak pengiriman atau informasi ketersediaan rute? Hubungi tim admin &amp; operasional kami.</p>
@@ -579,7 +741,7 @@
                             <span class="text-brandOrange text-xl">📧</span>
                             <div>
                                 <h4 data-i18n="contact_email_label" class="font-bold">Email Resmi</h4>
-                                <a href="mailto:bagasmandiri39@gmail.com" class="text-gray-300 hover:text-white transition">bagasmandiri39@gmail.com</a>
+                                <a href="mailto:bagasmandiri39@gmail.com" class="text-gray-300 hover:text-white transition break-all">bagasmandiri39@gmail.com</a>
                             </div>
                         </div>
                         <div class="flex items-start space-x-4">
@@ -592,7 +754,7 @@
                     </div>
                 </div>
 
-                <div class="flex flex-col items-stretch justify-center bg-white/5 p-6 rounded-2xl border border-white/10">
+                <div class="flex flex-col items-stretch justify-center bg-white/5 p-5 sm:p-6 rounded-2xl border border-white/10">
                     <!-- Google Maps Embed -->
                     <iframe 
                         src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d495.66615601643116!2d107.1373699977994!3d-6.351402332062754!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e699a37944d006d%3A0xf5002d0a3f092a50!2sCv.Bagas%20mandiri!5e0!3m2!1sid!2sid!4v1784084039471!5m2!1sid!2sid" 
@@ -614,11 +776,11 @@
                         <span data-i18n="contact_review_badge" class="text-gray-300 text-right">Ulasan Google Bisnis Terverifikasi</span>
                     </div>
 
-                    <a href="https://maps.google.com/?q=Cv.Bagas+mandiri+Lippo+Cikarang" target="_blank" rel="noopener noreferrer" data-i18n="contact_maps_btn" class="block text-center text-xs bg-white/10 hover:bg-white/20 text-white py-2 rounded-lg mb-4 transition font-medium tracking-wide">
+                    <a href="https://maps.google.com/?q=Cv.Bagas+mandiri+Lippo+Cikarang" target="_blank" rel="noopener noreferrer" data-i18n="contact_maps_btn" class="liquid-btn liquid-glass-clear block text-center text-xs py-2.5 rounded-full mb-4 font-medium tracking-wide">
                         📍 Buka Rute di Google Maps
                     </a>
 
-                    <a href="https://wa.me/6281211345055?text=Halo%20CV.%20Bagasmandiri,%20saya%20tertarik%20untuk%20bekerja%20sama%20terkait%20layanan%20logistik." data-i18n-wa="wa_msg_contact" target="_blank" rel="noopener noreferrer" data-i18n="contact_wa_btn" class="w-full text-center bg-brandOrange hover:bg-orange-600 text-white font-bold py-4 px-6 rounded-xl shadow-lg transition duration-200">
+                    <a href="https://wa.me/6281211345055?text=Halo%20CV.%20Bagasmandiri,%20saya%20tertarik%20untuk%20bekerja%20sama%20terkait%20layanan%20logistik." data-i18n-wa="wa_msg_contact" target="_blank" rel="noopener noreferrer" data-i18n="contact_wa_btn" class="liquid-btn liquid-glass-primary w-full text-center font-bold py-4 px-6 rounded-full text-sm sm:text-base">
                         Hubungi via WhatsApp (Fast Response)
                     </a>
                 </div>
@@ -634,8 +796,8 @@
     </footer>
 
     <!-- FLOATING WHATSAPP BUTTON -->
-    <aside aria-label="Kontak Cepat WhatsApp" class="fixed bottom-6 right-6 z-50">
-        <a href="https://wa.me/6281211345055?text=Halo%20CV.%20Bagasmandiri,%20saya%20ingin%20tanya%20jadwal%20dan%20ketersediaan%20armada." data-i18n-wa="wa_msg_float" target="_blank" rel="noopener noreferrer" class="flex items-center space-x-2 bg-green-500 hover:bg-green-600 text-white px-4 py-3 rounded-full shadow-2xl transition duration-300 transform hover:scale-105">
+    <aside aria-label="Kontak Cepat WhatsApp" class="fixed bottom-5 right-4 sm:bottom-6 sm:right-6 z-40">
+        <a href="https://wa.me/6281211345055?text=Halo%20CV.%20Bagasmandiri,%20saya%20ingin%20tanya%20jadwal%20dan%20ketersediaan%20armada." data-i18n-wa="wa_msg_float" target="_blank" rel="noopener noreferrer" class="liquid-btn liquid-glass-wa flex items-center space-x-2 px-4 py-3 rounded-full">
             <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24">
                 <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.312.045-.694.072-2.123-.521-1.636-.677-2.735-2.316-2.822-2.428-.088-.113-.679-.904-.679-1.726 0-.821.431-1.226.584-1.391.154-.165.337-.206.449-.206.113 0 .225.001.324.006.104.005.244-.039.382.293.144.343.488 1.192.531 1.28.043.088.072.19.014.305-.058.114-.088.187-.174.29-.088.102-.185.228-.264.307-.089.088-.182.185-.078.363.104.178.463.765.994 1.238.683.609 1.259.798 1.437.886.178.088.283.074.389-.047.106-.122.454-.528.576-.708.121-.18.243-.15.405-.089.163.061 1.033.487 1.21.576.178.088.297.132.341.206.044.074.044.431-.1 1.036z"/>
             </svg>
@@ -653,7 +815,9 @@
         const mobileMenu = document.getElementById('mobile-menu');
         const mobileLinks = document.querySelectorAll('.mobile-nav-link');
 
-        menuBtn.addEventListener('click', () => {
+        menuBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (typeof bmCloseAllLangMenus === 'function') bmCloseAllLangMenus();
             mobileMenu.classList.toggle('hidden');
         });
 
@@ -702,7 +866,6 @@
         });
 
         // 3. RFQ WhatsApp & Google Apps Script Automation
-        // GANTI URL DI BAWAH DENGAN WEB APP URL DARI GOOGLE APPS SCRIPT ANDA
         const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxHiCpUqf_YOcURWy0Q9KRej-XxnBJ44gCk7r9W7U6YjlmduCbRppuwWEjYvVjdHPpj/exec';
 
         const rfqForm = document.getElementById('rfq-form');
