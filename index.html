@@ -11,6 +11,11 @@
     <meta property="og:description" content="Solusi transportasi & rantai pasok industri andal dengan armada CDD Long Wingbox, Engkel Box, dan Blindvan.">
     <meta property="og:type" content="website">
 
+    <!-- Google Fonts for Clean Latin + CJK (Chinese, Japanese, Korean) Rendering -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&family=Noto+Sans+KR:wght@400;500;700;800&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -25,37 +30,82 @@
             }
         }
     </script>
+
+    <!-- CJK Typography & Multi-Language Layout Adjustments -->
+    <style>
+        body {
+            font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+        }
+        html[lang="zh"] body {
+            font-family: 'Inter', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            line-height: 1.7;
+        }
+        html[lang="ja"] body {
+            font-family: 'Inter', 'Noto Sans JP', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', sans-serif;
+            line-height: 1.75;
+            word-break: break-word;
+        }
+        html[lang="ko"] body {
+            font-family: 'Inter', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+            line-height: 1.7;
+            word-break: keep-all;
+        }
+        .bm-lang-switcher option {
+            background-color: #0A2540;
+            color: #ffffff;
+        }
+    </style>
 </head>
 <body class="bg-gray-50 text-gray-800 font-sans antialiased selection:bg-brandOrange selection:text-white relative">
 
     <!-- NAVIGATION BAR -->
     <nav class="bg-brandBlue text-white sticky top-0 z-50 shadow-md">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between h-20">
-                <div class="flex items-center">
+            <div class="flex items-center justify-between h-20 gap-3">
+                <div class="flex items-center shrink-0">
                     <a href="#home" class="flex items-center space-x-3">
                         <img src="images/logo.jpeg" alt="Logo CV. Bagasmandiri" class="h-12 w-auto object-contain rounded-md bg-white p-1">
                         <div>
-                            <span class="font-bold text-lg block tracking-wide">CV. BAGASMANDIRI</span>
-                            <span class="text-xs text-gray-300 block -mt-1 tracking-wider">LOGISTIK & TRUCKING</span>
+                            <span class="font-bold text-base sm:text-lg block tracking-wide leading-tight">CV. BAGASMANDIRI</span>
+                            <span data-i18n="nav_subtitle" class="text-[11px] sm:text-xs text-gray-300 block tracking-wider">LOGISTIK &amp; TRUCKING</span>
                         </div>
                     </a>
                 </div>
 
-                <!-- Desktop Menu -->
-                <div class="hidden md:flex items-center space-x-6 font-medium text-sm">
-                    <a href="#home" class="hover:text-brandOrange transition">Home</a>
-                    <a href="#tentang" class="hover:text-brandOrange transition">Tentang Kami</a>
-                    <a href="#keunggulan" class="hover:text-brandOrange transition">Keunggulan</a>
-                    <a href="#armada" class="hover:text-brandOrange transition">Armada</a>
-                    <a href="#tracking" class="hover:text-brandOrange transition">Cek Resi</a>
-                    <a href="#testimoni" class="hover:text-brandOrange transition">Testimoni</a>
-                    <a href="#rfq" class="hover:text-brandOrange transition">Minta Penawaran</a>
-                    <a href="#kontak" class="hover:text-brandOrange transition">Kontak</a>
+                <!-- Desktop Menu + Language Switcher -->
+                <div class="hidden lg:flex items-center space-x-5 font-medium text-sm">
+                    <a href="#home" data-i18n="nav_home" class="hover:text-brandOrange transition whitespace-nowrap">Home</a>
+                    <a href="#tentang" data-i18n="nav_about" class="hover:text-brandOrange transition whitespace-nowrap">Tentang Kami</a>
+                    <a href="#keunggulan" data-i18n="nav_advantages" class="hover:text-brandOrange transition whitespace-nowrap">Keunggulan</a>
+                    <a href="#armada" data-i18n="nav_fleet" class="hover:text-brandOrange transition whitespace-nowrap">Armada</a>
+                    <a href="#tracking" data-i18n="nav_tracking" class="hover:text-brandOrange transition whitespace-nowrap">Cek Resi</a>
+                    <a href="#testimoni" data-i18n="nav_testimonials" class="hover:text-brandOrange transition whitespace-nowrap">Testimoni</a>
+                    <a href="#rfq" data-i18n="nav_rfq" class="hover:text-brandOrange transition whitespace-nowrap">Minta Penawaran</a>
+                    <a href="#kontak" data-i18n="nav_contact" class="hover:text-brandOrange transition whitespace-nowrap">Kontak</a>
+
+                    <!-- Desktop Language Switcher -->
+                    <div class="relative flex items-center pl-2 border-l border-white/15">
+                        <label for="lang-switcher-desktop" class="sr-only">Pilih Bahasa / Select Language</label>
+                        <select id="lang-switcher-desktop" aria-label="Language selector" class="bm-lang-switcher bg-white/10 hover:bg-white/15 text-white text-xs font-semibold pl-2.5 pr-7 py-1.5 rounded-lg border border-white/20 focus:outline-none focus:ring-2 focus:ring-brandOrange cursor-pointer transition">
+                            <option value="id">🇮🇩 ID</option>
+                            <option value="en">🇬🇧 EN</option>
+                            <option value="zh">🇨🇳 中文</option>
+                            <option value="ja">🇯🇵 日本語</option>
+                            <option value="ko">🇰🇷 한국어</option>
+                        </select>
+                    </div>
                 </div>
 
-                <!-- Mobile Hamburger Button -->
-                <div class="md:hidden flex items-center">
+                <!-- Mobile Controls: Compact Language Switcher + Hamburger Button -->
+                <div class="lg:hidden flex items-center space-x-2">
+                    <label for="lang-switcher-mobile" class="sr-only">Pilih Bahasa / Select Language</label>
+                    <select id="lang-switcher-mobile" aria-label="Language selector" class="bm-lang-switcher bg-white/10 text-white text-xs font-semibold px-2 py-1.5 rounded-lg border border-white/20 focus:outline-none focus:ring-2 focus:ring-brandOrange cursor-pointer">
+                        <option value="id">🇮🇩 ID</option>
+                        <option value="en">🇬🇧 EN</option>
+                        <option value="zh">🇨🇳 中文</option>
+                        <option value="ja">🇯🇵 日本語</option>
+                        <option value="ko">🇰🇷 한국어</option>
+                    </select>
                     <button id="mobile-menu-btn" aria-label="Toggle navigation menu" class="p-2 rounded-lg text-gray-300 hover:text-white hover:bg-white/10 focus:outline-none">
                         <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
@@ -66,15 +116,15 @@
         </div>
 
         <!-- Mobile Menu Dropdown -->
-        <div id="mobile-menu" class="hidden md:hidden bg-brandBlue border-t border-white/10 px-4 pt-3 pb-5 space-y-2 text-sm font-medium">
-            <a href="#home" class="block py-2 hover:text-brandOrange transition mobile-nav-link">Home</a>
-            <a href="#tentang" class="block py-2 hover:text-brandOrange transition mobile-nav-link">Tentang Kami</a>
-            <a href="#keunggulan" class="block py-2 hover:text-brandOrange transition mobile-nav-link">Keunggulan</a>
-            <a href="#armada" class="block py-2 hover:text-brandOrange transition mobile-nav-link">Armada</a>
-            <a href="#tracking" class="block py-2 hover:text-brandOrange transition mobile-nav-link">Cek Status Resi</a>
-            <a href="#testimoni" class="block py-2 hover:text-brandOrange transition mobile-nav-link">Testimoni Klien</a>
-            <a href="#rfq" class="block py-2 hover:text-brandOrange transition mobile-nav-link">Minta Penawaran</a>
-            <a href="#kontak" class="block py-2 hover:text-brandOrange transition mobile-nav-link">Kontak</a>
+        <div id="mobile-menu" class="hidden lg:hidden bg-brandBlue border-t border-white/10 px-4 pt-3 pb-5 space-y-2 text-sm font-medium">
+            <a href="#home" data-i18n="nav_home" class="block py-2 hover:text-brandOrange transition mobile-nav-link">Home</a>
+            <a href="#tentang" data-i18n="nav_about" class="block py-2 hover:text-brandOrange transition mobile-nav-link">Tentang Kami</a>
+            <a href="#keunggulan" data-i18n="nav_advantages" class="block py-2 hover:text-brandOrange transition mobile-nav-link">Keunggulan</a>
+            <a href="#armada" data-i18n="nav_fleet" class="block py-2 hover:text-brandOrange transition mobile-nav-link">Armada</a>
+            <a href="#tracking" data-i18n="nav_tracking_mobile" class="block py-2 hover:text-brandOrange transition mobile-nav-link">Cek Status Resi</a>
+            <a href="#testimoni" data-i18n="nav_testimonials_mobile" class="block py-2 hover:text-brandOrange transition mobile-nav-link">Testimoni Klien</a>
+            <a href="#rfq" data-i18n="nav_rfq" class="block py-2 hover:text-brandOrange transition mobile-nav-link">Minta Penawaran</a>
+            <a href="#kontak" data-i18n="nav_contact" class="block py-2 hover:text-brandOrange transition mobile-nav-link">Kontak</a>
         </div>
     </nav>
 
@@ -83,25 +133,25 @@
         <div class="absolute inset-0 opacity-15 bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&q=80&w=1200');"></div>
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             <div class="max-w-3xl">
-                <span class="text-brandOrange font-bold tracking-wider uppercase bg-orange-500/10 px-3.5 py-1.5 rounded-full text-xs sm:text-sm inline-block mb-4">Spesialis Jasa Pengiriman Logistik & Trucking</span>
-                <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold my-4 leading-tight">
-                    Solusi Transportasi & Rantai Pasok Industri Andal
+                <span data-i18n="hero_badge" class="text-brandOrange font-bold tracking-wider uppercase bg-orange-500/10 px-3.5 py-1.5 rounded-full text-xs sm:text-sm inline-block mb-4">Spesialis Jasa Pengiriman Logistik &amp; Trucking</span>
+                <h1 data-i18n="hero_title" class="text-4xl sm:text-5xl md:text-6xl font-extrabold my-4 leading-tight">
+                    Solusi Transportasi &amp; Rantai Pasok Industri Andal
                 </h1>
-                <p class="text-base sm:text-lg text-gray-300 mb-8 leading-relaxed">
+                <p data-i18n="hero_desc" class="text-base sm:text-lg text-gray-300 mb-8 leading-relaxed">
                     Berdiri sejak tahun 2015, CV. Bagasmandiri menghadirkan solusi logistik regional yang aman, efisien, dan tepat waktu untuk berbagai industri manufaktur dan otomotif terkemuka.
                 </p>
                 <div class="flex flex-wrap gap-4 items-center">
-                    <a href="https://wa.me/6281211345055?text=Halo%20CV.%20Bagasmandiri,%20saya%20ingin%20berkonsultasi%20mengenai%20kebutuhan%20jasa%20logistik%20dan%20trucking." target="_blank" rel="noopener noreferrer" class="bg-brandOrange hover:bg-orange-600 text-white font-bold px-7 py-3.5 rounded-xl shadow-lg transition duration-200 flex items-center space-x-2">
-                        <span>Hubungi via WhatsApp</span>
+                    <a href="https://wa.me/6281211345055?text=Halo%20CV.%20Bagasmandiri,%20saya%20ingin%20berkonsultasi%20mengenai%20kebutuhan%20jasa%20logistik%20dan%20trucking." data-i18n-wa="wa_msg_hero" target="_blank" rel="noopener noreferrer" class="bg-brandOrange hover:bg-orange-600 text-white font-bold px-7 py-3.5 rounded-xl shadow-lg transition duration-200 flex items-center space-x-2">
+                        <span data-i18n="hero_cta_wa">Hubungi via WhatsApp</span>
                     </a>
-                    <a href="#rfq" class="bg-white/10 hover:bg-white/20 border border-white/20 text-white font-semibold px-6 py-3.5 rounded-xl transition duration-200">
+                    <a href="#rfq" data-i18n="hero_cta_rfq" class="bg-white/10 hover:bg-white/20 border border-white/20 text-white font-semibold px-6 py-3.5 rounded-xl transition duration-200">
                         Minta Estimasi Tarif
                     </a>
                     <a href="images/compro-bagasmandiri.pdf" download="Company-Profile-CV-Bagasmandiri.pdf" target="_blank" class="bg-white/5 hover:bg-white/15 border border-white/25 hover:border-brandOrange text-white font-medium px-5 py-3.5 rounded-xl shadow-sm transition duration-200 flex items-center space-x-2 text-sm group">
-                        <svg class="w-4 h-4 text-brandOrange group-hover:scale-110 transition duration-200 fill-current" viewBox="0 0 20 20">
+                        <svg class="w-4 h-4 text-brandOrange group-hover:scale-110 transition duration-200 fill-current shrink-0" viewBox="0 0 20 20">
                             <path fill-rule="evenodd" d="M6 2a2 2 0 00-2 2v12a2 2 0 002 2h8a2 2 0 002-2V7.414A2 2 0 0015.414 6L12 2.586A2 2 0 0010.586 2H6zm5 2l3 3h-3V4zm-4 7a1 1 0 011-1h4a1 1 0 110 2H8a1 1 0 01-1-1zm1 3a1 1 0 100 2h4a1 1 0 100-2H8z" clip-rule="evenodd"/>
                         </svg>
-                        <span>Unduh Compro (PDF)</span>
+                        <span data-i18n="hero_cta_pdf">Unduh Compro (PDF)</span>
                     </a>
                 </div>
             </div>
@@ -113,19 +163,19 @@
         <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center divide-y md:divide-y-0 md:divide-x divide-gray-200">
             <div class="px-4">
                 <span class="text-3xl md:text-4xl font-extrabold text-brandBlue block">10+</span>
-                <span class="text-xs uppercase tracking-wider text-gray-500 font-medium">Tahun Pengalaman Logistik</span>
+                <span data-i18n="stat_exp_label" class="text-xs uppercase tracking-wider text-gray-500 font-medium">Tahun Pengalaman Logistik</span>
             </div>
             <div class="px-4 pt-4 md:pt-0">
                 <span class="text-3xl md:text-4xl font-extrabold text-brandOrange block">99.5%</span>
-                <span class="text-xs uppercase tracking-wider text-gray-500 font-medium">Ketepatan Waktu (On-Time JIT)</span>
+                <span data-i18n="stat_ontime_label" class="text-xs uppercase tracking-wider text-gray-500 font-medium">Ketepatan Waktu (On-Time JIT)</span>
             </div>
             <div class="px-4 pt-4 md:pt-0">
                 <span class="text-3xl md:text-4xl font-extrabold text-brandBlue block">100%</span>
-                <span class="text-xs uppercase tracking-wider text-gray-500 font-medium">Armada Lulus Uji KIR</span>
+                <span data-i18n="stat_kir_label" class="text-xs uppercase tracking-wider text-gray-500 font-medium">Armada Lulus Uji KIR</span>
             </div>
             <div class="px-4 pt-4 md:pt-0">
-                <span class="text-3xl md:text-4xl font-extrabold text-brandOrange block">Zero</span>
-                <span class="text-xs uppercase tracking-wider text-gray-500 font-medium">Major Incident Record</span>
+                <span data-i18n="stat_incident_val" class="text-3xl md:text-4xl font-extrabold text-brandOrange block">Zero</span>
+                <span data-i18n="stat_incident_label" class="text-xs uppercase tracking-wider text-gray-500 font-medium">Major Incident Record</span>
             </div>
         </div>
     </section>
@@ -135,22 +185,22 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-start">
                 <div>
-                    <h2 class="text-3xl font-bold text-brandBlue mb-6 relative inline-block">
-                        Sejarah & Profil Perusahaan
+                    <h2 class="text-3xl font-bold text-brandBlue mb-6 pb-2 relative inline-block">
+                        <span data-i18n="about_title">Sejarah &amp; Profil Perusahaan</span>
                         <span class="absolute bottom-0 left-0 w-16 h-1 bg-brandOrange rounded"></span>
                     </h2>
-                    <p class="text-gray-600 leading-relaxed mb-4">
+                    <p data-i18n="about_p1" class="text-gray-600 leading-relaxed mb-4">
                         CV. Bagasmandiri berdiri sejak tahun 2015 dan bergerak di bidang jasa logistik, transportasi, dan trucking. Dengan pengalaman lebih dari 10 tahun melayani pengiriman barang dan sparepart perusahaan, kami telah dipercaya oleh berbagai perusahaan besar di sektor otomotif dan industri manufaktur.
                     </p>
-                    <p class="text-gray-600 leading-relaxed mb-6">
+                    <p data-i18n="about_p2" class="text-gray-600 leading-relaxed mb-6">
                         Kami berkomitmen untuk menghadirkan layanan pengiriman yang aman, tepat waktu, dan efisien dengan armada lengkap serta tim operasional yang berdedikasi tinggi.
                     </p>
                     
                     <!-- Legalitas Sederhana & Aman -->
-                    <div class="bg-gray-50 p-5 rounded-xl border border-gray-200 flex items-center justify-between">
+                    <div class="bg-gray-50 p-5 rounded-xl border border-gray-200 flex flex-wrap gap-3 items-center justify-between">
                         <div>
-                            <h3 class="font-bold text-brandBlue text-xs tracking-wider uppercase">Legalitas Resmi Perusahaan</h3>
-                            <p class="text-gray-500 text-xs mt-0.5">Nomor Induk Berusaha (NIB)</p>
+                            <h3 data-i18n="legal_title" class="font-bold text-brandBlue text-xs tracking-wider uppercase">Legalitas Resmi Perusahaan</h3>
+                            <p data-i18n="legal_nib" class="text-gray-500 text-xs mt-0.5">Nomor Induk Berusaha (NIB)</p>
                         </div>
                         <div class="bg-white px-3.5 py-1.5 rounded-lg border border-gray-200 shadow-sm">
                             <span class="font-semibold text-gray-800 text-sm tracking-wide">0220206350423</span>
@@ -161,35 +211,35 @@
                 <div class="space-y-6">
                     <!-- Visi Card -->
                     <div class="bg-brandBlue text-white p-8 rounded-2xl shadow-sm">
-                        <span class="text-brandOrange font-bold text-xs uppercase tracking-wider block mb-2">VISI</span>
-                        <p class="text-lg italic leading-relaxed text-gray-100">
+                        <span data-i18n="vision_label" class="text-brandOrange font-bold text-xs uppercase tracking-wider block mb-2">VISI</span>
+                        <p data-i18n="vision_text" class="text-lg italic leading-relaxed text-gray-100">
                             "Menjadi perusahaan logistik dan transportasi terpercaya di Indonesia yang mampu memberikan pelayanan terbaik, aman, tepat waktu, dan profesional kepada setiap pelanggan."
                         </p>
                     </div>
 
                     <!-- Misi Card -->
                     <div class="bg-gray-50 p-8 rounded-2xl border-l-8 border-brandOrange shadow-sm">
-                        <span class="text-brandBlue font-bold text-xs uppercase tracking-wider block mb-4">MISI</span>
+                        <span data-i18n="mission_label" class="text-brandBlue font-bold text-xs uppercase tracking-wider block mb-4">MISI</span>
                         <ul class="space-y-3 text-sm text-gray-700">
                             <li class="flex items-start space-x-3">
                                 <span class="text-brandOrange font-bold">1.</span>
-                                <span>Memberikan layanan pengiriman yang cepat, aman, dan efisien.</span>
+                                <span data-i18n="mission_1">Memberikan layanan pengiriman yang cepat, aman, dan efisien.</span>
                             </li>
                             <li class="flex items-start space-x-3">
                                 <span class="text-brandOrange font-bold">2.</span>
-                                <span>Membangun kepercayaan dan hubungan jangka panjang dengan pelanggan melalui pelayanan yang berkualitas.</span>
+                                <span data-i18n="mission_2">Membangun kepercayaan dan hubungan jangka panjang dengan pelanggan melalui pelayanan yang berkualitas.</span>
                             </li>
                             <li class="flex items-start space-x-3">
                                 <span class="text-brandOrange font-bold">3.</span>
-                                <span>Menyediakan armada yang terawat, modern, dan sesuai kebutuhan distribusi.</span>
+                                <span data-i18n="mission_3">Menyediakan armada yang terawat, modern, dan sesuai kebutuhan distribusi.</span>
                             </li>
                             <li class="flex items-start space-x-3">
                                 <span class="text-brandOrange font-bold">4.</span>
-                                <span>Mendukung pertumbuhan bisnis pelanggan dengan solusi logistik yang andal.</span>
+                                <span data-i18n="mission_4">Mendukung pertumbuhan bisnis pelanggan dengan solusi logistik yang andal.</span>
                             </li>
                             <li class="flex items-start space-x-3">
                                 <span class="text-brandOrange font-bold">5.</span>
-                                <span>Menjadi mitra strategis bagi perusahaan dalam memenuhi kebutuhan distribusi dan supply chain.</span>
+                                <span data-i18n="mission_5">Menjadi mitra strategis bagi perusahaan dalam memenuhi kebutuhan distribusi dan supply chain.</span>
                             </li>
                         </ul>
                     </div>
@@ -202,33 +252,33 @@
     <section id="keunggulan" class="py-16 bg-gray-100 border-t border-b border-gray-200">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center max-w-2xl mx-auto mb-12">
-                <span class="text-brandOrange font-bold text-xs uppercase tracking-wider">Komitmen Pelayanan</span>
-                <h2 class="text-3xl font-bold text-brandBlue mt-2">Mengapa Memilih CV. Bagasmandiri?</h2>
+                <span data-i18n="adv_eyebrow" class="text-brandOrange font-bold text-xs uppercase tracking-wider">Komitmen Pelayanan</span>
+                <h2 data-i18n="adv_title" class="text-3xl font-bold text-brandBlue mt-2">Mengapa Memilih CV. Bagasmandiri?</h2>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
                 <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm">
                     <div class="w-12 h-12 bg-brandBlue/10 text-brandBlue flex items-center justify-center rounded-lg text-2xl mb-4">⏱️</div>
-                    <h3 class="font-bold text-brandBlue mb-2">Presisi Waktu JIT</h3>
-                    <p class="text-xs text-gray-600 leading-relaxed">Mendukung sistem produksi <i>Just-In-Time</i> agar perakitan manufaktur berjalan tanpa jeda pengiriman.</p>
+                    <h3 data-i18n="adv_1_title" class="font-bold text-brandBlue mb-2">Presisi Waktu JIT</h3>
+                    <p data-i18n-html="adv_1_desc" class="text-xs text-gray-600 leading-relaxed">Mendukung sistem produksi <i>Just-In-Time</i> agar perakitan manufaktur berjalan tanpa jeda pengiriman.</p>
                 </div>
 
                 <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm">
                     <div class="w-12 h-12 bg-brandBlue/10 text-brandBlue flex items-center justify-center rounded-lg text-2xl mb-4">🛡️</div>
-                    <h3 class="font-bold text-brandBlue mb-2">Standar K3 Pabrik</h3>
-                    <p class="text-xs text-gray-600 leading-relaxed">Pengemudi terlatih mematuhi regulasi keselamatan kerja dan APD lengkap saat bongkar muat di kawasan industri.</p>
+                    <h3 data-i18n="adv_2_title" class="font-bold text-brandBlue mb-2">Standar K3 Pabrik</h3>
+                    <p data-i18n="adv_2_desc" class="text-xs text-gray-600 leading-relaxed">Pengemudi terlatih mematuhi regulasi keselamatan kerja dan APD lengkap saat bongkar muat di kawasan industri.</p>
                 </div>
 
                 <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm">
                     <div class="w-12 h-12 bg-brandBlue/10 text-brandBlue flex items-center justify-center rounded-lg text-2xl mb-4">🔧</div>
-                    <h3 class="font-bold text-brandBlue mb-2">Armada Prima & Uji KIR</h3>
-                    <p class="text-xs text-gray-600 leading-relaxed">Pemeriksaan teknis rutin berkala memastikan unit selalu layak jalan dan siap untuk jadwal pengiriman intensif.</p>
+                    <h3 data-i18n="adv_3_title" class="font-bold text-brandBlue mb-2">Armada Prima &amp; Uji KIR</h3>
+                    <p data-i18n="adv_3_desc" class="text-xs text-gray-600 leading-relaxed">Pemeriksaan teknis rutin berkala memastikan unit selalu layak jalan dan siap untuk jadwal pengiriman intensif.</p>
                 </div>
 
                 <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm">
                     <div class="w-12 h-12 bg-brandBlue/10 text-brandBlue flex items-center justify-center rounded-lg text-2xl mb-4">📍</div>
-                    <h3 class="font-bold text-brandBlue mb-2">Spesialis Koridor Industri</h3>
-                    <p class="text-xs text-gray-600 leading-relaxed">Memahami rute efisien lintasan kawasan industri Cikarang, Karawang, Cibitung, hingga Jabodetabek.</p>
+                    <h3 data-i18n="adv_4_title" class="font-bold text-brandBlue mb-2">Spesialis Koridor Industri</h3>
+                    <p data-i18n="adv_4_desc" class="text-xs text-gray-600 leading-relaxed">Memahami rute efisien lintasan kawasan industri Cikarang, Karawang, Cibitung, hingga Jabodetabek.</p>
                 </div>
             </div>
         </div>
@@ -237,9 +287,9 @@
     <!-- LAYANAN & ARMADA SECTION DENGAN SPESIFIKASI -->
     <section id="armada" class="py-20 bg-gray-50">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <h2 class="text-3xl font-bold text-brandBlue mb-4">Layanan & Armada Tersedia</h2>
-            <p class="text-gray-600 max-w-2xl mx-auto mb-3">Menyediakan pengiriman barang & sparepart perusahaan, distribusi antar kawasan industri, serta trucking regional.</p>
-            <p class="text-sm font-semibold text-brandOrange mb-12">📍 Area Layanan Utama: Bekasi, Karawang, Jakarta, dan sekitarnya</p>
+            <h2 data-i18n="fleet_title" class="text-3xl font-bold text-brandBlue mb-4">Layanan &amp; Armada Tersedia</h2>
+            <p data-i18n="fleet_subtitle" class="text-gray-600 max-w-2xl mx-auto mb-3">Menyediakan pengiriman barang &amp; sparepart perusahaan, distribusi antar kawasan industri, serta trucking regional.</p>
+            <p data-i18n="fleet_area" class="text-sm font-semibold text-brandOrange mb-12">📍 Area Layanan Utama: Bekasi, Karawang, Jakarta, dan sekitarnya</p>
             
             <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
                 <!-- Card 1: CDD Long Wingbox -->
@@ -249,23 +299,23 @@
                     </div>
                     <div class="p-6 flex-1 flex flex-col justify-between">
                         <div>
-                            <span class="text-xs font-bold uppercase tracking-wider text-brandOrange">Heavy Logistics</span>
-                            <h3 class="text-xl font-bold text-brandBlue mt-1 mb-2">Truck CDD Long Wingbox</h3>
-                            <p class="text-gray-600 text-sm leading-relaxed mb-4">Armada kapasitas besar dengan akses buka samping fleksibel. Sangat ideal untuk distribusi logistik regional ritase tinggi produk industri.</p>
+                            <span data-i18n="fleet_1_tag" class="text-xs font-bold uppercase tracking-wider text-brandOrange">Heavy Logistics</span>
+                            <h3 data-i18n="fleet_1_title" class="text-xl font-bold text-brandBlue mt-1 mb-2">Truck CDD Long Wingbox</h3>
+                            <p data-i18n="fleet_1_desc" class="text-gray-600 text-sm leading-relaxed mb-4">Armada kapasitas besar dengan akses buka samping fleksibel. Sangat ideal untuk distribusi logistik regional ritase tinggi produk industri.</p>
                             
                             <!-- Spesifikasi Teknis -->
                             <div class="bg-gray-50 p-3 rounded-lg border border-gray-200 space-y-1.5 text-xs text-gray-700">
-                                <div class="flex justify-between">
-                                    <span class="text-gray-500">Estimasi Dimensi:</span>
-                                    <span class="font-semibold">± 9.4m × 2.4m × 2.5m</span>
+                                <div class="flex justify-between gap-2">
+                                    <span data-i18n="spec_dim_label" class="text-gray-500 shrink-0">Estimasi Dimensi:</span>
+                                    <span class="font-semibold text-right">± 9.4m × 2.4m × 2.5m</span>
                                 </div>
-                                <div class="flex justify-between">
-                                    <span class="text-gray-500">Kapasitas Muatan:</span>
-                                    <span class="font-semibold">Hingga 7 – 8 Ton</span>
+                                <div class="flex justify-between gap-2">
+                                    <span data-i18n="spec_cap_label" class="text-gray-500 shrink-0">Kapasitas Muatan:</span>
+                                    <span data-i18n="fleet_1_cap" class="font-semibold text-right">Hingga 7 – 8 Ton</span>
                                 </div>
-                                <div class="flex justify-between">
-                                    <span class="text-gray-500">Akses Pintu:</span>
-                                    <span class="font-semibold">Full Wingbox (Buka Samping Kanan & Kiri)</span>
+                                <div class="flex justify-between gap-2">
+                                    <span data-i18n="spec_door_label" class="text-gray-500 shrink-0">Akses Pintu:</span>
+                                    <span data-i18n="fleet_1_door" class="font-semibold text-right">Full Wingbox (Buka Samping Kanan &amp; Kiri)</span>
                                 </div>
                             </div>
                         </div>
@@ -279,23 +329,23 @@
                     </div>
                     <div class="p-6 flex-1 flex flex-col justify-between">
                         <div>
-                            <span class="text-xs font-bold uppercase tracking-wider text-brandOrange">Medium Truck</span>
-                            <h3 class="text-xl font-bold text-brandBlue mt-1 mb-2">Engkel Box</h3>
-                            <p class="text-gray-600 text-sm leading-relaxed mb-4">Truk box tertutup untuk pengiriman material dan onderdil pabrik dengan jaminan proteksi penuh dari cuaca ekstrem selama perjalanan rute industri.</p>
+                            <span data-i18n="fleet_2_tag" class="text-xs font-bold uppercase tracking-wider text-brandOrange">Medium Truck</span>
+                            <h3 data-i18n="fleet_2_title" class="text-xl font-bold text-brandBlue mt-1 mb-2">Engkel Box</h3>
+                            <p data-i18n="fleet_2_desc" class="text-gray-600 text-sm leading-relaxed mb-4">Truk box tertutup untuk pengiriman material dan onderdil pabrik dengan jaminan proteksi penuh dari cuaca ekstrem selama perjalanan rute industri.</p>
                             
                             <!-- Spesifikasi Teknis -->
                             <div class="bg-gray-50 p-3 rounded-lg border border-gray-200 space-y-1.5 text-xs text-gray-700">
-                                <div class="flex justify-between">
-                                    <span class="text-gray-500">Estimasi Dimensi:</span>
-                                    <span class="font-semibold">± 3.1m × 1.6m × 1.7m</span>
+                                <div class="flex justify-between gap-2">
+                                    <span data-i18n="spec_dim_label" class="text-gray-500 shrink-0">Estimasi Dimensi:</span>
+                                    <span class="font-semibold text-right">± 3.1m × 1.6m × 1.7m</span>
                                 </div>
-                                <div class="flex justify-between">
-                                    <span class="text-gray-500">Kapasitas Muatan:</span>
-                                    <span class="font-semibold">Hingga 2 – 2.5 Ton</span>
+                                <div class="flex justify-between gap-2">
+                                    <span data-i18n="spec_cap_label" class="text-gray-500 shrink-0">Kapasitas Muatan:</span>
+                                    <span data-i18n="fleet_2_cap" class="font-semibold text-right">Hingga 2 – 2.5 Ton</span>
                                 </div>
-                                <div class="flex justify-between">
-                                    <span class="text-gray-500">Akses Pintu:</span>
-                                    <span class="font-semibold">Pintu Box Belakang Tertutup</span>
+                                <div class="flex justify-between gap-2">
+                                    <span data-i18n="spec_door_label" class="text-gray-500 shrink-0">Akses Pintu:</span>
+                                    <span data-i18n="fleet_2_door" class="font-semibold text-right">Pintu Box Belakang Tertutup</span>
                                 </div>
                             </div>
                         </div>
@@ -309,23 +359,23 @@
                     </div>
                     <div class="p-6 flex-1 flex flex-col justify-between">
                         <div>
-                            <span class="text-xs font-bold uppercase tracking-wider text-brandOrange">Light Commercial</span>
-                            <h3 class="text-xl font-bold text-brandBlue mt-1 mb-2">Pickup Box & Blindvan</h3>
-                            <p class="text-gray-600 text-sm leading-relaxed mb-4">Armada komersial lincah untuk pengiriman pasokan komponen pabrik mendesak skala kecil rute area padat atau kawasan industri tertentu.</p>
+                            <span data-i18n="fleet_3_tag" class="text-xs font-bold uppercase tracking-wider text-brandOrange">Light Commercial</span>
+                            <h3 data-i18n="fleet_3_title" class="text-xl font-bold text-brandBlue mt-1 mb-2">Pickup Box &amp; Blindvan</h3>
+                            <p data-i18n="fleet_3_desc" class="text-gray-600 text-sm leading-relaxed mb-4">Armada komersial lincah untuk pengiriman pasokan komponen pabrik mendesak skala kecil rute area padat atau kawasan industri tertentu.</p>
                             
                             <!-- Spesifikasi Teknis -->
                             <div class="bg-gray-50 p-3 rounded-lg border border-gray-200 space-y-1.5 text-xs text-gray-700">
-                                <div class="flex justify-between">
-                                    <span class="text-gray-500">Estimasi Dimensi:</span>
-                                    <span class="font-semibold">± 2.4m × 1.5m × 1.3m</span>
+                                <div class="flex justify-between gap-2">
+                                    <span data-i18n="spec_dim_label" class="text-gray-500 shrink-0">Estimasi Dimensi:</span>
+                                    <span class="font-semibold text-right">± 2.4m × 1.5m × 1.3m</span>
                                 </div>
-                                <div class="flex justify-between">
-                                    <span class="text-gray-500">Kapasitas Muatan:</span>
-                                    <span class="font-semibold">Hingga 800 Kg – 1 Ton</span>
+                                <div class="flex justify-between gap-2">
+                                    <span data-i18n="spec_cap_label" class="text-gray-500 shrink-0">Kapasitas Muatan:</span>
+                                    <span data-i18n="fleet_3_cap" class="font-semibold text-right">Hingga 800 Kg – 1 Ton</span>
                                 </div>
-                                <div class="flex justify-between">
-                                    <span class="text-gray-500">Akses Pintu:</span>
-                                    <span class="font-semibold">Pintu Belakang & Samping Geser</span>
+                                <div class="flex justify-between gap-2">
+                                    <span data-i18n="spec_door_label" class="text-gray-500 shrink-0">Akses Pintu:</span>
+                                    <span data-i18n="fleet_3_door" class="font-semibold text-right">Pintu Belakang &amp; Samping Geser</span>
                                 </div>
                             </div>
                         </div>
@@ -338,13 +388,13 @@
     <!-- SECTION FITUR CEK SURAT JALAN / RESI SEDERHANA -->
     <section id="tracking" class="py-16 bg-white border-b border-gray-200">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <span class="text-brandOrange font-bold text-xs uppercase tracking-wider">Live Check</span>
-            <h2 class="text-3xl font-bold text-brandBlue mt-1 mb-3">Cek Status Pengiriman Surat Jalan (SJ)</h2>
-            <p class="text-gray-600 text-sm max-w-xl mx-auto mb-6">Masukkan nomor Surat Jalan atau nomor referensi DO pengiriman Anda untuk pengecekan cepat status unit operasional di rute.</p>
+            <span data-i18n="track_eyebrow" class="text-brandOrange font-bold text-xs uppercase tracking-wider">Live Check</span>
+            <h2 data-i18n="track_title" class="text-3xl font-bold text-brandBlue mt-1 mb-3">Cek Status Pengiriman Surat Jalan (SJ)</h2>
+            <p data-i18n="track_desc" class="text-gray-600 text-sm max-w-xl mx-auto mb-6">Masukkan nomor Surat Jalan atau nomor referensi DO pengiriman Anda untuk pengecekan cepat status unit operasional di rute.</p>
 
             <form id="tracking-form" class="flex flex-col sm:flex-row gap-3 max-w-lg mx-auto">
-                <input type="text" id="tracking-input" required placeholder="Contoh: BM-2026-089 atau 80154" class="flex-1 text-sm px-4 py-3 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-brandOrange">
-                <button type="submit" class="bg-brandBlue hover:bg-slate-800 text-white font-bold px-6 py-3 rounded-xl text-sm transition">
+                <input type="text" id="tracking-input" required data-i18n-placeholder="track_placeholder" placeholder="Contoh: BM-2026-089 atau 80154" class="flex-1 text-sm px-4 py-3 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-brandOrange">
+                <button type="submit" data-i18n="track_btn" class="bg-brandBlue hover:bg-slate-800 text-white font-bold px-6 py-3 rounded-xl text-sm transition whitespace-nowrap">
                     Lacak Status
                 </button>
             </form>
@@ -357,9 +407,9 @@
     <section id="testimoni" class="py-20 bg-gray-50">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center max-w-2xl mx-auto mb-14">
-                <span class="text-brandOrange font-bold text-xs uppercase tracking-wider">Social Proof</span>
-                <h2 class="text-3xl font-bold text-brandBlue mt-1">Ulasan & Kepercayaan Mitra Industri</h2>
-                <p class="text-gray-600 text-sm mt-2">Bukti dedikasi layanan operasional harian yang kami hadirkan untuk para praktisi supply chain dan manufaktur.</p>
+                <span data-i18n="testi_eyebrow" class="text-brandOrange font-bold text-xs uppercase tracking-wider">Social Proof</span>
+                <h2 data-i18n="testi_title" class="text-3xl font-bold text-brandBlue mt-1">Ulasan &amp; Kepercayaan Mitra Industri</h2>
+                <p data-i18n="testi_subtitle" class="text-gray-600 text-sm mt-2">Bukti dedikasi layanan operasional harian yang kami hadirkan untuk para praktisi supply chain dan manufaktur.</p>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
@@ -367,15 +417,15 @@
                 <div class="bg-white p-8 rounded-2xl border border-gray-200 shadow-sm flex flex-col justify-between">
                     <div>
                         <div class="flex text-amber-400 mb-4">★★★★★</div>
-                        <p class="text-sm text-gray-700 italic leading-relaxed mb-6">
+                        <p data-i18n="testi_1_quote" class="text-sm text-gray-700 italic leading-relaxed mb-6">
                             "Ritase pengiriman komponen tier-1 dari kawasan Cikarang ke Karawang berjalan konsisten. Koordinasi driver sangat disiplin terhadap APD dan prosedur K3 saat muat di pabrik kami."
                         </p>
                     </div>
                     <div class="border-t border-gray-100 pt-4 flex items-center space-x-3">
-                        <div class="w-10 h-10 rounded-full bg-brandBlue text-white font-bold flex items-center justify-center text-xs">LOG</div>
+                        <div class="w-10 h-10 rounded-full bg-brandBlue text-white font-bold flex items-center justify-center text-xs shrink-0">LOG</div>
                         <div>
-                            <h4 class="font-bold text-xs text-brandBlue">Logistics Section Head</h4>
-                            <p class="text-[11px] text-gray-500">Perusahaan Manufaktur Komponen Otomotif</p>
+                            <h4 data-i18n="testi_1_role" class="font-bold text-xs text-brandBlue">Logistics Section Head</h4>
+                            <p data-i18n="testi_1_company" class="text-[11px] text-gray-500">Perusahaan Manufaktur Komponen Otomotif</p>
                         </div>
                     </div>
                 </div>
@@ -384,15 +434,15 @@
                 <div class="bg-white p-8 rounded-2xl border border-gray-200 shadow-sm flex flex-col justify-between">
                     <div>
                         <div class="flex text-amber-400 mb-4">★★★★★</div>
-                        <p class="text-sm text-gray-700 italic leading-relaxed mb-6">
+                        <p data-i18n="testi_2_quote" class="text-sm text-gray-700 italic leading-relaxed mb-6">
                             "Unit CDD Long Wingbox selalu dalam kondisi bersih dan terawat. Sangat membantu menjaga kargo sparepart paletan tetap aman dari cuaca dan debu jalan raya."
                         </p>
                     </div>
                     <div class="border-t border-gray-100 pt-4 flex items-center space-x-3">
-                        <div class="w-10 h-10 rounded-full bg-brandOrange text-white font-bold flex items-center justify-center text-xs">SCM</div>
+                        <div class="w-10 h-10 rounded-full bg-brandOrange text-white font-bold flex items-center justify-center text-xs shrink-0">SCM</div>
                         <div>
-                            <h4 class="font-bold text-xs text-brandBlue">Supply Chain Coordinator</h4>
-                            <p class="text-[11px] text-gray-500">Pabrik Perakitan Mesin Industri</p>
+                            <h4 data-i18n="testi_2_role" class="font-bold text-xs text-brandBlue">Supply Chain Coordinator</h4>
+                            <p data-i18n="testi_2_company" class="text-[11px] text-gray-500">Pabrik Perakitan Mesin Industri</p>
                         </div>
                     </div>
                 </div>
@@ -401,15 +451,15 @@
                 <div class="bg-white p-8 rounded-2xl border border-gray-200 shadow-sm flex flex-col justify-between">
                     <div>
                         <div class="flex text-amber-400 mb-4">★★★★★</div>
-                        <p class="text-sm text-gray-700 italic leading-relaxed mb-6">
+                        <p data-i18n="testi_3_quote" class="text-sm text-gray-700 italic leading-relaxed mb-6">
                             "Respon penawaran kontrak cepat dan fleksibel saat kami membutuhkan armada tambahan mendadak untuk pengiriman pasokan darurat antar kawasan industri."
                         </p>
                     </div>
                     <div class="border-t border-gray-100 pt-4 flex items-center space-x-3">
-                        <div class="w-10 h-10 rounded-full bg-brandBlue text-white font-bold flex items-center justify-center text-xs">OPS</div>
+                        <div class="w-10 h-10 rounded-full bg-brandBlue text-white font-bold flex items-center justify-center text-xs shrink-0">OPS</div>
                         <div>
-                            <h4 class="font-bold text-xs text-brandBlue">Plant Operations Lead</h4>
-                            <p class="text-[11px] text-gray-500">Distributor Logistik Regional Jabodetabek</p>
+                            <h4 data-i18n="testi_3_role" class="font-bold text-xs text-brandBlue">Plant Operations Lead</h4>
+                            <p data-i18n="testi_3_company" class="text-[11px] text-gray-500">Distributor Logistik Regional Jabodetabek</p>
                         </div>
                     </div>
                 </div>
@@ -421,46 +471,46 @@
     <section id="rfq" class="py-16 bg-white border-t border-gray-200">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center mb-8">
-                <span class="text-brandOrange font-bold text-xs uppercase tracking-wider">Fast Quotation</span>
-                <h2 class="text-3xl font-bold text-brandBlue mt-1">Minta Estimasi Tarif Pengiriman</h2>
-                <p class="text-gray-600 text-sm mt-2">Isi detail kebutuhan rute pengiriman industri Anda. Data penawaran akan langsung tercatat dan terhubung ke WhatsApp resmi operasional.</p>
+                <span data-i18n="rfq_eyebrow" class="text-brandOrange font-bold text-xs uppercase tracking-wider">Fast Quotation</span>
+                <h2 data-i18n="rfq_title" class="text-3xl font-bold text-brandBlue mt-1">Minta Estimasi Tarif Pengiriman</h2>
+                <p data-i18n="rfq_subtitle" class="text-gray-600 text-sm mt-2">Isi detail kebutuhan rute pengiriman industri Anda. Data penawaran akan langsung tercatat dan terhubung ke WhatsApp resmi operasional.</p>
             </div>
 
             <form id="rfq-form" class="bg-gray-50 p-6 sm:p-8 rounded-2xl border border-gray-200 shadow-sm space-y-4">
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                        <label class="block text-xs font-semibold text-gray-700 mb-1">Nama Perusahaan / PIC *</label>
-                        <input type="text" id="rfq-name" required placeholder="PT / Bpk. ..." class="w-full text-sm px-3.5 py-2.5 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-brandOrange">
+                        <label for="rfq-name" data-i18n="rfq_name_label" class="block text-xs font-semibold text-gray-700 mb-1">Nama Perusahaan / PIC *</label>
+                        <input type="text" id="rfq-name" required data-i18n-placeholder="rfq_name_ph" placeholder="PT / Bpk. ..." class="w-full text-sm px-3.5 py-2.5 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-brandOrange">
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold text-gray-700 mb-1">Pilihan Unit Armada *</label>
+                        <label for="rfq-armada" data-i18n="rfq_fleet_label" class="block text-xs font-semibold text-gray-700 mb-1">Pilihan Unit Armada *</label>
                         <select id="rfq-armada" class="w-full text-sm px-3.5 py-2.5 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-brandOrange bg-white">
-                            <option value="CDD Long Wingbox">Truck CDD Long Wingbox</option>
-                            <option value="Engkel Box">Engkel Box</option>
-                            <option value="Pickup Box / Blindvan">Pickup Box & Blindvan</option>
-                            <option value="Belum Tahu / Butuh Rekomendasi">Butuh Rekomendasi Unit</option>
+                            <option value="CDD Long Wingbox" data-i18n="rfq_opt_1">Truck CDD Long Wingbox</option>
+                            <option value="Engkel Box" data-i18n="rfq_opt_2">Engkel Box</option>
+                            <option value="Pickup Box / Blindvan" data-i18n="rfq_opt_3">Pickup Box &amp; Blindvan</option>
+                            <option value="Belum Tahu / Butuh Rekomendasi" data-i18n="rfq_opt_4">Butuh Rekomendasi Unit</option>
                         </select>
                     </div>
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                        <label class="block text-xs font-semibold text-gray-700 mb-1">Titik Asal Muat (Origin) *</label>
-                        <input type="text" id="rfq-origin" required placeholder="Contoh: Kawasan MM2100 Cikarang" class="w-full text-sm px-3.5 py-2.5 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-brandOrange">
+                        <label for="rfq-origin" data-i18n="rfq_origin_label" class="block text-xs font-semibold text-gray-700 mb-1">Titik Asal Muat (Origin) *</label>
+                        <input type="text" id="rfq-origin" required data-i18n-placeholder="rfq_origin_ph" placeholder="Contoh: Kawasan MM2100 Cikarang" class="w-full text-sm px-3.5 py-2.5 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-brandOrange">
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold text-gray-700 mb-1">Titik Tujuan Bongkar (Destination) *</label>
-                        <input type="text" id="rfq-destination" required placeholder="Contoh: KIIC Karawang Barat" class="w-full text-sm px-3.5 py-2.5 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-brandOrange">
+                        <label for="rfq-destination" data-i18n="rfq_dest_label" class="block text-xs font-semibold text-gray-700 mb-1">Titik Tujuan Bongkar (Destination) *</label>
+                        <input type="text" id="rfq-destination" required data-i18n-placeholder="rfq_dest_ph" placeholder="Contoh: KIIC Karawang Barat" class="w-full text-sm px-3.5 py-2.5 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-brandOrange">
                     </div>
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-gray-700 mb-1">Keterangan Tambahan / Jenis Muatan</label>
-                    <textarea id="rfq-notes" rows="2" placeholder="Contoh: Muatan sparepart otomotif palet, estimasi 2 ritase/minggu" class="w-full text-sm px-3.5 py-2.5 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-brandOrange"></textarea>
+                    <label for="rfq-notes" data-i18n="rfq_notes_label" class="block text-xs font-semibold text-gray-700 mb-1">Keterangan Tambahan / Jenis Muatan</label>
+                    <textarea id="rfq-notes" rows="2" data-i18n-placeholder="rfq_notes_ph" placeholder="Contoh: Muatan sparepart otomotif palet, estimasi 2 ritase/minggu" class="w-full text-sm px-3.5 py-2.5 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-brandOrange"></textarea>
                 </div>
 
                 <button type="submit" id="rfq-submit-btn" class="w-full bg-brandOrange hover:bg-orange-600 text-white font-bold py-3.5 rounded-lg shadow-md transition duration-200 text-sm flex items-center justify-center space-x-2">
-                    <span>Kirim Permintaan Tarif via WhatsApp</span>
+                    <span data-i18n="rfq_submit_btn">Kirim Permintaan Tarif via WhatsApp</span>
                 </button>
             </form>
         </div>
@@ -469,7 +519,7 @@
     <!-- KLIEN KAMI SECTION -->
     <section id="klien" class="py-16 bg-white border-t border-b border-gray-100">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <h3 class="text-xs font-bold uppercase tracking-widest text-gray-400 mb-10">
+            <h3 data-i18n="clients_title" class="text-xs font-bold uppercase tracking-widest text-gray-400 mb-10">
                 Telah Dipercaya Oleh Berbagai Perusahaan Terkemuka
             </h3>
             
@@ -504,38 +554,38 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="bg-brandBlue text-white rounded-3xl p-8 md:p-12 shadow-xl grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
                 <div>
-                    <h2 class="text-3xl font-bold mb-4">Mulai Kerja Sama Dengan Kami</h2>
-                    <p class="text-gray-300 mb-8">Butuh penawaran harga kontrak pengiriman atau informasi ketersediaan rute? Hubungi tim admin & operasional kami.</p>
+                    <h2 data-i18n="contact_title" class="text-3xl font-bold mb-4">Mulai Kerja Sama Dengan Kami</h2>
+                    <p data-i18n="contact_desc" class="text-gray-300 mb-8">Butuh penawaran harga kontrak pengiriman atau informasi ketersediaan rute? Hubungi tim admin &amp; operasional kami.</p>
                     
                     <div class="space-y-5 text-sm">
                         <div class="flex items-start space-x-4">
                             <span class="text-brandOrange text-xl">📞</span>
                             <div>
-                                <h4 class="font-bold">Telepon Kantor</h4>
+                                <h4 data-i18n="contact_phone_label" class="font-bold">Telepon Kantor</h4>
                                 <a href="tel:02189907478" class="text-gray-300 hover:text-white transition">(021) 89907478</a>
                             </div>
                         </div>
                         <div class="flex items-start space-x-4">
                             <span class="text-brandOrange text-xl">💬</span>
                             <div>
-                                <h4 class="font-bold">WhatsApp Bisnis</h4>
+                                <h4 data-i18n="contact_wa_label" class="font-bold">WhatsApp Bisnis</h4>
                                 <div class="space-y-0.5 text-gray-300">
                                     <p><a href="https://wa.me/6281211345055?text=Halo%20CV.%20Bagasmandiri" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">0812-1134-5055</a> &bull; <a href="https://wa.me/6285716327656?text=Halo%20CV.%20Bagasmandiri" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">0857-1632-7656</a></p>
-                                    <p class="text-gray-400 text-xs">Alternatif: <a href="https://wa.me/6285888240976?text=Halo%20CV.%20Bagasmandiri" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">0858-8824-0976</a></p>
+                                    <p class="text-gray-400 text-xs"><span data-i18n="contact_wa_alt">Alternatif:</span> <a href="https://wa.me/6285888240976?text=Halo%20CV.%20Bagasmandiri" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">0858-8824-0976</a></p>
                                 </div>
                             </div>
                         </div>
                         <div class="flex items-start space-x-4">
                             <span class="text-brandOrange text-xl">📧</span>
                             <div>
-                                <h4 class="font-bold">Email Resmi</h4>
+                                <h4 data-i18n="contact_email_label" class="font-bold">Email Resmi</h4>
                                 <a href="mailto:bagasmandiri39@gmail.com" class="text-gray-300 hover:text-white transition">bagasmandiri39@gmail.com</a>
                             </div>
                         </div>
                         <div class="flex items-start space-x-4">
                             <span class="text-brandOrange text-xl">📍</span>
                             <div>
-                                <h4 class="font-bold">Kantor Operasional</h4>
+                                <h4 data-i18n="contact_office_label" class="font-bold">Kantor Operasional</h4>
                                 <p class="text-gray-300">Jalan Melati XI No.39, Taman Sari, Lippo Cikarang, Kabupaten Bekasi, Jawa Barat 17530</p>
                             </div>
                         </div>
@@ -556,19 +606,19 @@
                     </iframe>
 
                     <!-- Badge Google Review Terverifikasi -->
-                    <div class="bg-white/10 p-3 rounded-xl mb-3 flex items-center justify-between text-xs">
-                        <div class="flex items-center space-x-2">
+                    <div class="bg-white/10 p-3 rounded-xl mb-3 flex items-center justify-between gap-2 text-xs">
+                        <div class="flex items-center space-x-2 shrink-0">
                             <span class="text-amber-400 text-sm">★★★★★</span>
                             <span class="font-bold">5.0 / 5.0</span>
                         </div>
-                        <span class="text-gray-300">Ulasan Google Bisnis Terverifikasi</span>
+                        <span data-i18n="contact_review_badge" class="text-gray-300 text-right">Ulasan Google Bisnis Terverifikasi</span>
                     </div>
 
-                    <a href="https://maps.google.com/?q=Cv.Bagas+mandiri+Lippo+Cikarang" target="_blank" rel="noopener noreferrer" class="block text-center text-xs bg-white/10 hover:bg-white/20 text-white py-2 rounded-lg mb-4 transition font-medium tracking-wide">
+                    <a href="https://maps.google.com/?q=Cv.Bagas+mandiri+Lippo+Cikarang" target="_blank" rel="noopener noreferrer" data-i18n="contact_maps_btn" class="block text-center text-xs bg-white/10 hover:bg-white/20 text-white py-2 rounded-lg mb-4 transition font-medium tracking-wide">
                         📍 Buka Rute di Google Maps
                     </a>
 
-                    <a href="https://wa.me/6281211345055?text=Halo%20CV.%20Bagasmandiri,%20saya%20tertarik%20untuk%20bekerja%20sama%20terkait%20layanan%20logistik." target="_blank" rel="noopener noreferrer" class="w-full text-center bg-brandOrange hover:bg-orange-600 text-white font-bold py-4 px-6 rounded-xl shadow-lg transition duration-200">
+                    <a href="https://wa.me/6281211345055?text=Halo%20CV.%20Bagasmandiri,%20saya%20tertarik%20untuk%20bekerja%20sama%20terkait%20layanan%20logistik." data-i18n-wa="wa_msg_contact" target="_blank" rel="noopener noreferrer" data-i18n="contact_wa_btn" class="w-full text-center bg-brandOrange hover:bg-orange-600 text-white font-bold py-4 px-6 rounded-xl shadow-lg transition duration-200">
                         Hubungi via WhatsApp (Fast Response)
                     </a>
                 </div>
@@ -579,19 +629,22 @@
     <!-- FOOTER -->
     <footer class="bg-gray-950 text-gray-400 py-8 border-t border-gray-900 text-center text-xs">
         <div class="max-w-7xl mx-auto px-4">
-            <p>&copy; 2026 CV. Bagasmandiri. All Rights Reserved.</p>
+            <p data-i18n="footer_copyright">&copy; 2026 CV. Bagasmandiri. All Rights Reserved.</p>
         </div>
     </footer>
 
     <!-- FLOATING WHATSAPP BUTTON -->
     <aside aria-label="Kontak Cepat WhatsApp" class="fixed bottom-6 right-6 z-50">
-        <a href="https://wa.me/6281211345055?text=Halo%20CV.%20Bagasmandiri,%20saya%20ingin%20tanya%20jadwal%20dan%20ketersediaan%20armada." target="_blank" rel="noopener noreferrer" class="flex items-center space-x-2 bg-green-500 hover:bg-green-600 text-white px-4 py-3 rounded-full shadow-2xl transition duration-300 transform hover:scale-105">
+        <a href="https://wa.me/6281211345055?text=Halo%20CV.%20Bagasmandiri,%20saya%20ingin%20tanya%20jadwal%20dan%20ketersediaan%20armada." data-i18n-wa="wa_msg_float" target="_blank" rel="noopener noreferrer" class="flex items-center space-x-2 bg-green-500 hover:bg-green-600 text-white px-4 py-3 rounded-full shadow-2xl transition duration-300 transform hover:scale-105">
             <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24">
                 <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.312.045-.694.072-2.123-.521-1.636-.677-2.735-2.316-2.822-2.428-.088-.113-.679-.904-.679-1.726 0-.821.431-1.226.584-1.391.154-.165.337-.206.449-.206.113 0 .225.001.324.006.104.005.244-.039.382.293.144.343.488 1.192.531 1.28.043.088.072.19.014.305-.058.114-.088.187-.174.29-.088.102-.185.228-.264.307-.089.088-.182.185-.078.363.104.178.463.765.994 1.238.683.609 1.259.798 1.437.886.178.088.283.074.389-.047.106-.122.454-.528.576-.708.121-.18.243-.15.405-.089.163.061 1.033.487 1.21.576.178.088.297.132.341.206.044.074.044.431-.1 1.036z"/>
             </svg>
-            <span class="text-xs font-bold tracking-wide hidden sm:inline">Chat WhatsApp</span>
+            <span data-i18n="float_wa" class="text-xs font-bold tracking-wide hidden sm:inline">Chat WhatsApp</span>
         </a>
     </aside>
+
+    <!-- MULTI-LANGUAGE DICTIONARY & ENGINE -->
+    <script src="translations.js"></script>
 
     <!-- SCRIPTS INTERAKTIF -->
     <script>
@@ -610,26 +663,42 @@
             });
         });
 
-        // 2. Simulasi Pengecekan Surat Jalan (Live Tracking Mockup)
+        // 2. Simulasi Pengecekan Surat Jalan (Live Tracking Mockup - Multi-Language)
         const trackingForm = document.getElementById('tracking-form');
         const trackingInput = document.getElementById('tracking-input');
         const trackingResult = document.getElementById('tracking-result');
+        let lastTrackedQuery = '';
+
+        function renderTrackingResult(query) {
+            if (!query) return;
+            const safeQuery = query.replace(/[<>&"']/g, (c) => ({
+                '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;', "'": '&#39;'
+            }[c]));
+
+            trackingResult.classList.remove('hidden');
+            trackingResult.className = "mt-6 p-4 rounded-xl max-w-lg mx-auto text-left border bg-emerald-50 border-emerald-200 text-emerald-800 text-xs space-y-1";
+            trackingResult.innerHTML = `
+                <div class="flex items-center justify-between mb-2">
+                    <span class="font-bold">${bmGetTranslation('track_res_sj')} ${safeQuery}</span>
+                    <span class="bg-emerald-200 text-emerald-900 px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider">${bmGetTranslation('track_res_badge')}</span>
+                </div>
+                <p><strong>${bmGetTranslation('track_res_fleet_label')}</strong> CDD Long Wingbox (B 9154 TSM)</p>
+                <p><strong>${bmGetTranslation('track_res_route_label')}</strong> ${bmGetTranslation('track_res_route_val')}</p>
+                <p><strong>${bmGetTranslation('track_res_status_label')}</strong> ${bmGetTranslation('track_res_status_val')}</p>
+            `;
+        }
 
         trackingForm.addEventListener('submit', (e) => {
             e.preventDefault();
-            const query = trackingInput.value.trim().toUpperCase();
-            trackingResult.classList.remove('hidden');
+            lastTrackedQuery = trackingInput.value.trim().toUpperCase();
+            renderTrackingResult(lastTrackedQuery);
+        });
 
-            trackingResult.className = "mt-6 p-4 rounded-xl max-w-lg mx-auto text-left border bg-emerald-50 border-emerald-200 text-emerald-800 text-xs";
-            trackingResult.innerHTML = `
-                <div class="flex items-center justify-between mb-2">
-                    <span class="font-bold">No. SJ: ${query}</span>
-                    <span class="bg-emerald-200 text-emerald-900 px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider">Sedang Berjalan</span>
-                </div>
-                <p><strong>Armada:</strong> CDD Long Wingbox (B 9154 TSM)</p>
-                <p><strong>Rute:</strong> Koridor MM2100 &rarr; KIIC Karawang</p>
-                <p><strong>Status:</strong> Pengiriman sesuai jadwal JIT. Hubungi dispatcher WhatsApp untuk koordinasi pintu bongkar pabrik.</p>
-            `;
+        // Re-render tracking card if language is switched while result is visible
+        window.addEventListener('bmLanguageChanged', () => {
+            if (lastTrackedQuery && !trackingResult.classList.contains('hidden')) {
+                renderTrackingResult(lastTrackedQuery);
+            }
         });
 
         // 3. RFQ WhatsApp & Google Apps Script Automation
@@ -642,19 +711,20 @@
         rfqForm.addEventListener('submit', (e) => {
             e.preventDefault();
             
+            const armadaSelect = document.getElementById('rfq-armada');
             const payload = {
                 name: document.getElementById('rfq-name').value,
-                armada: document.getElementById('rfq-armada').value,
+                armada: armadaSelect.value,
                 origin: document.getElementById('rfq-origin').value,
                 destination: document.getElementById('rfq-destination').value,
                 notes: document.getElementById('rfq-notes').value || '-'
             };
 
-            const originalBtnText = submitBtn.innerHTML;
-            submitBtn.innerHTML = '<span>Mencatat Penawaran...</span>';
+            const armadaLabel = armadaSelect.options[armadaSelect.selectedIndex]?.text || payload.armada;
+            submitBtn.innerHTML = `<span>${bmGetTranslation('rfq_submitting')}</span>`;
             submitBtn.disabled = true;
 
-            // Kirim ke Google Apps Script (jika URL sudah diganti)
+            // Kirim ke Google Apps Script (payload tetap standar agar kompatibel dengan sheet)
             if (!SCRIPT_URL.includes('GANTI_DENGAN_DEPLOYMENT_ID_ANDA')) {
                 fetch(SCRIPT_URL, {
                     method: 'POST',
@@ -664,13 +734,22 @@
                 }).catch(err => console.log('Log local sync:', err));
             }
 
-            // Susun template WhatsApp
-            const message = `Halo CV. Bagasmandiri,%0A%0ASaya ingin meminta penawaran harga pengiriman dengan rincian berikut:%0A- *Nama / Perusahaan:* ${encodeURIComponent(payload.name)}%0A- *Pilihan Armada:* ${encodeURIComponent(payload.armada)}%0A- *Asal Muat:* ${encodeURIComponent(payload.origin)}%0A- *Tujuan Bongkar:* ${encodeURIComponent(payload.destination)}%0A- *Catatan/Muatan:* ${encodeURIComponent(payload.notes)}%0A%0AMohon info ketersediaan unit dan estimasi tarifnya. Terima kasih!`;
+            // Susun template WhatsApp sesuai bahasa aktif
+            const rawMessage = [
+                bmGetTranslation('wa_rfq_intro'),
+                `- *${bmGetTranslation('wa_rfq_name')}:* ${payload.name}`,
+                `- *${bmGetTranslation('wa_rfq_fleet')}:* ${armadaLabel}`,
+                `- *${bmGetTranslation('wa_rfq_origin')}:* ${payload.origin}`,
+                `- *${bmGetTranslation('wa_rfq_dest')}:* ${payload.destination}`,
+                `- *${bmGetTranslation('wa_rfq_notes')}:* ${payload.notes}`,
+                '',
+                bmGetTranslation('wa_rfq_outro')
+            ].join('\n');
 
             setTimeout(() => {
-                submitBtn.innerHTML = originalBtnText;
+                submitBtn.innerHTML = `<span data-i18n="rfq_submit_btn">${bmGetTranslation('rfq_submit_btn')}</span>`;
                 submitBtn.disabled = false;
-                window.open(`https://wa.me/6281211345055?text=${message}`, '_blank');
+                window.open(`https://wa.me/6281211345055?text=${encodeURIComponent(rawMessage)}`, '_blank');
             }, 600);
         });
     </script>
