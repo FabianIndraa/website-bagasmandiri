@@ -31,7 +31,7 @@
         }
     </script>
 
-    <!-- CJK Typography, Anti-Overflow & Apple Liquid Glass System -->
+    <!-- CJK Typography, Anti-Overflow & iOS 26 Liquid Glass Aesthetic System -->
     <style>
         html, body {
             max-width: 100%;
@@ -55,158 +55,335 @@
             word-break: keep-all;
         }
 
-        /* ===== Apple Liquid Glass UI System ===== */
-        .liquid-glass-nav {
-            background: linear-gradient(180deg, rgba(10, 37, 64, 0.88) 0%, rgba(10, 37, 64, 0.78) 100%);
-            -webkit-backdrop-filter: blur(22px) saturate(185%);
-            backdrop-filter: blur(22px) saturate(185%);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.14);
-            box-shadow: 0 8px 30px rgba(3, 12, 26, 0.24), inset 0 -1px 0 rgba(255, 255, 255, 0.06);
+        /* =========================================================
+           iOS 26 LIQUID GLASS SYSTEM (Directional Specular Rim,
+           Cursor-Reactive Refraction, Soft Glow & Frosted Depth)
+           ========================================================= */
+
+        /* Ambient Luminous Ribbons for Glass Refraction (Hero & Contact) */
+        @keyframes liquidDriftA {
+            0%, 100% { transform: translate3d(0, 0, 0) rotate(-8deg) scale(1); }
+            50% { transform: translate3d(24px, -16px, 0) rotate(-3deg) scale(1.06); }
+        }
+        @keyframes liquidDriftB {
+            0%, 100% { transform: translate3d(0, 0, 0) rotate(12deg) scale(1); }
+            50% { transform: translate3d(-26px, 18px, 0) rotate(7deg) scale(1.08); }
+        }
+        .liquid-ribbon-purple {
+            background: radial-gradient(ellipse at 35% 45%, rgba(124, 58, 237, 0.42) 0%, rgba(76, 29, 149, 0.24) 42%, transparent 72%);
+            filter: blur(52px);
+            animation: liquidDriftA 16s ease-in-out infinite;
+        }
+        .liquid-ribbon-orange {
+            background: radial-gradient(ellipse at 65% 55%, rgba(249, 115, 22, 0.34) 0%, rgba(224, 122, 95, 0.28) 38%, rgba(190, 24, 93, 0.14) 60%, transparent 76%);
+            filter: blur(58px);
+            animation: liquidDriftB 18s ease-in-out infinite;
+        }
+        .liquid-ribbon-blue {
+            background: radial-gradient(ellipse at 50% 50%, rgba(56, 189, 248, 0.2) 0%, rgba(37, 99, 235, 0.22) 45%, transparent 74%);
+            filter: blur(60px);
+            animation: liquidDriftA 20s ease-in-out infinite reverse;
         }
 
+        /* Sticky Liquid Glass Navbar */
+        .liquid-glass-nav {
+            background: linear-gradient(180deg, rgba(8, 22, 42, 0.78) 0%, rgba(10, 32, 58, 0.68) 100%);
+            -webkit-backdrop-filter: blur(26px) saturate(210%);
+            backdrop-filter: blur(26px) saturate(210%);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+            box-shadow: 0 10px 32px rgba(3, 10, 24, 0.32),
+                        inset 0 1px 0 rgba(255, 255, 255, 0.16),
+                        inset 0 -1px 0 rgba(255, 255, 255, 0.05);
+        }
+
+        /* Core Liquid Glass Button Base */
         .liquid-btn {
             position: relative;
+            isolation: isolate;
             overflow: hidden;
-            -webkit-backdrop-filter: blur(18px) saturate(190%);
-            backdrop-filter: blur(18px) saturate(190%);
-            transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
-                        box-shadow 240ms cubic-bezier(0.22, 1, 0.36, 1),
-                        background 240ms ease,
-                        border-color 240ms ease;
+            -webkit-backdrop-filter: blur(22px) saturate(210%);
+            backdrop-filter: blur(22px) saturate(210%);
+            transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+                        box-shadow 280ms cubic-bezier(0.22, 1, 0.36, 1),
+                        background 260ms ease;
         }
-        .liquid-btn::before {
+        .liquid-btn > * {
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Directional Specular Glass Rim (Bright Top-Left & Bottom-Right Catchlights) */
+        .liquid-btn::before,
+        .liquid-glass-panel::before,
+        .bm-lang-menu::before {
             content: "";
             position: absolute;
             inset: 0;
             border-radius: inherit;
-            background: linear-gradient(180deg, rgba(255, 255, 255, 0.36) 0%, rgba(255, 255, 255, 0.06) 44%, rgba(255, 255, 255, 0) 100%);
+            padding: 1.25px;
+            background: linear-gradient(
+                135deg,
+                rgba(255, 255, 255, 0.82) 0%,
+                rgba(255, 255, 255, 0.24) 24%,
+                rgba(255, 255, 255, 0.04) 48%,
+                rgba(255, 255, 255, 0.18) 76%,
+                rgba(255, 255, 255, 0.68) 100%
+            );
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            mask-composite: exclude;
             pointer-events: none;
+            z-index: 3;
         }
+
+        /* Interactive Cursor-Reactive Liquid Specular Glare */
         .liquid-btn::after {
             content: "";
             position: absolute;
-            top: -40%;
-            left: -65%;
-            width: 45%;
-            height: 180%;
-            background: linear-gradient(105deg, transparent 0%, rgba(255, 255, 255, 0.35) 50%, transparent 100%);
-            transform: skewX(-20deg);
-            transition: left 550ms cubic-bezier(0.22, 1, 0.36, 1);
+            inset: 0;
+            border-radius: inherit;
+            background: radial-gradient(
+                130px circle at var(--mx, 50%) var(--my, 10%),
+                rgba(255, 255, 255, 0.44) 0%,
+                rgba(255, 255, 255, 0.14) 38%,
+                transparent 72%
+            );
+            opacity: 0.45;
+            transition: opacity 260ms ease;
             pointer-events: none;
+            z-index: 1;
         }
         .liquid-btn:hover::after {
-            left: 125%;
+            opacity: 1;
         }
         .liquid-btn:hover {
-            transform: translateY(-1.5px);
+            transform: translateY(-2px) scale(1.012);
         }
         .liquid-btn:active {
-            transform: scale(0.975) translateY(0);
+            transform: scale(0.97) translateY(0);
         }
 
-        /* Tinted Brand Orange Liquid Glass (Primary CTA) */
+        /* 1. Smoky Obsidian Liquid Glass (Apple "Sign in with Apple" & "Ask AI" Style) */
+        .liquid-glass-dark {
+            background: linear-gradient(
+                160deg,
+                rgba(255, 255, 255, 0.18) 0%,
+                rgba(14, 22, 38, 0.56) 36%,
+                rgba(8, 15, 28, 0.66) 72%,
+                rgba(255, 255, 255, 0.1) 100%
+            );
+            box-shadow: 0 14px 32px -10px rgba(2, 6, 18, 0.62),
+                        0 4px 12px -4px rgba(124, 58, 237, 0.18),
+                        inset 0 1.5px 1px rgba(255, 255, 255, 0.46),
+                        inset 0 -2px 6px rgba(255, 255, 255, 0.08);
+            color: #ffffff;
+        }
+        .liquid-glass-dark:hover {
+            background: linear-gradient(
+                160deg,
+                rgba(255, 255, 255, 0.25) 0%,
+                rgba(20, 32, 54, 0.62) 38%,
+                rgba(12, 22, 40, 0.72) 74%,
+                rgba(255, 255, 255, 0.16) 100%
+            );
+            box-shadow: 0 18px 38px -10px rgba(2, 6, 18, 0.7),
+                        0 6px 20px -4px rgba(224, 122, 95, 0.24),
+                        inset 0 1.5px 1.5px rgba(255, 255, 255, 0.6),
+                        inset 0 -2px 8px rgba(255, 255, 255, 0.14);
+        }
+
+        /* 2. Warm Orange Glossy Liquid Glass (Primary CTA - WhatsApp & RFQ) */
         .liquid-glass-primary {
-            background: linear-gradient(135deg, rgba(235, 134, 106, 0.9) 0%, rgba(224, 122, 95, 0.78) 55%, rgba(206, 94, 65, 0.88) 100%);
-            border: 1px solid rgba(255, 224, 212, 0.5);
-            box-shadow: 0 10px 26px -6px rgba(224, 122, 95, 0.55),
-                        inset 0 1px 1px rgba(255, 255, 255, 0.62),
-                        inset 0 -1px 2px rgba(130, 38, 16, 0.28);
+            background: linear-gradient(
+                145deg,
+                rgba(255, 168, 134, 0.82) 0%,
+                rgba(224, 122, 95, 0.74) 44%,
+                rgba(202, 82, 58, 0.84) 100%
+            );
+            box-shadow: 0 16px 34px -10px rgba(224, 122, 95, 0.62),
+                        0 4px 16px -4px rgba(249, 115, 22, 0.35),
+                        inset 0 2px 1.5px rgba(255, 255, 255, 0.62),
+                        inset 0 -3px 8px rgba(124, 28, 14, 0.26);
             color: #ffffff;
         }
         .liquid-glass-primary:hover {
-            background: linear-gradient(135deg, rgba(242, 144, 116, 0.96) 0%, rgba(229, 127, 99, 0.86) 55%, rgba(214, 98, 68, 0.94) 100%);
-            box-shadow: 0 14px 32px -6px rgba(224, 122, 95, 0.68),
-                        inset 0 1px 1.5px rgba(255, 255, 255, 0.72),
-                        inset 0 -1px 2px rgba(130, 38, 16, 0.25);
+            background: linear-gradient(
+                145deg,
+                rgba(255, 180, 148, 0.9) 0%,
+                rgba(232, 128, 100, 0.82) 44%,
+                rgba(212, 88, 62, 0.92) 100%
+            );
+            box-shadow: 0 20px 42px -10px rgba(235, 118, 86, 0.74),
+                        0 6px 20px -4px rgba(249, 115, 22, 0.45),
+                        inset 0 2px 2px rgba(255, 255, 255, 0.74),
+                        inset 0 -3px 8px rgba(124, 28, 14, 0.24);
         }
 
-        /* Clear Frosted Liquid Glass (On Dark Backgrounds: Hero, Navbar, Contact) */
+        /* 3. Clear Frosted Liquid Glass (Secondary Hero, Navbar Controls & Maps) */
         .liquid-glass-clear {
-            background: linear-gradient(135deg, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0.08) 52%, rgba(255, 255, 255, 0.14) 100%);
-            border: 1px solid rgba(255, 255, 255, 0.34);
-            box-shadow: 0 8px 24px -8px rgba(2, 10, 24, 0.45),
-                        inset 0 1px 1px rgba(255, 255, 255, 0.5),
-                        inset 0 -1px 1px rgba(255, 255, 255, 0.1);
+            background: linear-gradient(
+                155deg,
+                rgba(255, 255, 255, 0.24) 0%,
+                rgba(255, 255, 255, 0.08) 48%,
+                rgba(255, 255, 255, 0.14) 100%
+            );
+            box-shadow: 0 12px 28px -10px rgba(2, 10, 24, 0.48),
+                        inset 0 1.5px 1px rgba(255, 255, 255, 0.56),
+                        inset 0 -2px 5px rgba(255, 255, 255, 0.1);
             color: #ffffff;
         }
         .liquid-glass-clear:hover {
-            background: linear-gradient(135deg, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0.14) 52%, rgba(255, 255, 255, 0.22) 100%);
-            border-color: rgba(255, 255, 255, 0.5);
-            box-shadow: 0 12px 28px -8px rgba(2, 10, 24, 0.55),
-                        inset 0 1px 1.5px rgba(255, 255, 255, 0.65),
-                        inset 0 -1px 1px rgba(255, 255, 255, 0.15);
+            background: linear-gradient(
+                155deg,
+                rgba(255, 255, 255, 0.32) 0%,
+                rgba(255, 255, 255, 0.14) 48%,
+                rgba(255, 255, 255, 0.22) 100%
+            );
+            box-shadow: 0 16px 34px -10px rgba(2, 10, 24, 0.58),
+                        inset 0 1.5px 1.5px rgba(255, 255, 255, 0.72),
+                        inset 0 -2px 6px rgba(255, 255, 255, 0.16);
         }
 
-        /* Deep Navy Liquid Glass (Buttons on Light Backgrounds) */
-        .liquid-glass-navy {
-            background: linear-gradient(135deg, rgba(20, 56, 94, 0.92) 0%, rgba(10, 37, 64, 0.84) 55%, rgba(7, 27, 48, 0.94) 100%);
-            border: 1px solid rgba(162, 198, 236, 0.42);
-            box-shadow: 0 10px 24px -8px rgba(10, 37, 64, 0.55),
-                        inset 0 1px 1px rgba(255, 255, 255, 0.45),
-                        inset 0 -1px 2px rgba(0, 0, 0, 0.35);
-            color: #ffffff;
+        /* 4. Light-Mode Tinted Liquid Glass (Apple iOS 26 "Send" Pill Style on Light BG) */
+        .liquid-glass-light {
+            background: linear-gradient(
+                160deg,
+                rgba(241, 247, 255, 0.88) 0%,
+                rgba(216, 232, 248, 0.62) 48%,
+                rgba(236, 228, 250, 0.72) 100%
+            );
+            box-shadow: 0 14px 30px -10px rgba(10, 37, 64, 0.22),
+                        0 3px 10px -2px rgba(224, 122, 95, 0.14),
+                        inset 0 2px 2px rgba(255, 255, 255, 0.96),
+                        inset 0 -2px 6px rgba(10, 37, 64, 0.12),
+                        0 0 0 1px rgba(10, 37, 64, 0.09);
+            color: #0A2540;
         }
-        .liquid-glass-navy:hover {
-            background: linear-gradient(135deg, rgba(28, 70, 114, 0.96) 0%, rgba(14, 47, 82, 0.9) 55%, rgba(10, 37, 64, 0.96) 100%);
-            box-shadow: 0 14px 28px -8px rgba(10, 37, 64, 0.65),
-                        inset 0 1px 1.5px rgba(255, 255, 255, 0.55);
+        .liquid-glass-light::before {
+            background: linear-gradient(
+                135deg,
+                rgba(255, 255, 255, 0.98) 0%,
+                rgba(255, 255, 255, 0.45) 28%,
+                rgba(10, 37, 64, 0.08) 52%,
+                rgba(255, 255, 255, 0.55) 78%,
+                rgba(255, 255, 255, 0.95) 100%
+            );
+        }
+        .liquid-glass-light:hover {
+            background: linear-gradient(
+                160deg,
+                rgba(248, 251, 255, 0.95) 0%,
+                rgba(210, 229, 250, 0.78) 48%,
+                rgba(244, 226, 222, 0.82) 100%
+            );
+            box-shadow: 0 18px 34px -10px rgba(10, 37, 64, 0.28),
+                        0 6px 16px -4px rgba(224, 122, 95, 0.22),
+                        inset 0 2px 2.5px rgba(255, 255, 255, 1),
+                        inset 0 -2px 6px rgba(10, 37, 64, 0.14),
+                        0 0 0 1px rgba(10, 37, 64, 0.14);
         }
 
-        /* Emerald Liquid Glass (Floating WhatsApp Pill) */
+        /* 5. Emerald Liquid Glass (Floating WhatsApp Pill) */
         .liquid-glass-wa {
-            background: linear-gradient(135deg, rgba(37, 211, 102, 0.9) 0%, rgba(22, 163, 74, 0.82) 100%);
-            border: 1px solid rgba(187, 247, 208, 0.58);
-            box-shadow: 0 12px 28px -6px rgba(22, 163, 74, 0.58),
-                        inset 0 1px 1.5px rgba(255, 255, 255, 0.62),
-                        inset 0 -1px 2px rgba(6, 78, 59, 0.32);
+            background: linear-gradient(
+                145deg,
+                rgba(52, 226, 118, 0.88) 0%,
+                rgba(22, 163, 74, 0.78) 55%,
+                rgba(16, 134, 62, 0.88) 100%
+            );
+            box-shadow: 0 16px 34px -8px rgba(22, 163, 74, 0.6),
+                        inset 0 2px 1.5px rgba(255, 255, 255, 0.65),
+                        inset 0 -3px 8px rgba(6, 78, 59, 0.3);
             color: #ffffff;
         }
         .liquid-glass-wa:hover {
-            background: linear-gradient(135deg, rgba(42, 222, 108, 0.96) 0%, rgba(21, 178, 80, 0.9) 100%);
-            box-shadow: 0 16px 32px -6px rgba(22, 163, 74, 0.72),
-                        inset 0 1px 2px rgba(255, 255, 255, 0.75);
+            background: linear-gradient(
+                145deg,
+                rgba(64, 236, 128, 0.95) 0%,
+                rgba(24, 178, 82, 0.88) 55%,
+                rgba(18, 146, 68, 0.94) 100%
+            );
+            box-shadow: 0 20px 38px -8px rgba(22, 163, 74, 0.74),
+                        inset 0 2px 2px rgba(255, 255, 255, 0.76);
         }
 
-        /* Liquid Glass Pill Badge */
+        /* Liquid Glass Hero Badge & Frosted Containers */
+        .liquid-glass-panel {
+            position: relative;
+            isolation: isolate;
+            -webkit-backdrop-filter: blur(22px) saturate(195%);
+            backdrop-filter: blur(22px) saturate(195%);
+        }
         .liquid-glass-badge {
-            background: linear-gradient(135deg, rgba(224, 122, 95, 0.24) 0%, rgba(255, 255, 255, 0.08) 100%);
-            -webkit-backdrop-filter: blur(14px) saturate(170%);
-            backdrop-filter: blur(14px) saturate(170%);
-            border: 1px solid rgba(255, 192, 173, 0.32);
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28);
+            background: linear-gradient(135deg, rgba(224, 122, 95, 0.24) 0%, rgba(124, 58, 237, 0.14) 52%, rgba(255, 255, 255, 0.08) 100%);
+            box-shadow: 0 8px 24px -10px rgba(0, 0, 0, 0.45),
+                        inset 0 1px 1px rgba(255, 255, 255, 0.36);
         }
 
-        /* Liquid Glass Floating Language Menu */
+        /* Floating Liquid Glass Hero Action Dock (Squircle Frame inspired by iOS 26 Showcase) */
+        .liquid-glass-dock {
+            background: linear-gradient(
+                155deg,
+                rgba(255, 255, 255, 0.12) 0%,
+                rgba(12, 22, 40, 0.34) 48%,
+                rgba(255, 255, 255, 0.06) 100%
+            );
+            box-shadow: 0 24px 50px -16px rgba(2, 6, 18, 0.65),
+                        inset 0 1.5px 1px rgba(255, 255, 255, 0.3),
+                        inset 0 -1px 2px rgba(255, 255, 255, 0.08);
+        }
+
+        /* Light-Mode Liquid Glass Stats Bar */
+        .liquid-glass-stats {
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.92) 0%, rgba(248, 250, 254, 0.86) 100%);
+            -webkit-backdrop-filter: blur(24px) saturate(180%);
+            backdrop-filter: blur(24px) saturate(180%);
+            box-shadow: 0 20px 44px -16px rgba(10, 37, 64, 0.14),
+                        0 0 0 1px rgba(10, 37, 64, 0.06),
+                        inset 0 1.5px 1px rgba(255, 255, 255, 0.95);
+        }
+
+        /* Floating Liquid Glass Language Popover (Apple "Share" Menu Style) */
         .bm-lang-menu {
-            background: linear-gradient(160deg, rgba(14, 42, 72, 0.88) 0%, rgba(8, 25, 45, 0.92) 100%);
-            -webkit-backdrop-filter: blur(26px) saturate(200%);
-            backdrop-filter: blur(26px) saturate(200%);
-            border: 1px solid rgba(255, 255, 255, 0.26);
-            box-shadow: 0 20px 44px -10px rgba(2, 10, 24, 0.68),
-                        inset 0 1px 1px rgba(255, 255, 255, 0.38);
+            background: linear-gradient(160deg, rgba(16, 28, 48, 0.84) 0%, rgba(8, 16, 30, 0.9) 100%);
+            -webkit-backdrop-filter: blur(30px) saturate(220%);
+            backdrop-filter: blur(30px) saturate(220%);
+            box-shadow: 0 24px 54px -12px rgba(2, 6, 18, 0.78),
+                        inset 0 1.5px 1px rgba(255, 255, 255, 0.34);
             opacity: 0;
             visibility: hidden;
-            transform: translateY(-6px) scale(0.96);
+            transform: translateY(-8px) scale(0.95);
             transform-origin: top right;
-            transition: opacity 180ms ease, transform 220ms cubic-bezier(0.22, 1, 0.36, 1), visibility 180ms;
+            transition: opacity 180ms ease, transform 240ms cubic-bezier(0.22, 1, 0.36, 1), visibility 180ms;
         }
         .bm-lang-menu.is-open {
             opacity: 1;
             visibility: visible;
             transform: translateY(0) scale(1);
         }
+        .bm-lang-option {
+            border-radius: 9999px !important;
+            border: 1px solid transparent;
+        }
+        .bm-lang-option:hover {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0.08) 100%) !important;
+            border-color: rgba(255, 255, 255, 0.22);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3);
+        }
         .bm-lang-option.is-active {
-            background: rgba(255, 255, 255, 0.16);
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24);
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.22) 0%, rgba(224, 122, 95, 0.22) 100%) !important;
+            border-color: rgba(255, 255, 255, 0.32);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.38);
             color: #ffffff;
             font-weight: 600;
         }
 
         /* Mobile Drawer Liquid Glass */
         .liquid-glass-drawer {
-            background: linear-gradient(180deg, rgba(10, 37, 64, 0.94) 0%, rgba(7, 25, 44, 0.96) 100%);
-            -webkit-backdrop-filter: blur(24px) saturate(185%);
-            backdrop-filter: blur(24px) saturate(185%);
+            background: linear-gradient(180deg, rgba(10, 26, 48, 0.92) 0%, rgba(7, 18, 34, 0.96) 100%);
+            -webkit-backdrop-filter: blur(28px) saturate(200%);
+            backdrop-filter: blur(28px) saturate(200%);
         }
     </style>
 </head>
@@ -241,14 +418,14 @@
                     <!-- Desktop Custom SVG Flag Liquid Glass Language Switcher -->
                     <div class="bm-lang-dropdown relative pl-2 border-l border-white/15">
                         <button type="button" aria-label="Select Language" aria-haspopup="listbox" aria-expanded="false"
-                            class="bm-lang-trigger liquid-btn liquid-glass-clear flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold cursor-pointer">
+                            class="bm-lang-trigger liquid-btn liquid-glass-dark flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold cursor-pointer">
                             <span class="bm-lang-current-flag flex items-center"></span>
                             <span class="bm-lang-current-code tracking-wide">ID</span>
                             <svg class="bm-lang-chevron w-3.5 h-3.5 text-white/80 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
                             </svg>
                         </button>
-                        <div role="listbox" class="bm-lang-menu absolute right-0 mt-2.5 w-44 p-1.5 rounded-2xl z-50 space-y-0.5"></div>
+                        <div role="listbox" class="bm-lang-menu absolute right-0 mt-3 w-44 p-1.5 rounded-2xl z-50 space-y-1"></div>
                     </div>
                 </div>
 
@@ -256,17 +433,17 @@
                 <div class="lg:hidden flex items-center space-x-1.5 shrink-0">
                     <div class="bm-lang-dropdown relative">
                         <button type="button" aria-label="Select Language" aria-haspopup="listbox" aria-expanded="false"
-                            class="bm-lang-trigger liquid-btn liquid-glass-clear flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-[11px] font-semibold cursor-pointer">
+                            class="bm-lang-trigger liquid-btn liquid-glass-dark flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-[11px] font-semibold cursor-pointer">
                             <span class="bm-lang-current-flag flex items-center"></span>
                             <span class="bm-lang-current-code tracking-wide">ID</span>
                             <svg class="bm-lang-chevron w-3 h-3 text-white/80 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
                             </svg>
                         </button>
-                        <div role="listbox" class="bm-lang-menu absolute right-0 mt-2.5 w-44 p-1.5 rounded-2xl z-50 space-y-0.5"></div>
+                        <div role="listbox" class="bm-lang-menu absolute right-0 mt-3 w-44 p-1.5 rounded-2xl z-50 space-y-1"></div>
                     </div>
 
-                    <button id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" class="liquid-btn liquid-glass-clear p-2 rounded-full text-white focus:outline-none">
+                    <button id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" class="liquid-btn liquid-glass-dark p-2 rounded-full text-white focus:outline-none">
                         <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
                         </svg>
@@ -277,34 +454,45 @@
 
         <!-- Mobile Menu Dropdown -->
         <div id="mobile-menu" class="hidden lg:hidden liquid-glass-drawer border-t border-white/15 px-4 pt-3 pb-5 space-y-1.5 text-sm font-medium">
-            <a href="#home" data-i18n="nav_home" class="block py-2 px-3 rounded-xl hover:bg-white/10 hover:text-brandOrange transition mobile-nav-link">Home</a>
-            <a href="#tentang" data-i18n="nav_about" class="block py-2 px-3 rounded-xl hover:bg-white/10 hover:text-brandOrange transition mobile-nav-link">Tentang Kami</a>
-            <a href="#keunggulan" data-i18n="nav_advantages" class="block py-2 px-3 rounded-xl hover:bg-white/10 hover:text-brandOrange transition mobile-nav-link">Keunggulan</a>
-            <a href="#armada" data-i18n="nav_fleet" class="block py-2 px-3 rounded-xl hover:bg-white/10 hover:text-brandOrange transition mobile-nav-link">Armada</a>
-            <a href="#tracking" data-i18n="nav_tracking_mobile" class="block py-2 px-3 rounded-xl hover:bg-white/10 hover:text-brandOrange transition mobile-nav-link">Cek Status Resi</a>
-            <a href="#testimoni" data-i18n="nav_testimonials_mobile" class="block py-2 px-3 rounded-xl hover:bg-white/10 hover:text-brandOrange transition mobile-nav-link">Testimoni Klien</a>
-            <a href="#rfq" data-i18n="nav_rfq" class="block py-2 px-3 rounded-xl hover:bg-white/10 hover:text-brandOrange transition mobile-nav-link">Minta Penawaran</a>
-            <a href="#kontak" data-i18n="nav_contact" class="block py-2 px-3 rounded-xl hover:bg-white/10 hover:text-brandOrange transition mobile-nav-link">Kontak</a>
+            <a href="#home" data-i18n="nav_home" class="block py-2 px-3 rounded-full hover:bg-white/10 hover:text-brandOrange transition mobile-nav-link">Home</a>
+            <a href="#tentang" data-i18n="nav_about" class="block py-2 px-3 rounded-full hover:bg-white/10 hover:text-brandOrange transition mobile-nav-link">Tentang Kami</a>
+            <a href="#keunggulan" data-i18n="nav_advantages" class="block py-2 px-3 rounded-full hover:bg-white/10 hover:text-brandOrange transition mobile-nav-link">Keunggulan</a>
+            <a href="#armada" data-i18n="nav_fleet" class="block py-2 px-3 rounded-full hover:bg-white/10 hover:text-brandOrange transition mobile-nav-link">Armada</a>
+            <a href="#tracking" data-i18n="nav_tracking_mobile" class="block py-2 px-3 rounded-full hover:bg-white/10 hover:text-brandOrange transition mobile-nav-link">Cek Status Resi</a>
+            <a href="#testimoni" data-i18n="nav_testimonials_mobile" class="block py-2 px-3 rounded-full hover:bg-white/10 hover:text-brandOrange transition mobile-nav-link">Testimoni Klien</a>
+            <a href="#rfq" data-i18n="nav_rfq" class="block py-2 px-3 rounded-full hover:bg-white/10 hover:text-brandOrange transition mobile-nav-link">Minta Penawaran</a>
+            <a href="#kontak" data-i18n="nav_contact" class="block py-2 px-3 rounded-full hover:bg-white/10 hover:text-brandOrange transition mobile-nav-link">Kontak</a>
         </div>
     </nav>
 
-    <!-- HERO SECTION -->
-    <section id="home" class="relative bg-brandBlue text-white py-20 sm:py-24 md:py-32 overflow-hidden">
+    <!-- HERO SECTION WITH AMBIENT LIQUID LIGHT RIBBONS -->
+    <section id="home" class="relative bg-[#07192E] text-white py-20 sm:py-24 md:py-32 overflow-hidden">
+        <!-- Base Logistics Background Photo -->
         <div class="absolute inset-0 opacity-15 bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&q=80&w=1200');"></div>
+
+        <!-- Smooth Luminous Liquid Light Ribbons (Deep Purple, Royal Blue & Warm Orange) -->
+        <div aria-hidden="true" class="pointer-events-none absolute inset-0 overflow-hidden">
+            <div class="liquid-ribbon-purple absolute -top-24 -left-24 w-[460px] h-[340px] sm:w-[680px] sm:h-[460px] rounded-full"></div>
+            <div class="liquid-ribbon-orange absolute -bottom-28 right-[-80px] sm:right-6 w-[440px] h-[320px] sm:w-[660px] sm:h-[440px] rounded-full"></div>
+            <div class="liquid-ribbon-blue absolute top-1/3 left-1/3 w-[380px] h-[260px] sm:w-[540px] sm:h-[360px] rounded-full"></div>
+        </div>
+
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             <div class="max-w-3xl">
-                <span data-i18n="hero_badge" class="liquid-glass-badge text-brandOrange font-bold tracking-wider uppercase px-4 py-1.5 rounded-full text-xs sm:text-sm inline-block mb-4">Spesialis Jasa Pengiriman Logistik &amp; Trucking</span>
-                <h1 data-i18n="hero_title" class="text-3xl sm:text-5xl md:text-6xl font-extrabold my-4 leading-tight">
+                <span data-i18n="hero_badge" class="liquid-glass-panel liquid-glass-badge text-brandOrange font-bold tracking-wider uppercase px-4 py-1.5 rounded-full text-xs sm:text-sm inline-block mb-4">Spesialis Jasa Pengiriman Logistik &amp; Trucking</span>
+                <h1 data-i18n="hero_title" class="text-3xl sm:text-5xl md:text-6xl font-extrabold my-4 leading-tight tracking-tight">
                     Solusi Transportasi &amp; Rantai Pasok Industri Andal
                 </h1>
-                <p data-i18n="hero_desc" class="text-base sm:text-lg text-gray-300 mb-8 leading-relaxed">
+                <p data-i18n="hero_desc" class="text-base sm:text-lg text-gray-200/90 mb-8 leading-relaxed">
                     Berdiri sejak tahun 2015, CV. Bagasmandiri menghadirkan solusi logistik regional yang aman, efisien, dan tepat waktu untuk berbagai industri manufaktur dan otomotif terkemuka.
                 </p>
-                <div class="flex flex-wrap gap-3.5 items-center">
-                    <a href="https://wa.me/6281211345055?text=Halo%20CV.%20Bagasmandiri,%20saya%20ingin%20berkonsultasi%20mengenai%20kebutuhan%20jasa%20logistik%20dan%20trucking." data-i18n-wa="wa_msg_hero" target="_blank" rel="noopener noreferrer" class="liquid-btn liquid-glass-primary font-bold px-7 py-3.5 rounded-full flex items-center space-x-2 text-sm sm:text-base">
+
+                <!-- iOS 26 Liquid Glass Action Dock -->
+                <div class="liquid-glass-panel liquid-glass-dock inline-flex flex-wrap gap-3 items-center p-2.5 sm:p-3 rounded-[28px] max-w-full">
+                    <a href="https://wa.me/6281211345055?text=Halo%20CV.%20Bagasmandiri,%20saya%20ingin%20berkonsultasi%20mengenai%20kebutuhan%20jasa%20logistik%20dan%20trucking." data-i18n-wa="wa_msg_hero" target="_blank" rel="noopener noreferrer" class="liquid-btn liquid-glass-primary font-bold px-6 sm:px-7 py-3.5 rounded-full flex items-center space-x-2 text-sm sm:text-base">
                         <span data-i18n="hero_cta_wa">Hubungi via WhatsApp</span>
                     </a>
-                    <a href="#rfq" data-i18n="hero_cta_rfq" class="liquid-btn liquid-glass-clear font-semibold px-6 py-3.5 rounded-full text-sm sm:text-base">
+                    <a href="#rfq" data-i18n="hero_cta_rfq" class="liquid-btn liquid-glass-dark font-semibold px-6 py-3.5 rounded-full text-sm sm:text-base">
                         Minta Estimasi Tarif
                     </a>
                     <a href="images/compro-bagasmandiri.pdf" download="Company-Profile-CV-Bagasmandiri.pdf" target="_blank" class="liquid-btn liquid-glass-clear font-medium px-5 py-3.5 rounded-full flex items-center space-x-2 text-sm group">
@@ -319,9 +507,9 @@
     </section>
 
     <!-- METRIK STATISTIK PENCAPAIAN OPERASIONAL -->
-    <div class="px-4 sm:px-6 lg:px-8 relative z-20 -mt-6">
-        <section class="bg-white py-8 sm:py-10 border border-gray-200/80 shadow-md max-w-6xl mx-auto rounded-2xl">
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center divide-y md:divide-y-0 md:divide-x divide-gray-200">
+    <div class="px-4 sm:px-6 lg:px-8 relative z-20 -mt-7">
+        <section class="liquid-glass-stats py-8 sm:py-10 max-w-6xl mx-auto rounded-3xl">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center divide-y md:divide-y-0 md:divide-x divide-gray-200/80">
                 <div class="px-3 sm:px-4">
                     <span class="text-3xl md:text-4xl font-extrabold text-brandBlue block">10+</span>
                     <span data-i18n="stat_exp_label" class="text-xs uppercase tracking-wider text-gray-500 font-medium">Tahun Pengalaman Logistik</span>
@@ -547,21 +735,26 @@
         </div>
     </section>
 
-    <!-- SECTION FITUR CEK SURAT JALAN / RESI SEDERHANA -->
-    <section id="tracking" class="py-16 bg-white border-b border-gray-200">
-        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+    <!-- SECTION FITUR CEK SURAT JALAN / RESI (LIGHT-MODE LIQUID GLASS BAR) -->
+    <section id="tracking" class="relative py-16 bg-gradient-to-b from-white via-slate-50/70 to-white border-b border-gray-200 overflow-hidden">
+        <!-- Soft Light-Mode Ambient Tint behind the Frosted Pill -->
+        <div aria-hidden="true" class="pointer-events-none absolute inset-0 flex items-center justify-center">
+            <div class="w-[520px] h-[180px] rounded-full bg-gradient-to-r from-indigo-200/35 via-sky-200/35 to-orange-200/35 blur-3xl"></div>
+        </div>
+
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
             <span data-i18n="track_eyebrow" class="text-brandOrange font-bold text-xs uppercase tracking-wider">Live Check</span>
             <h2 data-i18n="track_title" class="text-3xl font-bold text-brandBlue mt-1 mb-3">Cek Status Pengiriman Surat Jalan (SJ)</h2>
             <p data-i18n="track_desc" class="text-gray-600 text-sm max-w-xl mx-auto mb-6">Masukkan nomor Surat Jalan atau nomor referensi DO pengiriman Anda untuk pengecekan cepat status unit operasional di rute.</p>
 
             <form id="tracking-form" class="flex flex-col sm:flex-row gap-3 max-w-lg mx-auto">
-                <input type="text" id="tracking-input" required data-i18n-placeholder="track_placeholder" placeholder="Contoh: BM-2026-089 atau 80154" class="flex-1 text-sm px-4 py-3 rounded-full border border-gray-300 focus:outline-none focus:ring-2 focus:ring-brandOrange">
-                <button type="submit" data-i18n="track_btn" class="liquid-btn liquid-glass-navy font-bold px-7 py-3 rounded-full text-sm whitespace-nowrap">
+                <input type="text" id="tracking-input" required data-i18n-placeholder="track_placeholder" placeholder="Contoh: BM-2026-089 atau 80154" class="flex-1 text-sm px-5 py-3.5 rounded-full bg-white/85 backdrop-blur-md border border-gray-200/90 shadow-sm focus:outline-none focus:ring-2 focus:ring-brandOrange">
+                <button type="submit" data-i18n="track_btn" class="liquid-btn liquid-glass-light font-bold px-8 py-3.5 rounded-full text-sm whitespace-nowrap">
                     Lacak Status
                 </button>
             </form>
 
-            <div id="tracking-result" class="hidden mt-6 p-4 rounded-xl max-w-lg mx-auto text-left border"></div>
+            <div id="tracking-result" class="hidden mt-6 p-4 rounded-2xl max-w-lg mx-auto text-left border"></div>
         </div>
     </section>
 
@@ -638,7 +831,7 @@
                 <p data-i18n="rfq_subtitle" class="text-gray-600 text-sm mt-2">Isi detail kebutuhan rute pengiriman industri Anda. Data penawaran akan langsung tercatat dan terhubung ke WhatsApp resmi operasional.</p>
             </div>
 
-            <form id="rfq-form" class="bg-gray-50 p-6 sm:p-8 rounded-2xl border border-gray-200 shadow-sm space-y-4">
+            <form id="rfq-form" class="bg-gray-50 p-6 sm:p-8 rounded-3xl border border-gray-200 shadow-sm space-y-4">
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                         <label for="rfq-name" data-i18n="rfq_name_label" class="block text-xs font-semibold text-gray-700 mb-1">Nama Perusahaan / PIC *</label>
@@ -711,11 +904,17 @@
         </div>
     </section>
 
-    <!-- KONTAK SECTION -->
+    <!-- KONTAK SECTION WITH SUBTLE LIQUID AMBIENT GLOW -->
     <section id="kontak" class="py-20 bg-white">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="bg-brandBlue text-white rounded-3xl p-6 sm:p-8 md:p-12 shadow-xl grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
-                <div>
+            <div class="relative overflow-hidden bg-[#07192E] text-white rounded-3xl p-6 sm:p-8 md:p-12 shadow-2xl grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                <!-- Ambient Liquid Glow behind Glass Elements -->
+                <div aria-hidden="true" class="pointer-events-none absolute inset-0 overflow-hidden">
+                    <div class="liquid-ribbon-purple absolute -top-24 -left-16 w-80 h-80 rounded-full opacity-80"></div>
+                    <div class="liquid-ribbon-orange absolute -bottom-24 -right-12 w-96 h-80 rounded-full opacity-80"></div>
+                </div>
+
+                <div class="relative z-10">
                     <h2 data-i18n="contact_title" class="text-3xl font-bold mb-4">Mulai Kerja Sama Dengan Kami</h2>
                     <p data-i18n="contact_desc" class="text-gray-300 mb-8">Butuh penawaran harga kontrak pengiriman atau informasi ketersediaan rute? Hubungi tim admin &amp; operasional kami.</p>
                     
@@ -754,7 +953,7 @@
                     </div>
                 </div>
 
-                <div class="flex flex-col items-stretch justify-center bg-white/5 p-5 sm:p-6 rounded-2xl border border-white/10">
+                <div class="relative z-10 liquid-glass-panel liquid-glass-dock flex flex-col items-stretch justify-center p-5 sm:p-6 rounded-3xl">
                     <!-- Google Maps Embed -->
                     <iframe 
                         src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d495.66615601643116!2d107.1373699977994!3d-6.351402332062754!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e699a37944d006d%3A0xf5002d0a3f092a50!2sCv.Bagas%20mandiri!5e0!3m2!1sid!2sid!4v1784084039471!5m2!1sid!2sid" 
@@ -764,19 +963,19 @@
                         allowfullscreen="" 
                         loading="lazy" 
                         referrerpolicy="strict-origin-when-cross-origin" 
-                        class="rounded-xl mb-3">
+                        class="rounded-2xl mb-3">
                     </iframe>
 
                     <!-- Badge Google Review Terverifikasi -->
-                    <div class="bg-white/10 p-3 rounded-xl mb-3 flex items-center justify-between gap-2 text-xs">
+                    <div class="bg-white/10 backdrop-blur-md p-3 rounded-2xl border border-white/15 mb-3 flex items-center justify-between gap-2 text-xs">
                         <div class="flex items-center space-x-2 shrink-0">
                             <span class="text-amber-400 text-sm">★★★★★</span>
                             <span class="font-bold">5.0 / 5.0</span>
                         </div>
-                        <span data-i18n="contact_review_badge" class="text-gray-300 text-right">Ulasan Google Bisnis Terverifikasi</span>
+                        <span data-i18n="contact_review_badge" class="text-gray-200 text-right">Ulasan Google Bisnis Terverifikasi</span>
                     </div>
 
-                    <a href="https://maps.google.com/?q=Cv.Bagas+mandiri+Lippo+Cikarang" target="_blank" rel="noopener noreferrer" data-i18n="contact_maps_btn" class="liquid-btn liquid-glass-clear block text-center text-xs py-2.5 rounded-full mb-4 font-medium tracking-wide">
+                    <a href="https://maps.google.com/?q=Cv.Bagas+mandiri+Lippo+Cikarang" target="_blank" rel="noopener noreferrer" data-i18n="contact_maps_btn" class="liquid-btn liquid-glass-dark block text-center text-xs py-3 rounded-full mb-3.5 font-medium tracking-wide">
                         📍 Buka Rute di Google Maps
                     </a>
 
@@ -810,6 +1009,21 @@
 
     <!-- SCRIPTS INTERAKTIF -->
     <script>
+        // 0. Interactive Cursor-Reactive Liquid Glass Specular Glare
+        document.querySelectorAll('.liquid-btn').forEach((btn) => {
+            btn.addEventListener('pointermove', (e) => {
+                const rect = btn.getBoundingClientRect();
+                const x = ((e.clientX - rect.left) / rect.width) * 100;
+                const y = ((e.clientY - rect.top) / rect.height) * 100;
+                btn.style.setProperty('--mx', `${x.toFixed(1)}%`);
+                btn.style.setProperty('--my', `${y.toFixed(1)}%`);
+            });
+            btn.addEventListener('pointerleave', () => {
+                btn.style.setProperty('--mx', '50%');
+                btn.style.setProperty('--my', '10%');
+            });
+        });
+
         // 1. Hamburger Menu Toggle
         const menuBtn = document.getElementById('mobile-menu-btn');
         const mobileMenu = document.getElementById('mobile-menu');
@@ -840,11 +1054,11 @@
             }[c]));
 
             trackingResult.classList.remove('hidden');
-            trackingResult.className = "mt-6 p-4 rounded-xl max-w-lg mx-auto text-left border bg-emerald-50 border-emerald-200 text-emerald-800 text-xs space-y-1";
+            trackingResult.className = "mt-6 p-4 rounded-2xl max-w-lg mx-auto text-left border bg-emerald-50/90 backdrop-blur-md border-emerald-200 text-emerald-800 text-xs space-y-1 shadow-sm";
             trackingResult.innerHTML = `
                 <div class="flex items-center justify-between mb-2">
                     <span class="font-bold">${bmGetTranslation('track_res_sj')} ${safeQuery}</span>
-                    <span class="bg-emerald-200 text-emerald-900 px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider">${bmGetTranslation('track_res_badge')}</span>
+                    <span class="bg-emerald-200 text-emerald-900 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider">${bmGetTranslation('track_res_badge')}</span>
                 </div>
                 <p><strong>${bmGetTranslation('track_res_fleet_label')}</strong> CDD Long Wingbox (B 9154 TSM)</p>
                 <p><strong>${bmGetTranslation('track_res_route_label')}</strong> ${bmGetTranslation('track_res_route_val')}</p>
