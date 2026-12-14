@@ -31,8 +31,18 @@
         }
     </script>
 
-    <!-- CJK Typography, Anti-Overflow & iOS 26 Liquid Glass Aesthetic System -->
+    <!-- CJK Typography, Anti-Overflow & 8 Motion Words Choreography System -->
     <style>
+        :root {
+            --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+            --ease-spring-soft: cubic-bezier(0.22, 1.24, 0.36, 1);
+            --ease-enter: cubic-bezier(0.16, 1, 0.3, 1);
+            --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+            --dur-enter: 250ms;
+            --dur-exit: 150ms;
+            --stagger-step: 40ms;
+        }
+
         html, body {
             max-width: 100%;
             overflow-x: clip;
@@ -56,341 +66,492 @@
         }
 
         /* =========================================================
-           iOS 26 LIQUID GLASS SYSTEM (Directional Specular Rim,
-           Cursor-Reactive Refraction, Soft Glow & Frosted Depth)
+           1. TACTILE CLEAN BUTTONS & SPRING MOTION (02/08)
            ========================================================= */
-
-        /* Ambient Luminous Ribbons for Glass Refraction (Hero & Contact) */
-        @keyframes liquidDriftA {
-            0%, 100% { transform: translate3d(0, 0, 0) rotate(-8deg) scale(1); }
-            50% { transform: translate3d(24px, -16px, 0) rotate(-3deg) scale(1.06); }
-        }
-        @keyframes liquidDriftB {
-            0%, 100% { transform: translate3d(0, 0, 0) rotate(12deg) scale(1); }
-            50% { transform: translate3d(-26px, 18px, 0) rotate(7deg) scale(1.08); }
-        }
-        .liquid-ribbon-purple {
-            background: radial-gradient(ellipse at 35% 45%, rgba(124, 58, 237, 0.42) 0%, rgba(76, 29, 149, 0.24) 42%, transparent 72%);
-            filter: blur(52px);
-            animation: liquidDriftA 16s ease-in-out infinite;
-        }
-        .liquid-ribbon-orange {
-            background: radial-gradient(ellipse at 65% 55%, rgba(249, 115, 22, 0.34) 0%, rgba(224, 122, 95, 0.28) 38%, rgba(190, 24, 93, 0.14) 60%, transparent 76%);
-            filter: blur(58px);
-            animation: liquidDriftB 18s ease-in-out infinite;
-        }
-        .liquid-ribbon-blue {
-            background: radial-gradient(ellipse at 50% 50%, rgba(56, 189, 248, 0.2) 0%, rgba(37, 99, 235, 0.22) 45%, transparent 74%);
-            filter: blur(60px);
-            animation: liquidDriftA 20s ease-in-out infinite reverse;
-        }
-
-        /* Sticky Liquid Glass Navbar */
-        .liquid-glass-nav {
-            background: linear-gradient(180deg, rgba(8, 22, 42, 0.78) 0%, rgba(10, 32, 58, 0.68) 100%);
-            -webkit-backdrop-filter: blur(26px) saturate(210%);
-            backdrop-filter: blur(26px) saturate(210%);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.14);
-            box-shadow: 0 10px 32px rgba(3, 10, 24, 0.32),
-                        inset 0 1px 0 rgba(255, 255, 255, 0.16),
-                        inset 0 -1px 0 rgba(255, 255, 255, 0.05);
-        }
-
-        /* Core Liquid Glass Button Base */
-        .liquid-btn {
+        .motion-btn {
             position: relative;
-            isolation: isolate;
-            overflow: hidden;
-            -webkit-backdrop-filter: blur(22px) saturate(210%);
-            backdrop-filter: blur(22px) saturate(210%);
-            transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
-                        box-shadow 280ms cubic-bezier(0.22, 1, 0.36, 1),
-                        background 260ms ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            border-radius: 9999px;
+            transition: transform 360ms var(--ease-spring),
+                        background-color 200ms ease,
+                        box-shadow 250ms ease,
+                        border-color 200ms ease,
+                        color 200ms ease;
+            will-change: transform;
         }
-        .liquid-btn > * {
-            position: relative;
-            z-index: 2;
+        .motion-btn:hover {
+            transform: translateY(-2px);
         }
-
-        /* Directional Specular Glass Rim (Bright Top-Left & Bottom-Right Catchlights) */
-        .liquid-btn::before,
-        .liquid-glass-panel::before,
-        .bm-lang-menu::before {
-            content: "";
-            position: absolute;
-            inset: 0;
-            border-radius: inherit;
-            padding: 1.25px;
-            background: linear-gradient(
-                135deg,
-                rgba(255, 255, 255, 0.82) 0%,
-                rgba(255, 255, 255, 0.24) 24%,
-                rgba(255, 255, 255, 0.04) 48%,
-                rgba(255, 255, 255, 0.18) 76%,
-                rgba(255, 255, 255, 0.68) 100%
-            );
-            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-            -webkit-mask-composite: xor;
-            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-            mask-composite: exclude;
-            pointer-events: none;
-            z-index: 3;
+        .motion-btn:active {
+            transform: scale(0.95) translateY(0);
+            transition-duration: 110ms;
         }
 
-        /* Interactive Cursor-Reactive Liquid Specular Glare */
-        .liquid-btn::after {
-            content: "";
-            position: absolute;
-            inset: 0;
-            border-radius: inherit;
-            background: radial-gradient(
-                130px circle at var(--mx, 50%) var(--my, 10%),
-                rgba(255, 255, 255, 0.44) 0%,
-                rgba(255, 255, 255, 0.14) 38%,
-                transparent 72%
-            );
-            opacity: 0.45;
-            transition: opacity 260ms ease;
-            pointer-events: none;
-            z-index: 1;
-        }
-        .liquid-btn:hover::after {
-            opacity: 1;
-        }
-        .liquid-btn:hover {
-            transform: translateY(-2px) scale(1.012);
-        }
-        .liquid-btn:active {
-            transform: scale(0.97) translateY(0);
-        }
-
-        /* 1. Smoky Obsidian Liquid Glass (Apple "Sign in with Apple" & "Ask AI" Style) */
-        .liquid-glass-dark {
-            background: linear-gradient(
-                160deg,
-                rgba(255, 255, 255, 0.18) 0%,
-                rgba(14, 22, 38, 0.56) 36%,
-                rgba(8, 15, 28, 0.66) 72%,
-                rgba(255, 255, 255, 0.1) 100%
-            );
-            box-shadow: 0 14px 32px -10px rgba(2, 6, 18, 0.62),
-                        0 4px 12px -4px rgba(124, 58, 237, 0.18),
-                        inset 0 1.5px 1px rgba(255, 255, 255, 0.46),
-                        inset 0 -2px 6px rgba(255, 255, 255, 0.08);
+        .btn-primary {
+            background-color: #E07A5F;
             color: #ffffff;
+            box-shadow: 0 6px 18px -6px rgba(224, 122, 95, 0.55);
         }
-        .liquid-glass-dark:hover {
-            background: linear-gradient(
-                160deg,
-                rgba(255, 255, 255, 0.25) 0%,
-                rgba(20, 32, 54, 0.62) 38%,
-                rgba(12, 22, 40, 0.72) 74%,
-                rgba(255, 255, 255, 0.16) 100%
-            );
-            box-shadow: 0 18px 38px -10px rgba(2, 6, 18, 0.7),
-                        0 6px 20px -4px rgba(224, 122, 95, 0.24),
-                        inset 0 1.5px 1.5px rgba(255, 255, 255, 0.6),
-                        inset 0 -2px 8px rgba(255, 255, 255, 0.14);
+        .btn-primary:hover {
+            background-color: #d46a4e;
+            box-shadow: 0 10px 24px -6px rgba(224, 122, 95, 0.65);
         }
 
-        /* 2. Warm Orange Glossy Liquid Glass (Primary CTA - WhatsApp & RFQ) */
-        .liquid-glass-primary {
-            background: linear-gradient(
-                145deg,
-                rgba(255, 168, 134, 0.82) 0%,
-                rgba(224, 122, 95, 0.74) 44%,
-                rgba(202, 82, 58, 0.84) 100%
-            );
-            box-shadow: 0 16px 34px -10px rgba(224, 122, 95, 0.62),
-                        0 4px 16px -4px rgba(249, 115, 22, 0.35),
-                        inset 0 2px 1.5px rgba(255, 255, 255, 0.62),
-                        inset 0 -3px 8px rgba(124, 28, 14, 0.26);
+        .btn-navy {
+            background-color: #0A2540;
             color: #ffffff;
+            box-shadow: 0 6px 18px -6px rgba(10, 37, 64, 0.42);
         }
-        .liquid-glass-primary:hover {
-            background: linear-gradient(
-                145deg,
-                rgba(255, 180, 148, 0.9) 0%,
-                rgba(232, 128, 100, 0.82) 44%,
-                rgba(212, 88, 62, 0.92) 100%
-            );
-            box-shadow: 0 20px 42px -10px rgba(235, 118, 86, 0.74),
-                        0 6px 20px -4px rgba(249, 115, 22, 0.45),
-                        inset 0 2px 2px rgba(255, 255, 255, 0.74),
-                        inset 0 -3px 8px rgba(124, 28, 14, 0.24);
+        .btn-navy:hover {
+            background-color: #13385d;
+            box-shadow: 0 10px 24px -6px rgba(10, 37, 64, 0.52);
         }
 
-        /* 3. Clear Frosted Liquid Glass (Secondary Hero, Navbar Controls & Maps) */
-        .liquid-glass-clear {
-            background: linear-gradient(
-                155deg,
-                rgba(255, 255, 255, 0.24) 0%,
-                rgba(255, 255, 255, 0.08) 48%,
-                rgba(255, 255, 255, 0.14) 100%
-            );
-            box-shadow: 0 12px 28px -10px rgba(2, 10, 24, 0.48),
-                        inset 0 1.5px 1px rgba(255, 255, 255, 0.56),
-                        inset 0 -2px 5px rgba(255, 255, 255, 0.1);
+        .btn-surface-dark {
+            background-color: rgba(255, 255, 255, 0.12);
             color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.22);
         }
-        .liquid-glass-clear:hover {
-            background: linear-gradient(
-                155deg,
-                rgba(255, 255, 255, 0.32) 0%,
-                rgba(255, 255, 255, 0.14) 48%,
-                rgba(255, 255, 255, 0.22) 100%
-            );
-            box-shadow: 0 16px 34px -10px rgba(2, 10, 24, 0.58),
-                        inset 0 1.5px 1.5px rgba(255, 255, 255, 0.72),
-                        inset 0 -2px 6px rgba(255, 255, 255, 0.16);
+        .btn-surface-dark:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+            border-color: rgba(255, 255, 255, 0.38);
         }
 
-        /* 4. Light-Mode Tinted Liquid Glass (Apple iOS 26 "Send" Pill Style on Light BG) */
-        .liquid-glass-light {
-            background: linear-gradient(
-                160deg,
-                rgba(241, 247, 255, 0.88) 0%,
-                rgba(216, 232, 248, 0.62) 48%,
-                rgba(236, 228, 250, 0.72) 100%
-            );
-            box-shadow: 0 14px 30px -10px rgba(10, 37, 64, 0.22),
-                        0 3px 10px -2px rgba(224, 122, 95, 0.14),
-                        inset 0 2px 2px rgba(255, 255, 255, 0.96),
-                        inset 0 -2px 6px rgba(10, 37, 64, 0.12),
-                        0 0 0 1px rgba(10, 37, 64, 0.09);
+        .btn-surface-light {
+            background-color: #ffffff;
             color: #0A2540;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 2px 8px -2px rgba(10, 37, 64, 0.08);
         }
-        .liquid-glass-light::before {
-            background: linear-gradient(
-                135deg,
-                rgba(255, 255, 255, 0.98) 0%,
-                rgba(255, 255, 255, 0.45) 28%,
-                rgba(10, 37, 64, 0.08) 52%,
-                rgba(255, 255, 255, 0.55) 78%,
-                rgba(255, 255, 255, 0.95) 100%
-            );
-        }
-        .liquid-glass-light:hover {
-            background: linear-gradient(
-                160deg,
-                rgba(248, 251, 255, 0.95) 0%,
-                rgba(210, 229, 250, 0.78) 48%,
-                rgba(244, 226, 222, 0.82) 100%
-            );
-            box-shadow: 0 18px 34px -10px rgba(10, 37, 64, 0.28),
-                        0 6px 16px -4px rgba(224, 122, 95, 0.22),
-                        inset 0 2px 2.5px rgba(255, 255, 255, 1),
-                        inset 0 -2px 6px rgba(10, 37, 64, 0.14),
-                        0 0 0 1px rgba(10, 37, 64, 0.14);
+        .btn-surface-light:hover {
+            border-color: #cbd5e1;
+            background-color: #f8fafc;
         }
 
-        /* 5. Emerald Liquid Glass (Floating WhatsApp Pill) */
-        .liquid-glass-wa {
-            background: linear-gradient(
-                145deg,
-                rgba(52, 226, 118, 0.88) 0%,
-                rgba(22, 163, 74, 0.78) 55%,
-                rgba(16, 134, 62, 0.88) 100%
-            );
-            box-shadow: 0 16px 34px -8px rgba(22, 163, 74, 0.6),
-                        inset 0 2px 1.5px rgba(255, 255, 255, 0.65),
-                        inset 0 -3px 8px rgba(6, 78, 59, 0.3);
+        /* =========================================================
+           2. MORPH BUTTONS: IDLE -> SPINNER -> SUCCESS PILL (03/08)
+           ========================================================= */
+        .morph-btn-wrap {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .morph-btn {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            white-space: nowrap;
+            height: 48px;
+            min-width: 48px;
+            border-radius: 9999px;
+            transition: width 380ms var(--ease-spring-soft),
+                        min-width 380ms var(--ease-spring-soft),
+                        padding 340ms var(--ease-spring-soft),
+                        background-color 240ms ease,
+                        box-shadow 240ms ease,
+                        transform 320ms var(--ease-spring);
+            will-change: width, transform;
+        }
+        .morph-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+        }
+        .morph-btn:active:not(:disabled) {
+            transform: scale(0.96);
+            transition-duration: 100ms;
+        }
+        .morph-btn[data-state="loading"] {
+            width: 48px !important;
+            min-width: 48px !important;
+            padding-left: 0 !important;
+            padding-right: 0 !important;
+            pointer-events: none;
+        }
+        .morph-btn[data-state="success"] {
+            background-color: #065f46 !important;
+            color: #ffffff !important;
+            box-shadow: 0 10px 24px -6px rgba(6, 95, 70, 0.45) !important;
+        }
+
+        .morph-label,
+        .morph-spinner,
+        .morph-success {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 0 22px;
+            transition: opacity 180ms ease, transform 240ms var(--ease-spring-soft);
+        }
+        .morph-btn[data-state="idle"] .morph-label { opacity: 1; transform: scale(1); }
+        .morph-btn[data-state="idle"] .morph-spinner,
+        .morph-btn[data-state="idle"] .morph-success { opacity: 0; transform: scale(0.7); pointer-events: none; }
+
+        .morph-btn[data-state="loading"] .morph-spinner { opacity: 1; transform: scale(1); padding: 0; }
+        .morph-btn[data-state="loading"] .morph-label,
+        .morph-btn[data-state="loading"] .morph-success { opacity: 0; transform: scale(0.7); pointer-events: none; }
+
+        .morph-btn[data-state="success"] .morph-success { opacity: 1; transform: scale(1); }
+        .morph-btn[data-state="success"] .morph-label,
+        .morph-btn[data-state="success"] .morph-spinner { opacity: 0; transform: scale(0.7); pointer-events: none; }
+
+        @keyframes morphSpin {
+            to { transform: rotate(360deg); }
+        }
+        .morph-ring {
+            width: 22px;
+            height: 22px;
+            border-radius: 9999px;
+            border: 2.5px solid rgba(255, 255, 255, 0.32);
+            border-top-color: #ffffff;
+            animation: morphSpin 650ms linear infinite;
+        }
+
+        /* =========================================================
+           3. STAGGER REVEAL: 40ms DELAY PER ITEM (04/08)
+           ========================================================= */
+        [data-stagger-item] {
+            opacity: 0;
+            transform: translateY(16px);
+            transition: opacity var(--dur-enter) var(--ease-enter),
+                        transform 360ms var(--ease-spring-soft);
+            transition-delay: calc(var(--i, 0) * var(--stagger-step));
+        }
+        [data-stagger-group].is-visible [data-stagger-item] {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* =========================================================
+           4. SEGMENTED PILL TABS & SLIDING SPRING INDICATOR (02 + 05)
+           ========================================================= */
+        .segmented-track {
+            position: relative;
+            display: inline-flex;
+            flex-wrap: nowrap;
+            align-items: center;
+            background-color: #eef2f6;
+            border: 1px solid #e2e8f0;
+            border-radius: 9999px;
+            padding: 4px;
+            max-width: 100%;
+            overflow-x: auto;
+            scrollbar-width: none;
+        }
+        .segmented-track::-webkit-scrollbar { display: none; }
+        .segmented-indicator {
+            position: absolute;
+            top: 4px;
+            bottom: 4px;
+            left: 0;
+            border-radius: 9999px;
+            background-color: #0A2540;
+            box-shadow: 0 4px 12px -3px rgba(10, 37, 64, 0.35);
+            transition: transform 380ms var(--ease-spring), width 380ms var(--ease-spring);
+            z-index: 0;
+            pointer-events: none;
+        }
+        .segmented-tab {
+            position: relative;
+            z-index: 1;
+            padding: 8px 16px;
+            border-radius: 9999px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: #475569;
+            white-space: nowrap;
+            transition: color 200ms ease, transform 200ms var(--ease-spring);
+            cursor: pointer;
+        }
+        .segmented-tab:active {
+            transform: scale(0.95);
+        }
+        .segmented-tab[aria-selected="true"] {
             color: #ffffff;
         }
-        .liquid-glass-wa:hover {
-            background: linear-gradient(
-                145deg,
-                rgba(64, 236, 128, 0.95) 0%,
-                rgba(24, 178, 82, 0.88) 55%,
-                rgba(18, 146, 68, 0.94) 100%
-            );
-            box-shadow: 0 20px 38px -8px rgba(22, 163, 74, 0.74),
-                        inset 0 2px 2px rgba(255, 255, 255, 0.76);
+
+        /* RFQ Tactile Option Chips (inspired by Rp 10rb | Rp 25rb | Rp 50rb pills) */
+        .rfq-chip {
+            padding: 9px 14px;
+            border-radius: 9999px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            border: 1px solid #cbd5e1;
+            background-color: #ffffff;
+            color: #334155;
+            transition: transform 320ms var(--ease-spring),
+                        background-color 200ms ease,
+                        color 200ms ease,
+                        border-color 200ms ease,
+                        box-shadow 200ms ease;
+            cursor: pointer;
+        }
+        .rfq-chip:hover {
+            border-color: #94a3b8;
+            transform: translateY(-1px);
+        }
+        .rfq-chip:active {
+            transform: scale(0.94);
+        }
+        .rfq-chip.is-selected {
+            background-color: #0A2540;
+            border-color: #0A2540;
+            color: #ffffff;
+            box-shadow: 0 6px 14px -5px rgba(10, 37, 64, 0.45);
         }
 
-        /* Liquid Glass Hero Badge & Frosted Containers */
-        .liquid-glass-panel {
-            position: relative;
-            isolation: isolate;
-            -webkit-backdrop-filter: blur(22px) saturate(195%);
-            backdrop-filter: blur(22px) saturate(195%);
+        /* =========================================================
+           5. FLEET CARDS: LAYOUT ANIMATION (05/08) & SHARED ELEMENT (01/08)
+           ========================================================= */
+        .fleet-card {
+            cursor: pointer;
+            transition: transform 340ms var(--ease-spring),
+                        box-shadow 250ms ease,
+                        border-color 200ms ease,
+                        opacity var(--dur-exit) var(--ease-exit);
         }
-        .liquid-glass-badge {
-            background: linear-gradient(135deg, rgba(224, 122, 95, 0.24) 0%, rgba(124, 58, 237, 0.14) 52%, rgba(255, 255, 255, 0.08) 100%);
-            box-shadow: 0 8px 24px -10px rgba(0, 0, 0, 0.45),
-                        inset 0 1px 1px rgba(255, 255, 255, 0.36);
+        .fleet-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 16px 32px -12px rgba(10, 37, 64, 0.16);
+            border-color: #cbd5e1;
         }
-
-        /* Floating Liquid Glass Hero Action Dock (Squircle Frame inspired by iOS 26 Showcase) */
-        .liquid-glass-dock {
-            background: linear-gradient(
-                155deg,
-                rgba(255, 255, 255, 0.12) 0%,
-                rgba(12, 22, 40, 0.34) 48%,
-                rgba(255, 255, 255, 0.06) 100%
-            );
-            box-shadow: 0 24px 50px -16px rgba(2, 6, 18, 0.65),
-                        inset 0 1.5px 1px rgba(255, 255, 255, 0.3),
-                        inset 0 -1px 2px rgba(255, 255, 255, 0.08);
+        .fleet-card:active {
+            transform: scale(0.98);
+            transition-duration: 100ms;
         }
-
-        /* Light-Mode Liquid Glass Stats Bar */
-        .liquid-glass-stats {
-            background: linear-gradient(180deg, rgba(255, 255, 255, 0.92) 0%, rgba(248, 250, 254, 0.86) 100%);
-            -webkit-backdrop-filter: blur(24px) saturate(180%);
-            backdrop-filter: blur(24px) saturate(180%);
-            box-shadow: 0 20px 44px -16px rgba(10, 37, 64, 0.14),
-                        0 0 0 1px rgba(10, 37, 64, 0.06),
-                        inset 0 1.5px 1px rgba(255, 255, 255, 0.95);
+        .fleet-card.is-exiting {
+            opacity: 0;
+            transform: scale(0.92);
+            transition: opacity var(--dur-exit) var(--ease-exit),
+                        transform var(--dur-exit) var(--ease-exit);
+        }
+        .fleet-card.is-entering {
+            animation: cardEnter var(--dur-enter) var(--ease-enter) both;
+            animation-delay: calc(var(--i, 0) * var(--stagger-step));
+        }
+        @keyframes cardEnter {
+            from { opacity: 0; transform: translateY(14px) scale(0.96); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
         }
 
-        /* Floating Liquid Glass Language Popover (Apple "Share" Menu Style) */
-        .bm-lang-menu {
-            background: linear-gradient(160deg, rgba(16, 28, 48, 0.84) 0%, rgba(8, 16, 30, 0.9) 100%);
-            -webkit-backdrop-filter: blur(30px) saturate(220%);
-            backdrop-filter: blur(30px) saturate(220%);
-            box-shadow: 0 24px 54px -12px rgba(2, 6, 18, 0.78),
-                        inset 0 1.5px 1px rgba(255, 255, 255, 0.34);
+        /* Shared-Element Modal Backdrop & Dialog (250ms in / 150ms out) */
+        #fleet-modal-backdrop {
+            background-color: rgba(10, 37, 64, 0.56);
+            backdrop-filter: blur(4px);
             opacity: 0;
             visibility: hidden;
-            transform: translateY(-8px) scale(0.95);
+            transition: opacity var(--dur-exit) var(--ease-exit), visibility var(--dur-exit);
+        }
+        #fleet-modal-backdrop.is-open {
+            opacity: 1;
+            visibility: visible;
+            transition: opacity var(--dur-enter) var(--ease-enter), visibility var(--dur-enter);
+        }
+        #fleet-modal-card {
+            transform-origin: center center;
+            will-change: transform, opacity;
+        }
+
+        /* =========================================================
+           6. ROLLING NUMBERS: ODOMETER DIGIT TRACKS (06/08)
+           ========================================================= */
+        .rolling-num {
+            display: inline-flex;
+            align-items: baseline;
+            justify-content: center;
+            font-variant-numeric: tabular-nums;
+            line-height: 1.1;
+        }
+        .roll-col {
+            display: inline-block;
+            height: 1.1em;
+            overflow: hidden;
+            vertical-align: bottom;
+        }
+        .roll-track {
+            display: flex;
+            flex-direction: column;
+            transform: translateY(0%);
+            transition: transform 900ms cubic-bezier(0.22, 1.08, 0.36, 1);
+            transition-delay: var(--roll-delay, 0ms);
+            will-change: transform;
+        }
+        .roll-track span {
+            height: 1.1em;
+            line-height: 1.1em;
+            display: block;
+        }
+
+        /* =========================================================
+           7. EXIT ANIMATION: 250ms IN / 150ms OUT (07/08)
+           ========================================================= */
+        .bm-lang-menu {
+            background-color: #ffffff;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 18px 40px -12px rgba(10, 37, 64, 0.25);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-6px) scale(0.95);
             transform-origin: top right;
-            transition: opacity 180ms ease, transform 240ms cubic-bezier(0.22, 1, 0.36, 1), visibility 180ms;
+            transition: opacity var(--dur-exit) var(--ease-exit),
+                        transform var(--dur-exit) var(--ease-exit),
+                        visibility var(--dur-exit);
         }
         .bm-lang-menu.is-open {
             opacity: 1;
             visibility: visible;
             transform: translateY(0) scale(1);
+            transition: opacity var(--dur-enter) var(--ease-enter),
+                        transform 320ms var(--ease-spring-soft),
+                        visibility var(--dur-enter);
         }
-        .bm-lang-option {
-            border-radius: 9999px !important;
-            border: 1px solid transparent;
+        .bm-lang-menu .bm-lang-option {
+            opacity: 0;
+            transform: translateY(-4px);
+            transition: opacity var(--dur-exit) ease,
+                        transform var(--dur-exit) ease,
+                        background-color 150ms ease,
+                        color 150ms ease;
+            transition-delay: 0ms;
         }
-        .bm-lang-option:hover {
-            background: linear-gradient(135deg, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0.08) 100%) !important;
-            border-color: rgba(255, 255, 255, 0.22);
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3);
+        .bm-lang-menu.is-open .bm-lang-option {
+            opacity: 1;
+            transform: translateY(0);
+            transition: opacity var(--dur-enter) var(--ease-enter),
+                        transform 280ms var(--ease-spring-soft),
+                        background-color 150ms ease,
+                        color 150ms ease;
+            transition-delay: calc(var(--i, 0) * var(--stagger-step));
         }
         .bm-lang-option.is-active {
-            background: linear-gradient(135deg, rgba(255, 255, 255, 0.22) 0%, rgba(224, 122, 95, 0.22) 100%) !important;
-            border-color: rgba(255, 255, 255, 0.32);
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.38);
-            color: #ffffff;
+            background-color: #0A2540 !important;
+            color: #ffffff !important;
             font-weight: 600;
         }
 
-        /* Mobile Drawer Liquid Glass */
-        .liquid-glass-drawer {
-            background: linear-gradient(180deg, rgba(10, 26, 48, 0.92) 0%, rgba(7, 18, 34, 0.96) 100%);
-            -webkit-backdrop-filter: blur(28px) saturate(200%);
-            backdrop-filter: blur(28px) saturate(200%);
+        /* Mobile Drawer Asymmetric Enter (250ms) / Exit (150ms) */
+        .mobile-drawer {
+            display: grid;
+            grid-template-rows: 0fr;
+            opacity: 0;
+            transition: grid-template-rows var(--dur-exit) var(--ease-exit),
+                        opacity var(--dur-exit) var(--ease-exit);
+        }
+        .mobile-drawer.is-open {
+            grid-template-rows: 1fr;
+            opacity: 1;
+            transition: grid-template-rows var(--dur-enter) var(--ease-enter),
+                        opacity var(--dur-enter) var(--ease-enter);
+        }
+        .mobile-drawer-inner {
+            overflow: hidden;
+        }
+
+        /* Tracking Result Card Enter (250ms) / Exit (150ms) */
+        #tracking-result {
+            transition: opacity var(--dur-enter) var(--ease-enter),
+                        transform 300ms var(--ease-spring-soft);
+        }
+        #tracking-result.is-entering {
+            opacity: 0;
+            transform: translateY(10px) scale(0.97);
+        }
+        #tracking-result.is-exiting {
+            opacity: 0;
+            transform: translateY(-6px) scale(0.97);
+            transition: opacity var(--dur-exit) var(--ease-exit),
+                        transform var(--dur-exit) var(--ease-exit);
+        }
+
+        /* =========================================================
+           8. REDUCED MOTION TOGGLE & ACCESSIBILITY (08/08)
+           ========================================================= */
+        .spring-toggle {
+            position: relative;
+            width: 44px;
+            height: 24px;
+            border-radius: 9999px;
+            background-color: #334155;
+            transition: background-color 220ms ease;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+        .spring-toggle[aria-checked="true"] {
+            background-color: #E07A5F;
+        }
+        .spring-toggle-thumb {
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            width: 18px;
+            height: 18px;
+            border-radius: 9999px;
+            background-color: #ffffff;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.25);
+            transition: transform 340ms var(--ease-spring);
+        }
+        .spring-toggle[aria-checked="true"] .spring-toggle-thumb {
+            transform: translateX(20px);
+        }
+
+        /* When Reduced Motion is active: swap big physics/slides for subtle fades */
+        html.reduce-motion *,
+        html.reduce-motion *::before,
+        html.reduce-motion *::after {
+            --ease-spring: ease;
+            --ease-spring-soft: ease;
+            --stagger-step: 0ms;
+        }
+        html.reduce-motion [data-stagger-item] {
+            transform: none !important;
+            transition: opacity 180ms ease !important;
+            transition-delay: 0ms !important;
+        }
+        html.reduce-motion .motion-btn:hover,
+        html.reduce-motion .motion-btn:active,
+        html.reduce-motion .fleet-card:hover,
+        html.reduce-motion .fleet-card:active,
+        html.reduce-motion .morph-btn:hover,
+        html.reduce-motion .morph-btn:active {
+            transform: none !important;
+        }
+        html.reduce-motion .fleet-card.is-entering {
+            animation: fadeOnly 180ms ease both !important;
+        }
+        html.reduce-motion .fleet-card.is-exiting {
+            transform: none !important;
+        }
+        html.reduce-motion .bm-lang-menu,
+        html.reduce-motion .bm-lang-menu .bm-lang-option,
+        html.reduce-motion #tracking-result {
+            transform: none !important;
+            transition-delay: 0ms !important;
+        }
+        html.reduce-motion .roll-track {
+            transition-duration: 0ms !important;
+            transition-delay: 0ms !important;
+        }
+        html.reduce-motion .segmented-indicator,
+        html.reduce-motion .spring-toggle-thumb {
+            transition-duration: 150ms !important;
+            transition-timing-function: ease !important;
+        }
+        @keyframes fadeOnly {
+            from { opacity: 0; }
+            to { opacity: 1; }
         }
     </style>
 </head>
 <body class="bg-gray-50 text-gray-800 font-sans antialiased selection:bg-brandOrange selection:text-white relative">
 
     <!-- NAVIGATION BAR -->
-    <nav class="liquid-glass-nav text-white sticky top-0 z-50 w-full">
+    <nav class="bg-brandBlue/95 backdrop-blur-md text-white sticky top-0 z-50 border-b border-white/10 shadow-sm w-full">
         <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-16 sm:h-20 gap-2">
                 <!-- Brand Logo & Name -->
@@ -404,7 +565,7 @@
                     </a>
                 </div>
 
-                <!-- Desktop Menu + Liquid Glass Language Switcher -->
+                <!-- Desktop Menu + Tactile SVG Flag Language Switcher -->
                 <div class="hidden lg:flex items-center space-x-5 font-medium text-sm shrink-0">
                     <a href="#home" data-i18n="nav_home" class="hover:text-brandOrange transition whitespace-nowrap">Home</a>
                     <a href="#tentang" data-i18n="nav_about" class="hover:text-brandOrange transition whitespace-nowrap">Tentang Kami</a>
@@ -415,35 +576,35 @@
                     <a href="#rfq" data-i18n="nav_rfq" class="hover:text-brandOrange transition whitespace-nowrap">Minta Penawaran</a>
                     <a href="#kontak" data-i18n="nav_contact" class="hover:text-brandOrange transition whitespace-nowrap">Kontak</a>
 
-                    <!-- Desktop Custom SVG Flag Liquid Glass Language Switcher -->
+                    <!-- Desktop Custom SVG Flag Language Switcher -->
                     <div class="bm-lang-dropdown relative pl-2 border-l border-white/15">
                         <button type="button" aria-label="Select Language" aria-haspopup="listbox" aria-expanded="false"
-                            class="bm-lang-trigger liquid-btn liquid-glass-dark flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold cursor-pointer">
+                            class="bm-lang-trigger motion-btn btn-surface-dark flex items-center gap-2 px-3.5 py-1.5 text-xs font-semibold cursor-pointer">
                             <span class="bm-lang-current-flag flex items-center"></span>
                             <span class="bm-lang-current-code tracking-wide">ID</span>
                             <svg class="bm-lang-chevron w-3.5 h-3.5 text-white/80 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
                             </svg>
                         </button>
-                        <div role="listbox" class="bm-lang-menu absolute right-0 mt-3 w-44 p-1.5 rounded-2xl z-50 space-y-1"></div>
+                        <div role="listbox" class="bm-lang-menu absolute right-0 mt-2.5 w-44 p-1.5 rounded-2xl z-50 space-y-1"></div>
                     </div>
                 </div>
 
-                <!-- Mobile Controls: Compact Liquid Glass Language Switcher + Hamburger Button -->
+                <!-- Mobile Controls: Compact Language Switcher + Hamburger Button -->
                 <div class="lg:hidden flex items-center space-x-1.5 shrink-0">
                     <div class="bm-lang-dropdown relative">
                         <button type="button" aria-label="Select Language" aria-haspopup="listbox" aria-expanded="false"
-                            class="bm-lang-trigger liquid-btn liquid-glass-dark flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-[11px] font-semibold cursor-pointer">
+                            class="bm-lang-trigger motion-btn btn-surface-dark flex items-center gap-1.5 px-2.5 py-1.5 text-[11px] font-semibold cursor-pointer">
                             <span class="bm-lang-current-flag flex items-center"></span>
                             <span class="bm-lang-current-code tracking-wide">ID</span>
                             <svg class="bm-lang-chevron w-3 h-3 text-white/80 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
                             </svg>
                         </button>
-                        <div role="listbox" class="bm-lang-menu absolute right-0 mt-3 w-44 p-1.5 rounded-2xl z-50 space-y-1"></div>
+                        <div role="listbox" class="bm-lang-menu absolute right-0 mt-2.5 w-44 p-1.5 rounded-2xl z-50 space-y-1"></div>
                     </div>
 
-                    <button id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" class="liquid-btn liquid-glass-dark p-2 rounded-full text-white focus:outline-none">
+                    <button id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" class="motion-btn btn-surface-dark p-2 text-white focus:outline-none">
                         <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
                         </svg>
@@ -452,50 +613,43 @@
             </div>
         </div>
 
-        <!-- Mobile Menu Dropdown -->
-        <div id="mobile-menu" class="hidden lg:hidden liquid-glass-drawer border-t border-white/15 px-4 pt-3 pb-5 space-y-1.5 text-sm font-medium">
-            <a href="#home" data-i18n="nav_home" class="block py-2 px-3 rounded-full hover:bg-white/10 hover:text-brandOrange transition mobile-nav-link">Home</a>
-            <a href="#tentang" data-i18n="nav_about" class="block py-2 px-3 rounded-full hover:bg-white/10 hover:text-brandOrange transition mobile-nav-link">Tentang Kami</a>
-            <a href="#keunggulan" data-i18n="nav_advantages" class="block py-2 px-3 rounded-full hover:bg-white/10 hover:text-brandOrange transition mobile-nav-link">Keunggulan</a>
-            <a href="#armada" data-i18n="nav_fleet" class="block py-2 px-3 rounded-full hover:bg-white/10 hover:text-brandOrange transition mobile-nav-link">Armada</a>
-            <a href="#tracking" data-i18n="nav_tracking_mobile" class="block py-2 px-3 rounded-full hover:bg-white/10 hover:text-brandOrange transition mobile-nav-link">Cek Status Resi</a>
-            <a href="#testimoni" data-i18n="nav_testimonials_mobile" class="block py-2 px-3 rounded-full hover:bg-white/10 hover:text-brandOrange transition mobile-nav-link">Testimoni Klien</a>
-            <a href="#rfq" data-i18n="nav_rfq" class="block py-2 px-3 rounded-full hover:bg-white/10 hover:text-brandOrange transition mobile-nav-link">Minta Penawaran</a>
-            <a href="#kontak" data-i18n="nav_contact" class="block py-2 px-3 rounded-full hover:bg-white/10 hover:text-brandOrange transition mobile-nav-link">Kontak</a>
+        <!-- Mobile Menu Dropdown (250ms Enter / 150ms Exit) -->
+        <div id="mobile-menu" class="mobile-drawer lg:hidden bg-brandBlue border-t border-white/10">
+            <div class="mobile-drawer-inner">
+                <div class="px-4 pt-3 pb-5 space-y-1 text-sm font-medium">
+                    <a href="#home" data-i18n="nav_home" class="block py-2 px-3 rounded-full hover:bg-white/10 hover:text-brandOrange transition mobile-nav-link">Home</a>
+                    <a href="#tentang" data-i18n="nav_about" class="block py-2 px-3 rounded-full hover:bg-white/10 hover:text-brandOrange transition mobile-nav-link">Tentang Kami</a>
+                    <a href="#keunggulan" data-i18n="nav_advantages" class="block py-2 px-3 rounded-full hover:bg-white/10 hover:text-brandOrange transition mobile-nav-link">Keunggulan</a>
+                    <a href="#armada" data-i18n="nav_fleet" class="block py-2 px-3 rounded-full hover:bg-white/10 hover:text-brandOrange transition mobile-nav-link">Armada</a>
+                    <a href="#tracking" data-i18n="nav_tracking_mobile" class="block py-2 px-3 rounded-full hover:bg-white/10 hover:text-brandOrange transition mobile-nav-link">Cek Status Resi</a>
+                    <a href="#testimoni" data-i18n="nav_testimonials_mobile" class="block py-2 px-3 rounded-full hover:bg-white/10 hover:text-brandOrange transition mobile-nav-link">Testimoni Klien</a>
+                    <a href="#rfq" data-i18n="nav_rfq" class="block py-2 px-3 rounded-full hover:bg-white/10 hover:text-brandOrange transition mobile-nav-link">Minta Penawaran</a>
+                    <a href="#kontak" data-i18n="nav_contact" class="block py-2 px-3 rounded-full hover:bg-white/10 hover:text-brandOrange transition mobile-nav-link">Kontak</a>
+                </div>
+            </div>
         </div>
     </nav>
 
-    <!-- HERO SECTION WITH AMBIENT LIQUID LIGHT RIBBONS -->
-    <section id="home" class="relative bg-[#07192E] text-white py-20 sm:py-24 md:py-32 overflow-hidden">
-        <!-- Base Logistics Background Photo -->
+    <!-- HERO SECTION -->
+    <section id="home" class="relative bg-brandBlue text-white py-20 sm:py-24 md:py-32 overflow-hidden">
         <div class="absolute inset-0 opacity-15 bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&q=80&w=1200');"></div>
-
-        <!-- Smooth Luminous Liquid Light Ribbons (Deep Purple, Royal Blue & Warm Orange) -->
-        <div aria-hidden="true" class="pointer-events-none absolute inset-0 overflow-hidden">
-            <div class="liquid-ribbon-purple absolute -top-24 -left-24 w-[460px] h-[340px] sm:w-[680px] sm:h-[460px] rounded-full"></div>
-            <div class="liquid-ribbon-orange absolute -bottom-28 right-[-80px] sm:right-6 w-[440px] h-[320px] sm:w-[660px] sm:h-[440px] rounded-full"></div>
-            <div class="liquid-ribbon-blue absolute top-1/3 left-1/3 w-[380px] h-[260px] sm:w-[540px] sm:h-[360px] rounded-full"></div>
-        </div>
-
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div class="max-w-3xl">
-                <span data-i18n="hero_badge" class="liquid-glass-panel liquid-glass-badge text-brandOrange font-bold tracking-wider uppercase px-4 py-1.5 rounded-full text-xs sm:text-sm inline-block mb-4">Spesialis Jasa Pengiriman Logistik &amp; Trucking</span>
-                <h1 data-i18n="hero_title" class="text-3xl sm:text-5xl md:text-6xl font-extrabold my-4 leading-tight tracking-tight">
+            <div class="max-w-3xl" data-stagger-group>
+                <span data-stagger-item style="--i:0" data-i18n="hero_badge" class="text-brandOrange font-bold tracking-wider uppercase bg-orange-500/15 border border-orange-400/20 px-4 py-1.5 rounded-full text-xs sm:text-sm inline-block mb-4">Spesialis Jasa Pengiriman Logistik &amp; Trucking</span>
+                <h1 data-stagger-item style="--i:1" data-i18n="hero_title" class="text-3xl sm:text-5xl md:text-6xl font-extrabold my-4 leading-tight tracking-tight">
                     Solusi Transportasi &amp; Rantai Pasok Industri Andal
                 </h1>
-                <p data-i18n="hero_desc" class="text-base sm:text-lg text-gray-200/90 mb-8 leading-relaxed">
+                <p data-stagger-item style="--i:2" data-i18n="hero_desc" class="text-base sm:text-lg text-gray-300 mb-8 leading-relaxed">
                     Berdiri sejak tahun 2015, CV. Bagasmandiri menghadirkan solusi logistik regional yang aman, efisien, dan tepat waktu untuk berbagai industri manufaktur dan otomotif terkemuka.
                 </p>
-
-                <!-- iOS 26 Liquid Glass Action Dock -->
-                <div class="liquid-glass-panel liquid-glass-dock inline-flex flex-wrap gap-3 items-center p-2.5 sm:p-3 rounded-[28px] max-w-full">
-                    <a href="https://wa.me/6281211345055?text=Halo%20CV.%20Bagasmandiri,%20saya%20ingin%20berkonsultasi%20mengenai%20kebutuhan%20jasa%20logistik%20dan%20trucking." data-i18n-wa="wa_msg_hero" target="_blank" rel="noopener noreferrer" class="liquid-btn liquid-glass-primary font-bold px-6 sm:px-7 py-3.5 rounded-full flex items-center space-x-2 text-sm sm:text-base">
+                <div data-stagger-item style="--i:3" class="flex flex-wrap gap-3 items-center">
+                    <a href="https://wa.me/6281211345055?text=Halo%20CV.%20Bagasmandiri,%20saya%20ingin%20berkonsultasi%20mengenai%20kebutuhan%20jasa%20logistik%20dan%20trucking." data-i18n-wa="wa_msg_hero" target="_blank" rel="noopener noreferrer" class="motion-btn btn-primary px-7 py-3.5 text-sm sm:text-base space-x-2">
                         <span data-i18n="hero_cta_wa">Hubungi via WhatsApp</span>
                     </a>
-                    <a href="#rfq" data-i18n="hero_cta_rfq" class="liquid-btn liquid-glass-dark font-semibold px-6 py-3.5 rounded-full text-sm sm:text-base">
+                    <a href="#rfq" data-i18n="hero_cta_rfq" class="motion-btn btn-surface-dark px-6 py-3.5 text-sm sm:text-base font-semibold">
                         Minta Estimasi Tarif
                     </a>
-                    <a href="images/compro-bagasmandiri.pdf" download="Company-Profile-CV-Bagasmandiri.pdf" target="_blank" class="liquid-btn liquid-glass-clear font-medium px-5 py-3.5 rounded-full flex items-center space-x-2 text-sm group">
+                    <a href="images/compro-bagasmandiri.pdf" download="Company-Profile-CV-Bagasmandiri.pdf" target="_blank" class="motion-btn btn-surface-dark px-5 py-3.5 text-sm font-medium space-x-2 group">
                         <svg class="w-4 h-4 text-brandOrange group-hover:scale-110 transition duration-200 fill-current shrink-0" viewBox="0 0 20 20">
                             <path fill-rule="evenodd" d="M6 2a2 2 0 00-2 2v12a2 2 0 002 2h8a2 2 0 002-2V7.414A2 2 0 0015.414 6L12 2.586A2 2 0 0010.586 2H6zm5 2l3 3h-3V4zm-4 7a1 1 0 011-1h4a1 1 0 110 2H8a1 1 0 01-1-1zm1 3a1 1 0 100 2h4a1 1 0 100-2H8z" clip-rule="evenodd"/>
                         </svg>
@@ -506,25 +660,25 @@
         </div>
     </section>
 
-    <!-- METRIK STATISTIK PENCAPAIAN OPERASIONAL -->
+    <!-- METRIK STATISTIK PENCAPAIAN OPERASIONAL (ROLLING NUMBERS 06/08 + STAGGER 04/08) -->
     <div class="px-4 sm:px-6 lg:px-8 relative z-20 -mt-7">
-        <section class="liquid-glass-stats py-8 sm:py-10 max-w-6xl mx-auto rounded-3xl">
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center divide-y md:divide-y-0 md:divide-x divide-gray-200/80">
-                <div class="px-3 sm:px-4">
-                    <span class="text-3xl md:text-4xl font-extrabold text-brandBlue block">10+</span>
-                    <span data-i18n="stat_exp_label" class="text-xs uppercase tracking-wider text-gray-500 font-medium">Tahun Pengalaman Logistik</span>
+        <section id="stats-section" data-stagger-group class="bg-white py-8 sm:py-10 border border-gray-200/80 shadow-md max-w-6xl mx-auto rounded-3xl">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center divide-y md:divide-y-0 md:divide-x divide-gray-200">
+                <div data-stagger-item style="--i:0" class="px-3 sm:px-4">
+                    <span class="rolling-num text-3xl md:text-4xl font-extrabold text-brandBlue" data-roll-value="10+">10+</span>
+                    <span data-i18n="stat_exp_label" class="text-xs uppercase tracking-wider text-gray-500 font-medium block mt-1">Tahun Pengalaman Logistik</span>
                 </div>
-                <div class="px-3 sm:px-4 pt-4 md:pt-0">
-                    <span class="text-3xl md:text-4xl font-extrabold text-brandOrange block">99.5%</span>
-                    <span data-i18n="stat_ontime_label" class="text-xs uppercase tracking-wider text-gray-500 font-medium">Ketepatan Waktu (On-Time JIT)</span>
+                <div data-stagger-item style="--i:1" class="px-3 sm:px-4 pt-4 md:pt-0">
+                    <span class="rolling-num text-3xl md:text-4xl font-extrabold text-brandOrange" data-roll-value="99.5%">99.5%</span>
+                    <span data-i18n="stat_ontime_label" class="text-xs uppercase tracking-wider text-gray-500 font-medium block mt-1">Ketepatan Waktu (On-Time JIT)</span>
                 </div>
-                <div class="px-3 sm:px-4 pt-4 md:pt-0">
-                    <span class="text-3xl md:text-4xl font-extrabold text-brandBlue block">100%</span>
-                    <span data-i18n="stat_kir_label" class="text-xs uppercase tracking-wider text-gray-500 font-medium">Armada Lulus Uji KIR</span>
+                <div data-stagger-item style="--i:2" class="px-3 sm:px-4 pt-4 md:pt-0">
+                    <span class="rolling-num text-3xl md:text-4xl font-extrabold text-brandBlue" data-roll-value="100%">100%</span>
+                    <span data-i18n="stat_kir_label" class="text-xs uppercase tracking-wider text-gray-500 font-medium block mt-1">Armada Lulus Uji KIR</span>
                 </div>
-                <div class="px-3 sm:px-4 pt-4 md:pt-0">
-                    <span data-i18n="stat_incident_val" class="text-3xl md:text-4xl font-extrabold text-brandOrange block">Zero</span>
-                    <span data-i18n="stat_incident_label" class="text-xs uppercase tracking-wider text-gray-500 font-medium">Major Incident Record</span>
+                <div data-stagger-item style="--i:3" class="px-3 sm:px-4 pt-4 md:pt-0">
+                    <span data-i18n="stat_incident_val" class="text-3xl md:text-4xl font-extrabold text-brandOrange block leading-[1.1]">Zero</span>
+                    <span data-i18n="stat_incident_label" class="text-xs uppercase tracking-wider text-gray-500 font-medium block mt-1">Major Incident Record</span>
                 </div>
             </div>
         </section>
@@ -547,12 +701,12 @@
                     </p>
                     
                     <!-- Legalitas Sederhana & Aman -->
-                    <div class="bg-gray-50 p-5 rounded-xl border border-gray-200 flex flex-wrap gap-3 items-center justify-between">
+                    <div class="bg-gray-50 p-5 rounded-2xl border border-gray-200 flex flex-wrap gap-3 items-center justify-between">
                         <div>
                             <h3 data-i18n="legal_title" class="font-bold text-brandBlue text-xs tracking-wider uppercase">Legalitas Resmi Perusahaan</h3>
                             <p data-i18n="legal_nib" class="text-gray-500 text-xs mt-0.5">Nomor Induk Berusaha (NIB)</p>
                         </div>
-                        <div class="bg-white px-3.5 py-1.5 rounded-lg border border-gray-200 shadow-sm">
+                        <div class="bg-white px-4 py-1.5 rounded-full border border-gray-200 shadow-sm">
                             <span class="font-semibold text-gray-800 text-sm tracking-wide">0220206350423</span>
                         </div>
                     </div>
@@ -560,34 +714,34 @@
 
                 <div class="space-y-6">
                     <!-- Visi Card -->
-                    <div class="bg-brandBlue text-white p-8 rounded-2xl shadow-sm">
+                    <div class="bg-brandBlue text-white p-8 rounded-3xl shadow-sm">
                         <span data-i18n="vision_label" class="text-brandOrange font-bold text-xs uppercase tracking-wider block mb-2">VISI</span>
                         <p data-i18n="vision_text" class="text-lg italic leading-relaxed text-gray-100">
                             "Menjadi perusahaan logistik dan transportasi terpercaya di Indonesia yang mampu memberikan pelayanan terbaik, aman, tepat waktu, dan profesional kepada setiap pelanggan."
                         </p>
                     </div>
 
-                    <!-- Misi Card -->
-                    <div class="bg-gray-50 p-8 rounded-2xl border-l-8 border-brandOrange shadow-sm">
+                    <!-- Misi Card (Stagger 40ms) -->
+                    <div class="bg-gray-50 p-8 rounded-3xl border-l-8 border-brandOrange shadow-sm" data-stagger-group>
                         <span data-i18n="mission_label" class="text-brandBlue font-bold text-xs uppercase tracking-wider block mb-4">MISI</span>
                         <ul class="space-y-3 text-sm text-gray-700">
-                            <li class="flex items-start space-x-3">
+                            <li data-stagger-item style="--i:0" class="flex items-start space-x-3">
                                 <span class="text-brandOrange font-bold">1.</span>
                                 <span data-i18n="mission_1">Memberikan layanan pengiriman yang cepat, aman, dan efisien.</span>
                             </li>
-                            <li class="flex items-start space-x-3">
+                            <li data-stagger-item style="--i:1" class="flex items-start space-x-3">
                                 <span class="text-brandOrange font-bold">2.</span>
                                 <span data-i18n="mission_2">Membangun kepercayaan dan hubungan jangka panjang dengan pelanggan melalui pelayanan yang berkualitas.</span>
                             </li>
-                            <li class="flex items-start space-x-3">
+                            <li data-stagger-item style="--i:2" class="flex items-start space-x-3">
                                 <span class="text-brandOrange font-bold">3.</span>
                                 <span data-i18n="mission_3">Menyediakan armada yang terawat, modern, dan sesuai kebutuhan distribusi.</span>
                             </li>
-                            <li class="flex items-start space-x-3">
+                            <li data-stagger-item style="--i:3" class="flex items-start space-x-3">
                                 <span class="text-brandOrange font-bold">4.</span>
                                 <span data-i18n="mission_4">Mendukung pertumbuhan bisnis pelanggan dengan solusi logistik yang andal.</span>
                             </li>
-                            <li class="flex items-start space-x-3">
+                            <li data-stagger-item style="--i:4" class="flex items-start space-x-3">
                                 <span class="text-brandOrange font-bold">5.</span>
                                 <span data-i18n="mission_5">Menjadi mitra strategis bagi perusahaan dalam memenuhi kebutuhan distribusi dan supply chain.</span>
                             </li>
@@ -598,7 +752,7 @@
         </div>
     </section>
 
-    <!-- SECTION KEUNGGULAN OPERASIONAL -->
+    <!-- SECTION KEUNGGULAN OPERASIONAL (STAGGER 40ms) -->
     <section id="keunggulan" class="py-16 bg-gray-100 border-t border-b border-gray-200">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center max-w-2xl mx-auto mb-12">
@@ -606,27 +760,27 @@
                 <h2 data-i18n="adv_title" class="text-3xl font-bold text-brandBlue mt-2">Mengapa Memilih CV. Bagasmandiri?</h2>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-                <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm">
-                    <div class="w-12 h-12 bg-brandBlue/10 text-brandBlue flex items-center justify-center rounded-lg text-2xl mb-4">⏱️</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6" data-stagger-group>
+                <div data-stagger-item style="--i:0" class="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm hover:-translate-y-1 transition-transform duration-300">
+                    <div class="w-12 h-12 bg-brandBlue/10 text-brandBlue flex items-center justify-center rounded-xl text-2xl mb-4">⏱️</div>
                     <h3 data-i18n="adv_1_title" class="font-bold text-brandBlue mb-2">Presisi Waktu JIT</h3>
                     <p data-i18n-html="adv_1_desc" class="text-xs text-gray-600 leading-relaxed">Mendukung sistem produksi <i>Just-In-Time</i> agar perakitan manufaktur berjalan tanpa jeda pengiriman.</p>
                 </div>
 
-                <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm">
-                    <div class="w-12 h-12 bg-brandBlue/10 text-brandBlue flex items-center justify-center rounded-lg text-2xl mb-4">🛡️</div>
+                <div data-stagger-item style="--i:1" class="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm hover:-translate-y-1 transition-transform duration-300">
+                    <div class="w-12 h-12 bg-brandBlue/10 text-brandBlue flex items-center justify-center rounded-xl text-2xl mb-4">🛡️</div>
                     <h3 data-i18n="adv_2_title" class="font-bold text-brandBlue mb-2">Standar K3 Pabrik</h3>
                     <p data-i18n="adv_2_desc" class="text-xs text-gray-600 leading-relaxed">Pengemudi terlatih mematuhi regulasi keselamatan kerja dan APD lengkap saat bongkar muat di kawasan industri.</p>
                 </div>
 
-                <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm">
-                    <div class="w-12 h-12 bg-brandBlue/10 text-brandBlue flex items-center justify-center rounded-lg text-2xl mb-4">🔧</div>
+                <div data-stagger-item style="--i:2" class="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm hover:-translate-y-1 transition-transform duration-300">
+                    <div class="w-12 h-12 bg-brandBlue/10 text-brandBlue flex items-center justify-center rounded-xl text-2xl mb-4">🔧</div>
                     <h3 data-i18n="adv_3_title" class="font-bold text-brandBlue mb-2">Armada Prima &amp; Uji KIR</h3>
                     <p data-i18n="adv_3_desc" class="text-xs text-gray-600 leading-relaxed">Pemeriksaan teknis rutin berkala memastikan unit selalu layak jalan dan siap untuk jadwal pengiriman intensif.</p>
                 </div>
 
-                <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm">
-                    <div class="w-12 h-12 bg-brandBlue/10 text-brandBlue flex items-center justify-center rounded-lg text-2xl mb-4">📍</div>
+                <div data-stagger-item style="--i:3" class="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm hover:-translate-y-1 transition-transform duration-300">
+                    <div class="w-12 h-12 bg-brandBlue/10 text-brandBlue flex items-center justify-center rounded-xl text-2xl mb-4">📍</div>
                     <h3 data-i18n="adv_4_title" class="font-bold text-brandBlue mb-2">Spesialis Koridor Industri</h3>
                     <p data-i18n="adv_4_desc" class="text-xs text-gray-600 leading-relaxed">Memahami rute efisien lintasan kawasan industri Cikarang, Karawang, Cibitung, hingga Jabodetabek.</p>
                 </div>
@@ -634,16 +788,28 @@
         </div>
     </section>
 
-    <!-- LAYANAN & ARMADA SECTION DENGAN SPESIFIKASI -->
+    <!-- LAYANAN & ARMADA SECTION (LAYOUT ANIMATION 05/08 + SHARED ELEMENT 01/08) -->
     <section id="armada" class="py-20 bg-gray-50">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
             <h2 data-i18n="fleet_title" class="text-3xl font-bold text-brandBlue mb-4">Layanan &amp; Armada Tersedia</h2>
             <p data-i18n="fleet_subtitle" class="text-gray-600 max-w-2xl mx-auto mb-3">Menyediakan pengiriman barang &amp; sparepart perusahaan, distribusi antar kawasan industri, serta trucking regional.</p>
-            <p data-i18n="fleet_area" class="text-sm font-semibold text-brandOrange mb-12">📍 Area Layanan Utama: Bekasi, Karawang, Jakarta, dan sekitarnya</p>
+            <p data-i18n="fleet_area" class="text-sm font-semibold text-brandOrange mb-8">📍 Area Layanan Utama: Bekasi, Karawang, Jakarta, dan sekitarnya</p>
+
+            <!-- Sliding Pill Filter Tabs (Spring Indicator + FLIP Layout Animation) -->
+            <div class="flex justify-center mb-10">
+                <div id="fleet-filter-bar" role="tablist" aria-label="Filter kategori armada" class="segmented-track">
+                    <div id="fleet-filter-indicator" class="segmented-indicator" aria-hidden="true"></div>
+                    <button type="button" role="tab" aria-selected="true" data-filter="all" data-i18n="fleet_filter_all" class="segmented-tab">Semua Armada</button>
+                    <button type="button" role="tab" aria-selected="false" data-filter="heavy" data-i18n="fleet_filter_heavy" class="segmented-tab">Heavy (Wingbox)</button>
+                    <button type="button" role="tab" aria-selected="false" data-filter="medium" data-i18n="fleet_filter_medium" class="segmented-tab">Medium (Engkel)</button>
+                    <button type="button" role="tab" aria-selected="false" data-filter="light" data-i18n="fleet_filter_light" class="segmented-tab">Light (Pickup)</button>
+                </div>
+            </div>
             
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div id="fleet-grid" class="grid grid-cols-1 md:grid-cols-3 gap-8" data-stagger-group>
                 <!-- Card 1: CDD Long Wingbox -->
-                <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden text-left hover:shadow-lg hover:-translate-y-1.5 transition duration-300 flex flex-col">
+                <article data-stagger-item style="--i:0" data-category="heavy" data-fleet-id="1" data-rfq-value="CDD Long Wingbox" tabindex="0" role="button"
+                    class="fleet-card bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden text-left flex flex-col focus:outline-none focus:ring-2 focus:ring-brandOrange">
                     <div class="bg-gray-100 h-52 flex items-center justify-center text-gray-400 overflow-hidden">
                         <img src="images/truk-isuzu.jpeg" alt="Truck CDD Long Wingbox" class="w-full h-full object-cover" loading="lazy">
                     </div>
@@ -653,8 +819,7 @@
                             <h3 data-i18n="fleet_1_title" class="text-xl font-bold text-brandBlue mt-1 mb-2">Truck CDD Long Wingbox</h3>
                             <p data-i18n="fleet_1_desc" class="text-gray-600 text-sm leading-relaxed mb-4">Armada kapasitas besar dengan akses buka samping fleksibel. Sangat ideal untuk distribusi logistik regional ritase tinggi produk industri.</p>
                             
-                            <!-- Spesifikasi Teknis -->
-                            <div class="bg-gray-50 p-3 rounded-lg border border-gray-200 space-y-1.5 text-xs text-gray-700">
+                            <div class="bg-gray-50 p-3 rounded-xl border border-gray-200 space-y-1.5 text-xs text-gray-700">
                                 <div class="flex justify-between gap-2">
                                     <span data-i18n="spec_dim_label" class="text-gray-500 shrink-0">Estimasi Dimensi:</span>
                                     <span class="font-semibold text-right">± 9.4m × 2.4m × 2.5m</span>
@@ -669,11 +834,16 @@
                                 </div>
                             </div>
                         </div>
+                        <div class="mt-4 pt-3 border-t border-gray-100 flex items-center justify-between text-xs font-semibold text-brandBlue">
+                            <span data-i18n="fleet_tap_detail">Ketuk untuk detail &amp; spesifikasi</span>
+                            <span aria-hidden="true" class="text-brandOrange text-sm">→</span>
+                        </div>
                     </div>
-                </div>
+                </article>
 
                 <!-- Card 2: Engkel Box -->
-                <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden text-left hover:shadow-lg hover:-translate-y-1.5 transition duration-300 flex flex-col">
+                <article data-stagger-item style="--i:1" data-category="medium" data-fleet-id="2" data-rfq-value="Engkel Box" tabindex="0" role="button"
+                    class="fleet-card bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden text-left flex flex-col focus:outline-none focus:ring-2 focus:ring-brandOrange">
                     <div class="bg-gray-100 h-52 flex items-center justify-center text-gray-400 overflow-hidden">
                         <img src="images/truk-engkel-box.jpeg" alt="Truk Engkel Box" class="w-full h-full object-cover" loading="lazy">
                     </div>
@@ -683,8 +853,7 @@
                             <h3 data-i18n="fleet_2_title" class="text-xl font-bold text-brandBlue mt-1 mb-2">Engkel Box</h3>
                             <p data-i18n="fleet_2_desc" class="text-gray-600 text-sm leading-relaxed mb-4">Truk box tertutup untuk pengiriman material dan onderdil pabrik dengan jaminan proteksi penuh dari cuaca ekstrem selama perjalanan rute industri.</p>
                             
-                            <!-- Spesifikasi Teknis -->
-                            <div class="bg-gray-50 p-3 rounded-lg border border-gray-200 space-y-1.5 text-xs text-gray-700">
+                            <div class="bg-gray-50 p-3 rounded-xl border border-gray-200 space-y-1.5 text-xs text-gray-700">
                                 <div class="flex justify-between gap-2">
                                     <span data-i18n="spec_dim_label" class="text-gray-500 shrink-0">Estimasi Dimensi:</span>
                                     <span class="font-semibold text-right">± 3.1m × 1.6m × 1.7m</span>
@@ -699,11 +868,16 @@
                                 </div>
                             </div>
                         </div>
+                        <div class="mt-4 pt-3 border-t border-gray-100 flex items-center justify-between text-xs font-semibold text-brandBlue">
+                            <span data-i18n="fleet_tap_detail">Ketuk untuk detail &amp; spesifikasi</span>
+                            <span aria-hidden="true" class="text-brandOrange text-sm">→</span>
+                        </div>
                     </div>
-                </div>
+                </article>
 
                 <!-- Card 3: Pickup Box & Blindvan -->
-                <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden text-left hover:shadow-lg hover:-translate-y-1.5 transition duration-300 flex flex-col">
+                <article data-stagger-item style="--i:2" data-category="light" data-fleet-id="3" data-rfq-value="Pickup Box / Blindvan" tabindex="0" role="button"
+                    class="fleet-card bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden text-left flex flex-col focus:outline-none focus:ring-2 focus:ring-brandOrange">
                     <div class="bg-gray-100 h-52 flex items-center justify-center text-gray-400 overflow-hidden">
                         <img src="images/mobil-box-kecil.jpeg" alt="Pickup Box & Blindvan" class="w-full h-full object-cover" loading="lazy">
                     </div>
@@ -713,8 +887,7 @@
                             <h3 data-i18n="fleet_3_title" class="text-xl font-bold text-brandBlue mt-1 mb-2">Pickup Box &amp; Blindvan</h3>
                             <p data-i18n="fleet_3_desc" class="text-gray-600 text-sm leading-relaxed mb-4">Armada komersial lincah untuk pengiriman pasokan komponen pabrik mendesak skala kecil rute area padat atau kawasan industri tertentu.</p>
                             
-                            <!-- Spesifikasi Teknis -->
-                            <div class="bg-gray-50 p-3 rounded-lg border border-gray-200 space-y-1.5 text-xs text-gray-700">
+                            <div class="bg-gray-50 p-3 rounded-xl border border-gray-200 space-y-1.5 text-xs text-gray-700">
                                 <div class="flex justify-between gap-2">
                                     <span data-i18n="spec_dim_label" class="text-gray-500 shrink-0">Estimasi Dimensi:</span>
                                     <span class="font-semibold text-right">± 2.4m × 1.5m × 1.3m</span>
@@ -729,36 +902,92 @@
                                 </div>
                             </div>
                         </div>
+                        <div class="mt-4 pt-3 border-t border-gray-100 flex items-center justify-between text-xs font-semibold text-brandBlue">
+                            <span data-i18n="fleet_tap_detail">Ketuk untuk detail &amp; spesifikasi</span>
+                            <span aria-hidden="true" class="text-brandOrange text-sm">→</span>
+                        </div>
                     </div>
-                </div>
+                </article>
             </div>
         </div>
     </section>
 
-    <!-- SECTION FITUR CEK SURAT JALAN / RESI (LIGHT-MODE LIQUID GLASS BAR) -->
-    <section id="tracking" class="relative py-16 bg-gradient-to-b from-white via-slate-50/70 to-white border-b border-gray-200 overflow-hidden">
-        <!-- Soft Light-Mode Ambient Tint behind the Frosted Pill -->
-        <div aria-hidden="true" class="pointer-events-none absolute inset-0 flex items-center justify-center">
-            <div class="w-[520px] h-[180px] rounded-full bg-gradient-to-r from-indigo-200/35 via-sky-200/35 to-orange-200/35 blur-3xl"></div>
-        </div>
+    <!-- SHARED ELEMENT FLEET DETAIL MODAL (01/08 + EXIT ANIMATION 07/08) -->
+    <div id="fleet-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="fleet-modal-title" class="fixed inset-0 z-50 flex items-center justify-center p-4">
+        <div id="fleet-modal-card" class="bg-white rounded-3xl shadow-2xl border border-gray-200 max-w-lg w-full overflow-hidden text-left">
+            <div class="relative h-56 bg-gray-100 overflow-hidden">
+                <img id="fleet-modal-img" src="images/truk-isuzu.jpeg" alt="" class="w-full h-full object-cover">
+                <button id="fleet-modal-close" type="button" aria-label="Tutup detail armada" class="motion-btn absolute top-3.5 right-3.5 w-9 h-9 bg-brandBlue/85 hover:bg-brandBlue text-white rounded-full shadow-md">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+                <span id="fleet-modal-tag" class="absolute bottom-3 left-4 bg-brandBlue/90 text-brandOrange text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full"></span>
+            </div>
+            <div class="p-6 space-y-4">
+                <div>
+                    <h3 id="fleet-modal-title" class="text-2xl font-extrabold text-brandBlue"></h3>
+                    <p id="fleet-modal-desc" class="text-sm text-gray-600 leading-relaxed mt-1.5"></p>
+                </div>
 
-        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+                <div class="bg-gray-50 p-4 rounded-2xl border border-gray-200 space-y-2 text-xs text-gray-700">
+                    <div class="flex justify-between gap-2">
+                        <span data-i18n="spec_dim_label" class="text-gray-500">Estimasi Dimensi:</span>
+                        <span id="fleet-modal-dim" class="font-bold text-gray-900 text-right"></span>
+                    </div>
+                    <div class="flex justify-between gap-2">
+                        <span data-i18n="spec_cap_label" class="text-gray-500">Kapasitas Muatan:</span>
+                        <span id="fleet-modal-cap" class="font-bold text-gray-900 text-right"></span>
+                    </div>
+                    <div class="flex justify-between gap-2">
+                        <span data-i18n="spec_door_label" class="text-gray-500">Akses Pintu:</span>
+                        <span id="fleet-modal-door" class="font-bold text-gray-900 text-right"></span>
+                    </div>
+                </div>
+
+                <div class="bg-orange-50/70 border border-orange-200/70 rounded-2xl p-3.5 text-xs">
+                    <span data-i18n="fleet_modal_ideal_label" class="font-bold text-brandOrange block mb-1">Rekomendasi Muatan:</span>
+                    <p id="fleet-modal-ideal" class="text-gray-700 leading-relaxed"></p>
+                </div>
+
+                <div class="flex items-center gap-3 pt-1">
+                    <button id="fleet-modal-select-btn" type="button" class="motion-btn btn-primary flex-1 py-3.5 px-5 text-sm">
+                        <span data-i18n="fleet_modal_cta">Pilih Armada Ini &amp; Minta Tarif</span>
+                    </button>
+                    <button id="fleet-modal-cancel-btn" type="button" data-i18n="fleet_modal_close" class="motion-btn btn-surface-light py-3.5 px-5 text-sm font-semibold">
+                        Tutup
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SECTION FITUR CEK SURAT JALAN / RESI (MORPH BUTTON 03/08 + EXIT ANIMATION 07/08) -->
+    <section id="tracking" class="py-16 bg-white border-b border-gray-200">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
             <span data-i18n="track_eyebrow" class="text-brandOrange font-bold text-xs uppercase tracking-wider">Live Check</span>
             <h2 data-i18n="track_title" class="text-3xl font-bold text-brandBlue mt-1 mb-3">Cek Status Pengiriman Surat Jalan (SJ)</h2>
             <p data-i18n="track_desc" class="text-gray-600 text-sm max-w-xl mx-auto mb-6">Masukkan nomor Surat Jalan atau nomor referensi DO pengiriman Anda untuk pengecekan cepat status unit operasional di rute.</p>
 
-            <form id="tracking-form" class="flex flex-col sm:flex-row gap-3 max-w-lg mx-auto">
-                <input type="text" id="tracking-input" required data-i18n-placeholder="track_placeholder" placeholder="Contoh: BM-2026-089 atau 80154" class="flex-1 text-sm px-5 py-3.5 rounded-full bg-white/85 backdrop-blur-md border border-gray-200/90 shadow-sm focus:outline-none focus:ring-2 focus:ring-brandOrange">
-                <button type="submit" data-i18n="track_btn" class="liquid-btn liquid-glass-light font-bold px-8 py-3.5 rounded-full text-sm whitespace-nowrap">
-                    Lacak Status
-                </button>
+            <form id="tracking-form" class="flex flex-col sm:flex-row items-center gap-3 max-w-lg mx-auto">
+                <input type="text" id="tracking-input" required data-i18n-placeholder="track_placeholder" placeholder="Contoh: BM-2026-089 atau 80154" class="w-full sm:flex-1 h-12 text-sm px-5 rounded-full border border-gray-300 focus:outline-none focus:ring-2 focus:ring-brandOrange transition">
+                <div class="morph-btn-wrap w-full sm:w-auto">
+                    <button type="submit" id="tracking-submit-btn" data-state="idle" class="morph-btn btn-navy font-bold text-sm w-full sm:w-[152px]">
+                        <span class="morph-label" data-i18n="track_btn">Lacak Status</span>
+                        <span class="morph-spinner" aria-hidden="true"><span class="morph-ring"></span></span>
+                        <span class="morph-success">
+                            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                            <span data-i18n="track_found_btn">Status Ditemukan</span>
+                        </span>
+                    </button>
+                </div>
             </form>
 
             <div id="tracking-result" class="hidden mt-6 p-4 rounded-2xl max-w-lg mx-auto text-left border"></div>
         </div>
     </section>
 
-    <!-- TESTIMONI KLIEN KORPORAT -->
+    <!-- TESTIMONI KLIEN KORPORAT (STAGGER 40ms) -->
     <section id="testimoni" class="py-20 bg-gray-50">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center max-w-2xl mx-auto mb-14">
@@ -767,9 +996,9 @@
                 <p data-i18n="testi_subtitle" class="text-gray-600 text-sm mt-2">Bukti dedikasi layanan operasional harian yang kami hadirkan untuk para praktisi supply chain dan manufaktur.</p>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8" data-stagger-group>
                 <!-- Testimoni 1 -->
-                <div class="bg-white p-8 rounded-2xl border border-gray-200 shadow-sm flex flex-col justify-between">
+                <div data-stagger-item style="--i:0" class="bg-white p-8 rounded-2xl border border-gray-200 shadow-sm flex flex-col justify-between">
                     <div>
                         <div class="flex text-amber-400 mb-4">★★★★★</div>
                         <p data-i18n="testi_1_quote" class="text-sm text-gray-700 italic leading-relaxed mb-6">
@@ -786,7 +1015,7 @@
                 </div>
 
                 <!-- Testimoni 2 -->
-                <div class="bg-white p-8 rounded-2xl border border-gray-200 shadow-sm flex flex-col justify-between">
+                <div data-stagger-item style="--i:1" class="bg-white p-8 rounded-2xl border border-gray-200 shadow-sm flex flex-col justify-between">
                     <div>
                         <div class="flex text-amber-400 mb-4">★★★★★</div>
                         <p data-i18n="testi_2_quote" class="text-sm text-gray-700 italic leading-relaxed mb-6">
@@ -803,7 +1032,7 @@
                 </div>
 
                 <!-- Testimoni 3 -->
-                <div class="bg-white p-8 rounded-2xl border border-gray-200 shadow-sm flex flex-col justify-between">
+                <div data-stagger-item style="--i:2" class="bg-white p-8 rounded-2xl border border-gray-200 shadow-sm flex flex-col justify-between">
                     <div>
                         <div class="flex text-amber-400 mb-4">★★★★★</div>
                         <p data-i18n="testi_3_quote" class="text-sm text-gray-700 italic leading-relaxed mb-6">
@@ -822,7 +1051,7 @@
         </div>
     </section>
 
-    <!-- FORMULIR RFQ DENGAN INTEGRASI GOOGLE SHEETS & WHATSAPP -->
+    <!-- FORMULIR RFQ DENGAN SPRING FLEET CHIPS & MORPH SUBMIT BUTTON -->
     <section id="rfq" class="py-16 bg-white border-t border-gray-200">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center mb-8">
@@ -831,90 +1060,98 @@
                 <p data-i18n="rfq_subtitle" class="text-gray-600 text-sm mt-2">Isi detail kebutuhan rute pengiriman industri Anda. Data penawaran akan langsung tercatat dan terhubung ke WhatsApp resmi operasional.</p>
             </div>
 
-            <form id="rfq-form" class="bg-gray-50 p-6 sm:p-8 rounded-3xl border border-gray-200 shadow-sm space-y-4">
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                        <label for="rfq-name" data-i18n="rfq_name_label" class="block text-xs font-semibold text-gray-700 mb-1">Nama Perusahaan / PIC *</label>
-                        <input type="text" id="rfq-name" required data-i18n-placeholder="rfq_name_ph" placeholder="PT / Bpk. ..." class="w-full text-sm px-3.5 py-2.5 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-brandOrange">
-                    </div>
-                    <div>
-                        <label for="rfq-armada" data-i18n="rfq_fleet_label" class="block text-xs font-semibold text-gray-700 mb-1">Pilihan Unit Armada *</label>
-                        <select id="rfq-armada" class="w-full text-sm px-3.5 py-2.5 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-brandOrange bg-white">
-                            <option value="CDD Long Wingbox" data-i18n="rfq_opt_1">Truck CDD Long Wingbox</option>
-                            <option value="Engkel Box" data-i18n="rfq_opt_2">Engkel Box</option>
-                            <option value="Pickup Box / Blindvan" data-i18n="rfq_opt_3">Pickup Box &amp; Blindvan</option>
-                            <option value="Belum Tahu / Butuh Rekomendasi" data-i18n="rfq_opt_4">Butuh Rekomendasi Unit</option>
-                        </select>
+            <form id="rfq-form" class="bg-gray-50 p-6 sm:p-8 rounded-3xl border border-gray-200 shadow-sm space-y-5">
+                <div>
+                    <label for="rfq-name" data-i18n="rfq_name_label" class="block text-xs font-semibold text-gray-700 mb-1.5">Nama Perusahaan / PIC *</label>
+                    <input type="text" id="rfq-name" required data-i18n-placeholder="rfq_name_ph" placeholder="PT / Bpk. ..." class="w-full text-sm px-4 py-2.5 rounded-xl bg-white border border-gray-300 focus:outline-none focus:ring-2 focus:ring-brandOrange">
+                </div>
+
+                <!-- Spring Tactile Fleet Selector Chips (Synced with select#rfq-armada) -->
+                <div>
+                    <label for="rfq-armada" data-i18n="rfq_fleet_label" class="block text-xs font-semibold text-gray-700 mb-2">Pilihan Unit Armada *</label>
+                    <select id="rfq-armada" class="sr-only" tabindex="-1" aria-hidden="true">
+                        <option value="CDD Long Wingbox" data-i18n="rfq_opt_1">Truck CDD Long Wingbox</option>
+                        <option value="Engkel Box" data-i18n="rfq_opt_2">Engkel Box</option>
+                        <option value="Pickup Box / Blindvan" data-i18n="rfq_opt_3">Pickup Box &amp; Blindvan</option>
+                        <option value="Belum Tahu / Butuh Rekomendasi" data-i18n="rfq_opt_4">Butuh Rekomendasi Unit</option>
+                    </select>
+                    <div id="rfq-fleet-chips" role="radiogroup" class="flex flex-wrap gap-2">
+                        <button type="button" role="radio" aria-checked="true" data-value="CDD Long Wingbox" data-i18n="rfq_opt_1" class="rfq-chip is-selected">Truck CDD Long Wingbox</button>
+                        <button type="button" role="radio" aria-checked="false" data-value="Engkel Box" data-i18n="rfq_opt_2" class="rfq-chip">Engkel Box</button>
+                        <button type="button" role="radio" aria-checked="false" data-value="Pickup Box / Blindvan" data-i18n="rfq_opt_3" class="rfq-chip">Pickup Box &amp; Blindvan</button>
+                        <button type="button" role="radio" aria-checked="false" data-value="Belum Tahu / Butuh Rekomendasi" data-i18n="rfq_opt_4" class="rfq-chip">Butuh Rekomendasi Unit</button>
                     </div>
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                        <label for="rfq-origin" data-i18n="rfq_origin_label" class="block text-xs font-semibold text-gray-700 mb-1">Titik Asal Muat (Origin) *</label>
-                        <input type="text" id="rfq-origin" required data-i18n-placeholder="rfq_origin_ph" placeholder="Contoh: Kawasan MM2100 Cikarang" class="w-full text-sm px-3.5 py-2.5 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-brandOrange">
+                        <label for="rfq-origin" data-i18n="rfq_origin_label" class="block text-xs font-semibold text-gray-700 mb-1.5">Titik Asal Muat (Origin) *</label>
+                        <input type="text" id="rfq-origin" required data-i18n-placeholder="rfq_origin_ph" placeholder="Contoh: Kawasan MM2100 Cikarang" class="w-full text-sm px-4 py-2.5 rounded-xl bg-white border border-gray-300 focus:outline-none focus:ring-2 focus:ring-brandOrange">
                     </div>
                     <div>
-                        <label for="rfq-destination" data-i18n="rfq_dest_label" class="block text-xs font-semibold text-gray-700 mb-1">Titik Tujuan Bongkar (Destination) *</label>
-                        <input type="text" id="rfq-destination" required data-i18n-placeholder="rfq_dest_ph" placeholder="Contoh: KIIC Karawang Barat" class="w-full text-sm px-3.5 py-2.5 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-brandOrange">
+                        <label for="rfq-destination" data-i18n="rfq_dest_label" class="block text-xs font-semibold text-gray-700 mb-1.5">Titik Tujuan Bongkar (Destination) *</label>
+                        <input type="text" id="rfq-destination" required data-i18n-placeholder="rfq_dest_ph" placeholder="Contoh: KIIC Karawang Barat" class="w-full text-sm px-4 py-2.5 rounded-xl bg-white border border-gray-300 focus:outline-none focus:ring-2 focus:ring-brandOrange">
                     </div>
                 </div>
 
                 <div>
-                    <label for="rfq-notes" data-i18n="rfq_notes_label" class="block text-xs font-semibold text-gray-700 mb-1">Keterangan Tambahan / Jenis Muatan</label>
-                    <textarea id="rfq-notes" rows="2" data-i18n-placeholder="rfq_notes_ph" placeholder="Contoh: Muatan sparepart otomotif palet, estimasi 2 ritase/minggu" class="w-full text-sm px-3.5 py-2.5 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-brandOrange"></textarea>
+                    <label for="rfq-notes" data-i18n="rfq_notes_label" class="block text-xs font-semibold text-gray-700 mb-1.5">Keterangan Tambahan / Jenis Muatan</label>
+                    <textarea id="rfq-notes" rows="2" data-i18n-placeholder="rfq_notes_ph" placeholder="Contoh: Muatan sparepart otomotif palet, estimasi 2 ritase/minggu" class="w-full text-sm px-4 py-2.5 rounded-xl bg-white border border-gray-300 focus:outline-none focus:ring-2 focus:ring-brandOrange"></textarea>
                 </div>
 
-                <button type="submit" id="rfq-submit-btn" class="liquid-btn liquid-glass-primary w-full font-bold py-3.5 rounded-full text-sm flex items-center justify-center space-x-2">
-                    <span data-i18n="rfq_submit_btn">Kirim Permintaan Tarif via WhatsApp</span>
-                </button>
+                <!-- Morph Button: Idle Pill -> Circular Spinner -> Success Pill -->
+                <div class="morph-btn-wrap pt-1">
+                    <button type="submit" id="rfq-submit-btn" data-state="idle" class="morph-btn btn-primary w-full font-bold text-sm">
+                        <span class="morph-label" data-i18n="rfq_submit_btn">Kirim Permintaan Tarif via WhatsApp</span>
+                        <span class="morph-spinner" aria-hidden="true"><span class="morph-ring"></span></span>
+                        <span class="morph-success">
+                            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                            <span data-i18n="rfq_sent_btn">Terkirim · Membuka WhatsApp</span>
+                        </span>
+                    </button>
+                </div>
             </form>
         </div>
     </section>
 
-    <!-- KLIEN KAMI SECTION -->
+    <!-- KLIEN KAMI SECTION (STAGGER 40ms) -->
     <section id="klien" class="py-16 bg-white border-t border-b border-gray-100">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
             <h3 data-i18n="clients_title" class="text-xs font-bold uppercase tracking-widest text-gray-400 mb-10">
                 Telah Dipercaya Oleh Berbagai Perusahaan Terkemuka
             </h3>
             
-            <div class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-7 gap-8 items-center justify-items-center">
-                <div class="h-12 flex items-center justify-center">
+            <div class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-7 gap-8 items-center justify-items-center" data-stagger-group>
+                <div data-stagger-item style="--i:0" class="h-12 flex items-center justify-center">
                     <img src="images/logo-ahm.png" alt="Logo PT. AHM" class="max-h-full max-w-full object-contain" loading="lazy">
                 </div>
-                <div class="h-12 flex items-center justify-center">
+                <div data-stagger-item style="--i:1" class="h-12 flex items-center justify-center">
                     <img src="images/logo-yamaha.png" alt="Logo Yamaha" class="max-h-full max-w-full object-contain" loading="lazy">
                 </div>
-                <div class="h-12 flex items-center justify-center">
+                <div data-stagger-item style="--i:2" class="h-12 flex items-center justify-center">
                     <img src="images/logo-suzuki.png" alt="Logo Suzuki" class="max-h-full max-w-full object-contain" loading="lazy">
                 </div>
-                <div class="h-12 flex items-center justify-center">
+                <div data-stagger-item style="--i:3" class="h-12 flex items-center justify-center">
                     <img src="images/logo-kawasaki.png" alt="Logo Kawasaki" class="max-h-full max-w-full object-contain" loading="lazy">
                 </div>
-                <div class="h-12 flex items-center justify-center">
+                <div data-stagger-item style="--i:4" class="h-12 flex items-center justify-center">
                     <img src="images/logo-toyota.png" alt="Logo Toyota" class="max-h-full max-w-full object-contain" loading="lazy">
                 </div>
-                <div class="h-12 flex items-center justify-center">
+                <div data-stagger-item style="--i:5" class="h-12 flex items-center justify-center">
                     <img src="images/logo-daihatsu.png" alt="Logo Daihatsu" class="max-h-full max-w-full object-contain" loading="lazy">
                 </div>
-                <div class="h-12 flex items-center justify-center">
+                <div data-stagger-item style="--i:6" class="h-12 flex items-center justify-center">
                     <img src="images/Mitsubishi-logo.png" alt="Logo Mitsubishi" class="max-h-full max-w-full object-contain" loading="lazy">
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- KONTAK SECTION WITH SUBTLE LIQUID AMBIENT GLOW -->
+    <!-- KONTAK SECTION -->
     <section id="kontak" class="py-20 bg-white">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="relative overflow-hidden bg-[#07192E] text-white rounded-3xl p-6 sm:p-8 md:p-12 shadow-2xl grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
-                <!-- Ambient Liquid Glow behind Glass Elements -->
-                <div aria-hidden="true" class="pointer-events-none absolute inset-0 overflow-hidden">
-                    <div class="liquid-ribbon-purple absolute -top-24 -left-16 w-80 h-80 rounded-full opacity-80"></div>
-                    <div class="liquid-ribbon-orange absolute -bottom-24 -right-12 w-96 h-80 rounded-full opacity-80"></div>
-                </div>
-
-                <div class="relative z-10">
+            <div class="bg-brandBlue text-white rounded-3xl p-6 sm:p-8 md:p-12 shadow-xl grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                <div>
                     <h2 data-i18n="contact_title" class="text-3xl font-bold mb-4">Mulai Kerja Sama Dengan Kami</h2>
                     <p data-i18n="contact_desc" class="text-gray-300 mb-8">Butuh penawaran harga kontrak pengiriman atau informasi ketersediaan rute? Hubungi tim admin &amp; operasional kami.</p>
                     
@@ -953,7 +1190,7 @@
                     </div>
                 </div>
 
-                <div class="relative z-10 liquid-glass-panel liquid-glass-dock flex flex-col items-stretch justify-center p-5 sm:p-6 rounded-3xl">
+                <div class="flex flex-col items-stretch justify-center bg-white/5 p-5 sm:p-6 rounded-2xl border border-white/10">
                     <!-- Google Maps Embed -->
                     <iframe 
                         src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d495.66615601643116!2d107.1373699977994!3d-6.351402332062754!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e699a37944d006d%3A0xf5002d0a3f092a50!2sCv.Bagas%20mandiri!5e0!3m2!1sid!2sid!4v1784084039471!5m2!1sid!2sid" 
@@ -963,23 +1200,23 @@
                         allowfullscreen="" 
                         loading="lazy" 
                         referrerpolicy="strict-origin-when-cross-origin" 
-                        class="rounded-2xl mb-3">
+                        class="rounded-xl mb-3">
                     </iframe>
 
                     <!-- Badge Google Review Terverifikasi -->
-                    <div class="bg-white/10 backdrop-blur-md p-3 rounded-2xl border border-white/15 mb-3 flex items-center justify-between gap-2 text-xs">
+                    <div class="bg-white/10 p-3 rounded-xl mb-3 flex items-center justify-between gap-2 text-xs">
                         <div class="flex items-center space-x-2 shrink-0">
                             <span class="text-amber-400 text-sm">★★★★★</span>
                             <span class="font-bold">5.0 / 5.0</span>
                         </div>
-                        <span data-i18n="contact_review_badge" class="text-gray-200 text-right">Ulasan Google Bisnis Terverifikasi</span>
+                        <span data-i18n="contact_review_badge" class="text-gray-300 text-right">Ulasan Google Bisnis Terverifikasi</span>
                     </div>
 
-                    <a href="https://maps.google.com/?q=Cv.Bagas+mandiri+Lippo+Cikarang" target="_blank" rel="noopener noreferrer" data-i18n="contact_maps_btn" class="liquid-btn liquid-glass-dark block text-center text-xs py-3 rounded-full mb-3.5 font-medium tracking-wide">
+                    <a href="https://maps.google.com/?q=Cv.Bagas+mandiri+Lippo+Cikarang" target="_blank" rel="noopener noreferrer" data-i18n="contact_maps_btn" class="motion-btn btn-surface-dark text-center text-xs py-2.5 mb-3.5 font-medium tracking-wide">
                         📍 Buka Rute di Google Maps
                     </a>
 
-                    <a href="https://wa.me/6281211345055?text=Halo%20CV.%20Bagasmandiri,%20saya%20tertarik%20untuk%20bekerja%20sama%20terkait%20layanan%20logistik." data-i18n-wa="wa_msg_contact" target="_blank" rel="noopener noreferrer" data-i18n="contact_wa_btn" class="liquid-btn liquid-glass-primary w-full text-center font-bold py-4 px-6 rounded-full text-sm sm:text-base">
+                    <a href="https://wa.me/6281211345055?text=Halo%20CV.%20Bagasmandiri,%20saya%20tertarik%20untuk%20bekerja%20sama%20terkait%20layanan%20logistik." data-i18n-wa="wa_msg_contact" target="_blank" rel="noopener noreferrer" data-i18n="contact_wa_btn" class="motion-btn btn-primary w-full text-center py-4 px-6 text-sm sm:text-base">
                         Hubungi via WhatsApp (Fast Response)
                     </a>
                 </div>
@@ -987,16 +1224,24 @@
         </div>
     </section>
 
-    <!-- FOOTER -->
-    <footer class="bg-gray-950 text-gray-400 py-8 border-t border-gray-900 text-center text-xs">
-        <div class="max-w-7xl mx-auto px-4">
+    <!-- FOOTER + REDUCED MOTION TOGGLE (08/08) -->
+    <footer class="bg-gray-950 text-gray-400 py-8 border-t border-gray-900 text-xs">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
             <p data-i18n="footer_copyright">&copy; 2026 CV. Bagasmandiri. All Rights Reserved.</p>
+
+            <!-- Accessible Reduced Motion Spring Toggle -->
+            <div class="inline-flex items-center gap-3 bg-gray-900 border border-gray-800 px-3.5 py-1.5 rounded-full">
+                <span data-i18n="reduced_motion_label" class="text-gray-300 font-medium text-[11px]">Kurangi gerakan</span>
+                <button id="reduced-motion-toggle" type="button" role="switch" aria-checked="false" aria-label="Kurangi gerakan" class="spring-toggle focus:outline-none focus:ring-2 focus:ring-brandOrange">
+                    <span class="spring-toggle-thumb"></span>
+                </button>
+            </div>
         </div>
     </footer>
 
     <!-- FLOATING WHATSAPP BUTTON -->
     <aside aria-label="Kontak Cepat WhatsApp" class="fixed bottom-5 right-4 sm:bottom-6 sm:right-6 z-40">
-        <a href="https://wa.me/6281211345055?text=Halo%20CV.%20Bagasmandiri,%20saya%20ingin%20tanya%20jadwal%20dan%20ketersediaan%20armada." data-i18n-wa="wa_msg_float" target="_blank" rel="noopener noreferrer" class="liquid-btn liquid-glass-wa flex items-center space-x-2 px-4 py-3 rounded-full">
+        <a href="https://wa.me/6281211345055?text=Halo%20CV.%20Bagasmandiri,%20saya%20ingin%20tanya%20jadwal%20dan%20ketersediaan%20armada." data-i18n-wa="wa_msg_float" target="_blank" rel="noopener noreferrer" class="motion-btn bg-green-600 hover:bg-green-700 text-white px-4 py-3 shadow-xl space-x-2">
             <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24">
                 <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.312.045-.694.072-2.123-.521-1.636-.677-2.735-2.316-2.822-2.428-.088-.113-.679-.904-.679-1.726 0-.821.431-1.226.584-1.391.154-.165.337-.206.449-.206.113 0 .225.001.324.006.104.005.244-.039.382.293.144.343.488 1.192.531 1.28.043.088.072.19.014.305-.058.114-.088.187-.174.29-.088.102-.185.228-.264.307-.089.088-.182.185-.078.363.104.178.463.765.994 1.238.683.609 1.259.798 1.437.886.178.088.283.074.389-.047.106-.122.454-.528.576-.708.121-.18.243-.15.405-.089.163.061 1.033.487 1.21.576.178.088.297.132.341.206.044.074.044.431-.1 1.036z"/>
             </svg>
@@ -1007,79 +1252,480 @@
     <!-- MULTI-LANGUAGE DICTIONARY & ENGINE -->
     <script src="translations.js"></script>
 
-    <!-- SCRIPTS INTERAKTIF -->
+    <!-- SCRIPTS INTERAKTIF & 8 MOTION WORDS ENGINE -->
     <script>
-        // 0. Interactive Cursor-Reactive Liquid Glass Specular Glare
-        document.querySelectorAll('.liquid-btn').forEach((btn) => {
-            btn.addEventListener('pointermove', (e) => {
-                const rect = btn.getBoundingClientRect();
-                const x = ((e.clientX - rect.left) / rect.width) * 100;
-                const y = ((e.clientY - rect.top) / rect.height) * 100;
-                btn.style.setProperty('--mx', `${x.toFixed(1)}%`);
-                btn.style.setProperty('--my', `${y.toFixed(1)}%`);
+        // ============================================================
+        // 0. REDUCED MOTION ENGINE (08/08)
+        // ============================================================
+        const rmToggle = document.getElementById('reduced-motion-toggle');
+        const osPrefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+        function isReducedMotion() {
+            return document.documentElement.classList.contains('reduce-motion');
+        }
+
+        function setReducedMotion(enabled, persist = true) {
+            document.documentElement.classList.toggle('reduce-motion', enabled);
+            if (rmToggle) rmToggle.setAttribute('aria-checked', enabled ? 'true' : 'false');
+            if (persist) localStorage.setItem('bm_reduce_motion', enabled ? '1' : '0');
+        }
+
+        const savedRM = localStorage.getItem('bm_reduce_motion');
+        setReducedMotion(savedRM !== null ? savedRM === '1' : osPrefersReduced.matches, false);
+
+        if (rmToggle) {
+            rmToggle.addEventListener('click', () => {
+                setReducedMotion(!isReducedMotion(), true);
             });
-            btn.addEventListener('pointerleave', () => {
-                btn.style.setProperty('--mx', '50%');
-                btn.style.setProperty('--my', '10%');
-            });
+        }
+        osPrefersReduced.addEventListener('change', (e) => {
+            if (localStorage.getItem('bm_reduce_motion') === null) {
+                setReducedMotion(e.matches, false);
+            }
         });
 
-        // 1. Hamburger Menu Toggle
+        // ============================================================
+        // 1. MOBILE DRAWER (EXIT ANIMATION: 250ms IN / 150ms OUT)
+        // ============================================================
         const menuBtn = document.getElementById('mobile-menu-btn');
         const mobileMenu = document.getElementById('mobile-menu');
         const mobileLinks = document.querySelectorAll('.mobile-nav-link');
 
+        function setMobileMenu(open) {
+            mobileMenu.classList.toggle('is-open', open);
+            menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        }
+
         menuBtn.addEventListener('click', (e) => {
             e.stopPropagation();
             if (typeof bmCloseAllLangMenus === 'function') bmCloseAllLangMenus();
-            mobileMenu.classList.toggle('hidden');
+            setMobileMenu(!mobileMenu.classList.contains('is-open'));
         });
 
-        mobileLinks.forEach(link => {
-            link.addEventListener('click', () => {
-                mobileMenu.classList.add('hidden');
+        mobileLinks.forEach((link) => {
+            link.addEventListener('click', () => setMobileMenu(false));
+        });
+
+        // ============================================================
+        // 2. STAGGER REVEAL OBSERVER (40ms PER ITEM - 04/08)
+        // ============================================================
+        const staggerGroups = document.querySelectorAll('[data-stagger-group]');
+        const staggerObserver = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    staggerObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.12, rootMargin: '0px 0px -24px 0px' });
+
+        staggerGroups.forEach((group) => staggerObserver.observe(group));
+
+        // ============================================================
+        // 3. ROLLING NUMBERS: ODOMETER DIGITS (06/08)
+        // ============================================================
+        const rollingEls = document.querySelectorAll('.rolling-num');
+        let hasRolledStats = false;
+
+        function prepareRollingNumbers() {
+            rollingEls.forEach((el) => {
+                const raw = el.getAttribute('data-roll-value') || el.textContent.trim();
+                el.innerHTML = '';
+                let digitIdx = 0;
+
+                Array.from(raw).forEach((ch) => {
+                    if (/\d/.test(ch)) {
+                        const col = document.createElement('span');
+                        col.className = 'roll-col';
+                        const track = document.createElement('span');
+                        track.className = 'roll-track';
+                        track.dataset.target = ch;
+                        track.style.setProperty('--roll-delay', `${digitIdx * 90}ms`);
+                        for (let d = 0; d <= 9; d++) {
+                            const span = document.createElement('span');
+                            span.textContent = d;
+                            track.appendChild(span);
+                        }
+                        col.appendChild(track);
+                        el.appendChild(col);
+                        digitIdx++;
+                    } else {
+                        const sym = document.createElement('span');
+                        sym.textContent = ch;
+                        el.appendChild(sym);
+                    }
+                });
+            });
+        }
+
+        function triggerRollingNumbers() {
+            if (hasRolledStats) return;
+            hasRolledStats = true;
+            requestAnimationFrame(() => {
+                document.querySelectorAll('.roll-track').forEach((track) => {
+                    const target = parseInt(track.dataset.target, 10) || 0;
+                    track.style.transform = `translateY(-${target * 10}%)`;
+                });
+            });
+        }
+
+        prepareRollingNumbers();
+        const statsSection = document.getElementById('stats-section');
+        if (statsSection) {
+            const statsObserver = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        triggerRollingNumbers();
+                        statsObserver.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.2 });
+            statsObserver.observe(statsSection);
+        }
+
+        // ============================================================
+        // 4. FLEET FILTER TABS + FLIP LAYOUT ANIMATION (02 + 05 + 07)
+        // ============================================================
+        const filterBar = document.getElementById('fleet-filter-bar');
+        const filterIndicator = document.getElementById('fleet-filter-indicator');
+        const filterTabs = filterBar ? Array.from(filterBar.querySelectorAll('.segmented-tab')) : [];
+        const fleetGrid = document.getElementById('fleet-grid');
+        const fleetCards = fleetGrid ? Array.from(fleetGrid.querySelectorAll('.fleet-card')) : [];
+
+        function updateFilterIndicator(activeTab) {
+            if (!activeTab || !filterIndicator) return;
+            filterIndicator.style.width = `${activeTab.offsetWidth}px`;
+            filterIndicator.style.transform = `translateX(${activeTab.offsetLeft}px)`;
+        }
+
+        function applyFleetFilter(filterKey) {
+            // 1. FIRST: snapshot current positions of currently visible cards
+            const firstRects = new Map();
+            fleetCards.forEach((card) => {
+                if (!card.classList.contains('hidden')) {
+                    firstRects.set(card, card.getBoundingClientRect());
+                }
+            });
+
+            const toHide = [];
+            const toShow = [];
+            const staying = [];
+
+            fleetCards.forEach((card) => {
+                const match = filterKey === 'all' || card.dataset.category === filterKey;
+                const isHidden = card.classList.contains('hidden');
+                if (!match && !isHidden) toHide.push(card);
+                else if (match && isHidden) toShow.push(card);
+                else if (match && !isHidden) staying.push(card);
+            });
+
+            // 2. EXIT ANIMATION (150ms) for outgoing cards before collapsing them
+            toHide.forEach((card) => card.classList.add('is-exiting'));
+
+            const exitDelay = toHide.length > 0 ? 150 : 0;
+            setTimeout(() => {
+                toHide.forEach((card) => {
+                    card.classList.remove('is-exiting');
+                    card.classList.add('hidden');
+                });
+
+                toShow.forEach((card, idx) => {
+                    card.classList.remove('hidden', 'is-exiting');
+                    card.style.setProperty('--i', idx);
+                    card.classList.add('is-entering');
+                    setTimeout(() => card.classList.remove('is-entering'), 360 + idx * 40);
+                });
+
+                // 3. LAST + INVERT + PLAY (FLIP) for staying cards so they glide, never jump
+                if (!isReducedMotion()) {
+                    staying.forEach((card) => {
+                        const first = firstRects.get(card);
+                        if (!first) return;
+                        const last = card.getBoundingClientRect();
+                        const dx = first.left - last.left;
+                        const dy = first.top - last.top;
+                        if (Math.abs(dx) > 1 || Math.abs(dy) > 1) {
+                            card.style.transition = 'none';
+                            card.style.transform = `translate3d(${dx}px, ${dy}px, 0)`;
+                            card.offsetHeight; // force reflow
+                            card.style.transition = 'transform 380ms cubic-bezier(0.22, 1.24, 0.36, 1)';
+                            card.style.transform = 'translate3d(0, 0, 0)';
+                            setTimeout(() => {
+                                card.style.transition = '';
+                                card.style.transform = '';
+                            }, 400);
+                        }
+                    });
+                }
+            }, exitDelay);
+        }
+
+        filterTabs.forEach((tab) => {
+            tab.addEventListener('click', () => {
+                filterTabs.forEach((t) => t.setAttribute('aria-selected', 'false'));
+                tab.setAttribute('aria-selected', 'true');
+                updateFilterIndicator(tab);
+                applyFleetFilter(tab.dataset.filter);
             });
         });
 
-        // 2. Simulasi Pengecekan Surat Jalan (Live Tracking Mockup - Multi-Language)
+        // Position indicator on initial load, resize, and language change
+        function syncActiveFilterIndicator() {
+            const active = filterTabs.find((t) => t.getAttribute('aria-selected') === 'true') || filterTabs[0];
+            requestAnimationFrame(() => updateFilterIndicator(active));
+        }
+        window.addEventListener('load', syncActiveFilterIndicator);
+        window.addEventListener('resize', syncActiveFilterIndicator);
+        window.addEventListener('bmLanguageChanged', () => setTimeout(syncActiveFilterIndicator, 30));
+
+        // ============================================================
+        // 5. SHARED ELEMENT FLEET DETAIL MODAL (01/08 + 07/08)
+        // ============================================================
+        const FLEET_DATA = {
+            '1': {
+                img: 'images/truk-isuzu.jpeg',
+                tagKey: 'fleet_1_tag',
+                titleKey: 'fleet_1_title',
+                descKey: 'fleet_1_desc',
+                dim: '± 9.4m × 2.4m × 2.5m',
+                capKey: 'fleet_1_cap',
+                doorKey: 'fleet_1_door',
+                idealKey: 'fleet_1_ideal',
+                rfqValue: 'CDD Long Wingbox'
+            },
+            '2': {
+                img: 'images/truk-engkel-box.jpeg',
+                tagKey: 'fleet_2_tag',
+                titleKey: 'fleet_2_title',
+                descKey: 'fleet_2_desc',
+                dim: '± 3.1m × 1.6m × 1.7m',
+                capKey: 'fleet_2_cap',
+                doorKey: 'fleet_2_door',
+                idealKey: 'fleet_2_ideal',
+                rfqValue: 'Engkel Box'
+            },
+            '3': {
+                img: 'images/mobil-box-kecil.jpeg',
+                tagKey: 'fleet_3_tag',
+                titleKey: 'fleet_3_title',
+                descKey: 'fleet_3_desc',
+                dim: '± 2.4m × 1.5m × 1.3m',
+                capKey: 'fleet_3_cap',
+                doorKey: 'fleet_3_door',
+                idealKey: 'fleet_3_ideal',
+                rfqValue: 'Pickup Box / Blindvan'
+            }
+        };
+
+        const modalBackdrop = document.getElementById('fleet-modal-backdrop');
+        const modalCard = document.getElementById('fleet-modal-card');
+        const modalCloseBtn = document.getElementById('fleet-modal-close');
+        const modalCancelBtn = document.getElementById('fleet-modal-cancel-btn');
+        const modalSelectBtn = document.getElementById('fleet-modal-select-btn');
+        let activeFleetId = null;
+        let lastSourceCard = null;
+
+        function populateFleetModal(fleetId) {
+            const item = FLEET_DATA[fleetId];
+            if (!item) return;
+            document.getElementById('fleet-modal-img').src = item.img;
+            document.getElementById('fleet-modal-img').alt = bmGetTranslation(item.titleKey);
+            document.getElementById('fleet-modal-tag').textContent = bmGetTranslation(item.tagKey);
+            document.getElementById('fleet-modal-title').textContent = bmGetTranslation(item.titleKey);
+            document.getElementById('fleet-modal-desc').textContent = bmGetTranslation(item.descKey);
+            document.getElementById('fleet-modal-dim').textContent = item.dim;
+            document.getElementById('fleet-modal-cap').textContent = bmGetTranslation(item.capKey);
+            document.getElementById('fleet-modal-door').textContent = bmGetTranslation(item.doorKey);
+            document.getElementById('fleet-modal-ideal').textContent = bmGetTranslation(item.idealKey);
+        }
+
+        function openFleetModal(sourceCard) {
+            activeFleetId = sourceCard.dataset.fleetId;
+            lastSourceCard = sourceCard;
+            populateFleetModal(activeFleetId);
+
+            const srcRect = sourceCard.getBoundingClientRect();
+            modalBackdrop.classList.add('is-open');
+            document.body.style.overflow = 'hidden';
+
+            if (isReducedMotion()) {
+                modalCard.style.transition = 'opacity 180ms ease';
+                modalCard.style.transform = 'none';
+                modalCard.style.opacity = '1';
+                return;
+            }
+
+            // Shared-element FLIP: grow smoothly from tapped card's exact center & scale
+            const dstRect = modalCard.getBoundingClientRect();
+            const dx = (srcRect.left + srcRect.width / 2) - (dstRect.left + dstRect.width / 2);
+            const dy = (srcRect.top + srcRect.height / 2) - (dstRect.top + dstRect.height / 2);
+            const sx = Math.max(0.55, Math.min(1, srcRect.width / dstRect.width));
+            const sy = Math.max(0.55, Math.min(1, srcRect.height / dstRect.height));
+
+            modalCard.style.transition = 'none';
+            modalCard.style.transform = `translate3d(${dx}px, ${dy}px, 0) scale(${sx}, ${sy})`;
+            modalCard.style.opacity = '0.5';
+            modalCard.offsetHeight; // force reflow
+
+            modalCard.style.transition = 'transform 340ms cubic-bezier(0.22, 1.24, 0.36, 1), opacity 250ms cubic-bezier(0.16, 1, 0.3, 1)';
+            modalCard.style.transform = 'translate3d(0, 0, 0) scale(1)';
+            modalCard.style.opacity = '1';
+        }
+
+        function closeFleetModal() {
+            if (!modalBackdrop.classList.contains('is-open')) return;
+
+            if (!isReducedMotion() && lastSourceCard && !lastSourceCard.classList.contains('hidden')) {
+                const srcRect = lastSourceCard.getBoundingClientRect();
+                const dstRect = modalCard.getBoundingClientRect();
+                const dx = (srcRect.left + srcRect.width / 2) - (dstRect.left + dstRect.width / 2);
+                const dy = (srcRect.top + srcRect.height / 2) - (dstRect.top + dstRect.height / 2);
+                modalCard.style.transition = 'transform 150ms cubic-bezier(0.4, 0, 1, 1), opacity 150ms cubic-bezier(0.4, 0, 1, 1)';
+                modalCard.style.transform = `translate3d(${dx * 0.35}px, ${dy * 0.35}px, 0) scale(0.92)`;
+                modalCard.style.opacity = '0';
+            } else {
+                modalCard.style.transition = 'opacity 150ms ease';
+                modalCard.style.opacity = '0';
+            }
+
+            modalBackdrop.classList.remove('is-open');
+            document.body.style.overflow = '';
+            activeFleetId = null;
+        }
+
+        fleetCards.forEach((card) => {
+            card.addEventListener('click', () => openFleetModal(card));
+            card.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    openFleetModal(card);
+                }
+            });
+        });
+
+        modalCloseBtn.addEventListener('click', closeFleetModal);
+        modalCancelBtn.addEventListener('click', closeFleetModal);
+        modalBackdrop.addEventListener('click', (e) => {
+            if (e.target === modalBackdrop) closeFleetModal();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeFleetModal();
+        });
+
+        // Re-translate open modal if user switches language
+        window.addEventListener('bmLanguageChanged', () => {
+            if (activeFleetId) populateFleetModal(activeFleetId);
+        });
+
+        // ============================================================
+        // 6. RFQ SPRING FLEET CHIPS + MODAL AUTO-SELECT
+        // ============================================================
+        const rfqSelect = document.getElementById('rfq-armada');
+        const rfqChips = Array.from(document.querySelectorAll('#rfq-fleet-chips .rfq-chip'));
+
+        function selectRfqFleet(val) {
+            rfqSelect.value = val;
+            rfqChips.forEach((chip) => {
+                const selected = chip.dataset.value === val;
+                chip.classList.toggle('is-selected', selected);
+                chip.setAttribute('aria-checked', selected ? 'true' : 'false');
+            });
+        }
+
+        rfqChips.forEach((chip) => {
+            chip.addEventListener('click', () => selectRfqFleet(chip.dataset.value));
+        });
+
+        modalSelectBtn.addEventListener('click', () => {
+            const item = FLEET_DATA[activeFleetId];
+            if (item) selectRfqFleet(item.rfqValue);
+            closeFleetModal();
+            const rfqSection = document.getElementById('rfq');
+            if (rfqSection) {
+                rfqSection.scrollIntoView({ behavior: isReducedMotion() ? 'auto' : 'smooth' });
+            }
+        });
+
+        // ============================================================
+        // 7. CEK SURAT JALAN: MORPH BUTTON (03/08) + EXIT ANIM (07/08)
+        // ============================================================
         const trackingForm = document.getElementById('tracking-form');
         const trackingInput = document.getElementById('tracking-input');
+        const trackingBtn = document.getElementById('tracking-submit-btn');
         const trackingResult = document.getElementById('tracking-result');
         let lastTrackedQuery = '';
+        let trackResetTimer = null;
 
-        function renderTrackingResult(query) {
+        function closeTrackingResult() {
+            if (trackingResult.classList.contains('hidden')) return;
+            trackingResult.classList.add('is-exiting');
+            setTimeout(() => {
+                trackingResult.classList.add('hidden');
+                trackingResult.classList.remove('is-exiting');
+            }, 150);
+        }
+
+        function renderTrackingResult(query, animateEnter = true) {
             if (!query) return;
             const safeQuery = query.replace(/[<>&"']/g, (c) => ({
                 '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;', "'": '&#39;'
             }[c]));
 
-            trackingResult.classList.remove('hidden');
-            trackingResult.className = "mt-6 p-4 rounded-2xl max-w-lg mx-auto text-left border bg-emerald-50/90 backdrop-blur-md border-emerald-200 text-emerald-800 text-xs space-y-1 shadow-sm";
+            trackingResult.className = "mt-6 p-4 rounded-2xl max-w-lg mx-auto text-left border bg-emerald-50 border-emerald-200 text-emerald-800 text-xs space-y-1.5 shadow-sm";
             trackingResult.innerHTML = `
-                <div class="flex items-center justify-between mb-2">
+                <div class="flex items-center justify-between gap-2 mb-1">
                     <span class="font-bold">${bmGetTranslation('track_res_sj')} ${safeQuery}</span>
-                    <span class="bg-emerald-200 text-emerald-900 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider">${bmGetTranslation('track_res_badge')}</span>
+                    <div class="flex items-center gap-2">
+                        <span class="bg-emerald-200 text-emerald-900 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider">${bmGetTranslation('track_res_badge')}</span>
+                        <button type="button" id="tracking-close-btn" aria-label="Tutup hasil pelacakan" class="w-5 h-5 rounded-full bg-emerald-200/70 hover:bg-emerald-300 text-emerald-900 flex items-center justify-center font-bold leading-none transition">&times;</button>
+                    </div>
                 </div>
                 <p><strong>${bmGetTranslation('track_res_fleet_label')}</strong> CDD Long Wingbox (B 9154 TSM)</p>
                 <p><strong>${bmGetTranslation('track_res_route_label')}</strong> ${bmGetTranslation('track_res_route_val')}</p>
                 <p><strong>${bmGetTranslation('track_res_status_label')}</strong> ${bmGetTranslation('track_res_status_val')}</p>
             `;
+
+            const closeBtn = document.getElementById('tracking-close-btn');
+            if (closeBtn) closeBtn.addEventListener('click', closeTrackingResult);
+
+            if (animateEnter) {
+                trackingResult.classList.add('is-entering');
+                trackingResult.offsetHeight;
+                trackingResult.classList.remove('is-entering');
+            }
         }
 
         trackingForm.addEventListener('submit', (e) => {
             e.preventDefault();
+            if (trackingBtn.dataset.state === 'loading') return;
+
+            clearTimeout(trackResetTimer);
             lastTrackedQuery = trackingInput.value.trim().toUpperCase();
-            renderTrackingResult(lastTrackedQuery);
+
+            // Morph: Idle -> Loading Circle -> Success Pill
+            trackingBtn.dataset.state = 'loading';
+            trackingBtn.disabled = true;
+
+            setTimeout(() => {
+                trackingBtn.dataset.state = 'success';
+                renderTrackingResult(lastTrackedQuery, true);
+
+                trackResetTimer = setTimeout(() => {
+                    trackingBtn.dataset.state = 'idle';
+                    trackingBtn.disabled = false;
+                }, 2000);
+            }, isReducedMotion() ? 220 : 620);
         });
 
-        // Re-render tracking card if language is switched while result is visible
         window.addEventListener('bmLanguageChanged', () => {
             if (lastTrackedQuery && !trackingResult.classList.contains('hidden')) {
-                renderTrackingResult(lastTrackedQuery);
+                renderTrackingResult(lastTrackedQuery, false);
             }
         });
 
-        // 3. RFQ WhatsApp & Google Apps Script Automation
+        // ============================================================
+        // 8. RFQ FORM: MORPH BUTTON (03/08) + GOOGLE SHEETS + WHATSAPP
+        // ============================================================
         const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxHiCpUqf_YOcURWy0Q9KRej-XxnBJ44gCk7r9W7U6YjlmduCbRppuwWEjYvVjdHPpj/exec';
 
         const rfqForm = document.getElementById('rfq-form');
@@ -1087,18 +1733,20 @@
 
         rfqForm.addEventListener('submit', (e) => {
             e.preventDefault();
-            
-            const armadaSelect = document.getElementById('rfq-armada');
+            if (submitBtn.dataset.state === 'loading') return;
+
             const payload = {
                 name: document.getElementById('rfq-name').value,
-                armada: armadaSelect.value,
+                armada: rfqSelect.value,
                 origin: document.getElementById('rfq-origin').value,
                 destination: document.getElementById('rfq-destination').value,
                 notes: document.getElementById('rfq-notes').value || '-'
             };
 
-            const armadaLabel = armadaSelect.options[armadaSelect.selectedIndex]?.text || payload.armada;
-            submitBtn.innerHTML = `<span>${bmGetTranslation('rfq_submitting')}</span>`;
+            const armadaLabel = rfqSelect.options[rfqSelect.selectedIndex]?.text || payload.armada;
+
+            // Morph: Full Pill -> 48px Spinner Circle
+            submitBtn.dataset.state = 'loading';
             submitBtn.disabled = true;
 
             // Kirim ke Google Apps Script (payload tetap standar agar kompatibel dengan sheet)
@@ -1123,11 +1771,16 @@
                 bmGetTranslation('wa_rfq_outro')
             ].join('\n');
 
+            // Morph: Spinner Circle -> Emerald Success Pill & Open WhatsApp
             setTimeout(() => {
-                submitBtn.innerHTML = `<span data-i18n="rfq_submit_btn">${bmGetTranslation('rfq_submit_btn')}</span>`;
-                submitBtn.disabled = false;
+                submitBtn.dataset.state = 'success';
                 window.open(`https://wa.me/6281211345055?text=${encodeURIComponent(rawMessage)}`, '_blank');
-            }, 600);
+
+                setTimeout(() => {
+                    submitBtn.dataset.state = 'idle';
+                    submitBtn.disabled = false;
+                }, 2600);
+            }, isReducedMotion() ? 250 : 750);
         });
     </script>
 </body>

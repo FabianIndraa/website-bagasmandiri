@@ -1,31 +1,31 @@
-// CV. Bagasmandiri - Multi-Language Dictionary, SVG Flags & Liquid Glass i18n Engine
+// CV. Bagasmandiri - Multi-Language Dictionary, SVG Flags & Motion i18n Engine
 // Supported languages: id (Bahasa Indonesia), en (English), zh (简体中文), ja (日本語), ko (한국어)
 
 const BM_LANG_META = {
     id: {
         short: "ID",
         native: "Indonesia",
-        flagSvg: `<svg viewBox="0 0 28 20" class="w-5 h-3.5 rounded-[3px] shadow-sm shrink-0 ring-1 ring-white/20" aria-hidden="true"><rect width="28" height="10" fill="#E11D2E"/><rect y="10" width="28" height="10" fill="#FFFFFF"/></svg>`
+        flagSvg: `<svg viewBox="0 0 28 20" class="w-5 h-3.5 rounded-[3px] shadow-sm shrink-0 ring-1 ring-black/15" aria-hidden="true"><rect width="28" height="10" fill="#E11D2E"/><rect y="10" width="28" height="10" fill="#FFFFFF"/></svg>`
     },
     en: {
         short: "EN",
         native: "English",
-        flagSvg: `<svg viewBox="0 0 28 20" class="w-5 h-3.5 rounded-[3px] overflow-hidden shadow-sm shrink-0 ring-1 ring-white/20" aria-hidden="true"><rect width="28" height="20" fill="#012169"/><path d="M0 0L28 20M28 0L0 20" stroke="#FFFFFF" stroke-width="3.8"/><path d="M0 0L28 20M28 0L0 20" stroke="#C8102E" stroke-width="1.8"/><path d="M14 0V20M0 10H28" stroke="#FFFFFF" stroke-width="6"/><path d="M14 0V20M0 10H28" stroke="#C8102E" stroke-width="3.4"/></svg>`
+        flagSvg: `<svg viewBox="0 0 28 20" class="w-5 h-3.5 rounded-[3px] overflow-hidden shadow-sm shrink-0 ring-1 ring-black/15" aria-hidden="true"><rect width="28" height="20" fill="#012169"/><path d="M0 0L28 20M28 0L0 20" stroke="#FFFFFF" stroke-width="3.8"/><path d="M0 0L28 20M28 0L0 20" stroke="#C8102E" stroke-width="1.8"/><path d="M14 0V20M0 10H28" stroke="#FFFFFF" stroke-width="6"/><path d="M14 0V20M0 10H28" stroke="#C8102E" stroke-width="3.4"/></svg>`
     },
     zh: {
         short: "中文",
         native: "简体中文",
-        flagSvg: `<svg viewBox="0 0 28 20" class="w-5 h-3.5 rounded-[3px] shadow-sm shrink-0 ring-1 ring-white/20" aria-hidden="true"><rect width="28" height="20" fill="#DE2910"/><polygon points="5.5,2.6 6.4,5.3 9.2,5.3 6.9,7 7.8,9.7 5.5,8 3.2,9.7 4.1,7 1.8,5.3 4.6,5.3" fill="#FFDE00"/><circle cx="11.2" cy="2.6" r="0.85" fill="#FFDE00"/><circle cx="13" cy="4.6" r="0.85" fill="#FFDE00"/><circle cx="13" cy="7.2" r="0.85" fill="#FFDE00"/><circle cx="11.2" cy="9.2" r="0.85" fill="#FFDE00"/></svg>`
+        flagSvg: `<svg viewBox="0 0 28 20" class="w-5 h-3.5 rounded-[3px] shadow-sm shrink-0 ring-1 ring-black/15" aria-hidden="true"><rect width="28" height="20" fill="#DE2910"/><polygon points="5.5,2.6 6.4,5.3 9.2,5.3 6.9,7 7.8,9.7 5.5,8 3.2,9.7 4.1,7 1.8,5.3 4.6,5.3" fill="#FFDE00"/><circle cx="11.2" cy="2.6" r="0.85" fill="#FFDE00"/><circle cx="13" cy="4.6" r="0.85" fill="#FFDE00"/><circle cx="13" cy="7.2" r="0.85" fill="#FFDE00"/><circle cx="11.2" cy="9.2" r="0.85" fill="#FFDE00"/></svg>`
     },
     ja: {
         short: "JP",
         native: "日本語",
-        flagSvg: `<svg viewBox="0 0 28 20" class="w-5 h-3.5 rounded-[3px] shadow-sm shrink-0 ring-1 ring-white/20" aria-hidden="true"><rect width="28" height="20" fill="#FFFFFF"/><circle cx="14" cy="10" r="5.5" fill="#BC002D"/></svg>`
+        flagSvg: `<svg viewBox="0 0 28 20" class="w-5 h-3.5 rounded-[3px] shadow-sm shrink-0 ring-1 ring-black/15" aria-hidden="true"><rect width="28" height="20" fill="#FFFFFF"/><circle cx="14" cy="10" r="5.5" fill="#BC002D"/></svg>`
     },
     ko: {
         short: "KR",
         native: "한국어",
-        flagSvg: `<svg viewBox="0 0 28 20" class="w-5 h-3.5 rounded-[3px] shadow-sm shrink-0 ring-1 ring-white/20" aria-hidden="true"><rect width="28" height="20" fill="#FFFFFF"/><g transform="translate(14,10)"><path d="M-4.6,0 A4.6,4.6 0 0,1 4.6,0 A2.3,2.3 0 0,1 0,0 A2.3,2.3 0 0,0 -4.6,0 Z" fill="#CD2E3A"/><path d="M4.6,0 A4.6,4.6 0 0,1 -4.6,0 A2.3,2.3 0 0,1 0,0 A2.3,2.3 0 0,0 4.6,0 Z" fill="#0047A0"/></g><g stroke="#111827" stroke-width="1.15" stroke-linecap="butt"><line x1="4.2" y1="5.8" x2="7.4" y2="2.6"/><line x1="5.6" y1="7.2" x2="8.8" y2="4"/><line x1="20.6" y1="2.6" x2="23.8" y2="5.8"/><line x1="19.2" y1="4" x2="22.4" y2="7.2"/><line x1="4.2" y1="14.2" x2="7.4" y2="17.4"/><line x1="5.6" y1="12.8" x2="8.8" y2="16"/><line x1="20.6" y1="17.4" x2="23.8" y2="14.2"/><line x1="19.2" y1="16" x2="22.4" y2="12.8"/></g></svg>`
+        flagSvg: `<svg viewBox="0 0 28 20" class="w-5 h-3.5 rounded-[3px] shadow-sm shrink-0 ring-1 ring-black/15" aria-hidden="true"><rect width="28" height="20" fill="#FFFFFF"/><g transform="translate(14,10)"><path d="M-4.6,0 A4.6,4.6 0 0,1 4.6,0 A2.3,2.3 0 0,1 0,0 A2.3,2.3 0 0,0 -4.6,0 Z" fill="#CD2E3A"/><path d="M4.6,0 A4.6,4.6 0 0,1 -4.6,0 A2.3,2.3 0 0,1 0,0 A2.3,2.3 0 0,0 4.6,0 Z" fill="#0047A0"/></g><g stroke="#111827" stroke-width="1.15" stroke-linecap="butt"><line x1="4.2" y1="5.8" x2="7.4" y2="2.6"/><line x1="5.6" y1="7.2" x2="8.8" y2="4"/><line x1="20.6" y1="2.6" x2="23.8" y2="5.8"/><line x1="19.2" y1="4" x2="22.4" y2="7.2"/><line x1="4.2" y1="14.2" x2="7.4" y2="17.4"/><line x1="5.6" y1="12.8" x2="8.8" y2="16"/><line x1="20.6" y1="17.4" x2="23.8" y2="14.2"/><line x1="19.2" y1="16" x2="22.4" y2="12.8"/></g></svg>`
     }
 };
 
@@ -169,6 +169,21 @@ const BM_TRANSLATIONS = {
 
         footer_copyright: "© 2026 CV. Bagasmandiri. All Rights Reserved.",
         float_wa: "Chat WhatsApp",
+
+        fleet_filter_all: "Semua Armada",
+        fleet_filter_heavy: "Heavy (Wingbox)",
+        fleet_filter_medium: "Medium (Engkel)",
+        fleet_filter_light: "Light (Pickup)",
+        fleet_tap_detail: "Ketuk untuk detail & spesifikasi",
+        fleet_modal_ideal_label: "Rekomendasi Muatan:",
+        fleet_1_ideal: "Komponen otomotif paletan, bahan baku pabrik volume besar, distribusi ritase tinggi antar kawasan industri.",
+        fleet_2_ideal: "Sparepart mesin, produk manufaktur kemasan dus/peti, material sensitif cuaca.",
+        fleet_3_ideal: "Pasokan komponen darurat (urgent JIT), suku cadang skala kecil, pengiriman area akses padat.",
+        fleet_modal_cta: "Pilih Armada Ini & Minta Tarif",
+        fleet_modal_close: "Tutup",
+        track_found_btn: "Status Ditemukan",
+        rfq_sent_btn: "Terkirim · Membuka WhatsApp",
+        reduced_motion_label: "Kurangi gerakan",
 
         wa_msg_hero: "Halo CV. Bagasmandiri, saya ingin berkonsultasi mengenai kebutuhan jasa logistik dan trucking.",
         wa_msg_contact: "Halo CV. Bagasmandiri, saya tertarik untuk bekerja sama terkait layanan logistik.",
@@ -322,6 +337,21 @@ const BM_TRANSLATIONS = {
         footer_copyright: "© 2026 CV. Bagasmandiri. All Rights Reserved.",
         float_wa: "WhatsApp Chat",
 
+        fleet_filter_all: "All Fleet",
+        fleet_filter_heavy: "Heavy (Wingbox)",
+        fleet_filter_medium: "Medium (Engkel)",
+        fleet_filter_light: "Light (Pickup)",
+        fleet_tap_detail: "Tap for specs & details",
+        fleet_modal_ideal_label: "Recommended Cargo:",
+        fleet_1_ideal: "Palletized automotive components, high-volume factory raw materials, high-frequency inter-estate runs.",
+        fleet_2_ideal: "Machinery spare parts, boxed/crated manufacturing goods, weather-sensitive industrial materials.",
+        fleet_3_ideal: "Urgent JIT component replenishment, small-batch spare parts, dense urban or plant-access deliveries.",
+        fleet_modal_cta: "Select This Fleet & Request Quote",
+        fleet_modal_close: "Close",
+        track_found_btn: "Status Found",
+        rfq_sent_btn: "Sent · Opening WhatsApp",
+        reduced_motion_label: "Reduce motion",
+
         wa_msg_hero: "Hello CV. Bagasmandiri, I would like to consult regarding B2B logistics and trucking services.",
         wa_msg_contact: "Hello CV. Bagasmandiri, I am interested in partnering for logistics services.",
         wa_msg_float: "Hello CV. Bagasmandiri, I would like to inquire about delivery schedules and fleet availability.",
@@ -473,6 +503,21 @@ const BM_TRANSLATIONS = {
 
         footer_copyright: "© 2026 CV. Bagasmandiri. 保留所有权利。",
         float_wa: "WhatsApp 咨询",
+
+        fleet_filter_all: "全部车型",
+        fleet_filter_heavy: "重型 (飞翼车)",
+        fleet_filter_medium: "中型 (厢式车)",
+        fleet_filter_light: "轻型 (小型车)",
+        fleet_tap_detail: "点击查看详细规格",
+        fleet_modal_ideal_label: "适用货物类型：",
+        fleet_1_ideal: "托盘装汽车零部件、大批量工厂原材料、工业园区高频次干线配送。",
+        fleet_2_ideal: "机械设备配件、箱装/木箱制造产品、需防雨防尘的工业物资。",
+        fleet_3_ideal: "紧急 JIT 产线补货零部件、小批量配件及市区密集区域快速配送。",
+        fleet_modal_cta: "选择此车型并获取报价",
+        fleet_modal_close: "关闭",
+        track_found_btn: "已查到状态",
+        rfq_sent_btn: "已记录 · 正在打开 WhatsApp",
+        reduced_motion_label: "减少动态效果",
 
         wa_msg_hero: "您好 CV. Bagasmandiri，我想咨询 B2B 工业物流与卡车运输服务。",
         wa_msg_contact: "您好 CV. Bagasmandiri，我希望进一步洽谈物流运输合作事宜。",
@@ -626,6 +671,21 @@ const BM_TRANSLATIONS = {
         footer_copyright: "© 2026 CV. Bagasmandiri. All Rights Reserved.",
         float_wa: "WhatsApp相談",
 
+        fleet_filter_all: "すべての車両",
+        fleet_filter_heavy: "大型 (ウイング)",
+        fleet_filter_medium: "中型 (アルミバン)",
+        fleet_filter_light: "軽商用 (小型バン)",
+        fleet_tap_detail: "タップして詳細・仕様を見る",
+        fleet_modal_ideal_label: "推奨貨物：",
+        fleet_1_ideal: "パレット積み自動車部品、大口工場原材料、工業団地間の高頻度幹線輸送。",
+        fleet_2_ideal: "機械部品、段ボール・木箱梱包製品、雨風・粉塵対策が必要な資材。",
+        fleet_3_ideal: "緊急JIT部品補充、小口パーツ、市街地・狭小エリアへの迅速配送。",
+        fleet_modal_cta: "この車種を選んで見積りを依頼",
+        fleet_modal_close: "閉じる",
+        track_found_btn: "状況を確認済み",
+        rfq_sent_btn: "送信完了・WhatsAppを起動中",
+        reduced_motion_label: "視差効果を減らす",
+
         wa_msg_hero: "こんにちは、CV. Bagasmandiri様。B2B物流・トラック輸送サービスについて相談したいです。",
         wa_msg_contact: "こんにちは、CV. Bagasmandiri様。物流サービスの取引・提携についてお問い合わせいたします。",
         wa_msg_float: "こんにちは、CV. Bagasmandiri様。配車スケジュールと車両の空き状況を確認したいです。",
@@ -778,6 +838,21 @@ const BM_TRANSLATIONS = {
         footer_copyright: "© 2026 CV. Bagasmandiri. All Rights Reserved.",
         float_wa: "WhatsApp 상담",
 
+        fleet_filter_all: "전체 차량",
+        fleet_filter_heavy: "대형 (윙바디)",
+        fleet_filter_medium: "중형 (탑차)",
+        fleet_filter_light: "소형 (픽업/밴)",
+        fleet_tap_detail: "탭하여 상세 규격 보기",
+        fleet_modal_ideal_label: "추천 화물:",
+        fleet_1_ideal: "팔레트 적재 자동차 부품, 대량 공장 원자재, 산업단지 간 고빈도 정기 운송.",
+        fleet_2_ideal: "기계 부품, 박스/목재 포장 제조 품목, 악천후 보호가 필요한 산업 자재.",
+        fleet_3_ideal: "긴급 JIT 부품 보충, 소량 파츠, 도심 혼잡 구역 및 신속 직송 화물.",
+        fleet_modal_cta: "이 차량 선택 및 견적 요청",
+        fleet_modal_close: "닫기",
+        track_found_btn: "조회 완료",
+        rfq_sent_btn: "전송 완료 · WhatsApp 열기",
+        reduced_motion_label: "동작 줄이기",
+
         wa_msg_hero: "안녕하세요 CV. Bagasmandiri, B2B 물류 및 트럭 운송 서비스에 대해 상담하고 싶습니다.",
         wa_msg_contact: "안녕하세요 CV. Bagasmandiri, 물류 서비스 협력에 관심이 있어 연락드립니다.",
         wa_msg_float: "안녕하세요 CV. Bagasmandiri, 운송 일정 및 배차 가능 차량을 문의드립니다.",
@@ -838,16 +913,16 @@ function bmBuildLangDropdowns() {
         if (!menu || !trigger) return;
 
         // Populate options with crisp SVG flags so flags display identically on Windows, macOS, Android & iOS
-        menu.innerHTML = langOrder.map((code) => {
+        menu.innerHTML = langOrder.map((code, idx) => {
             const m = BM_LANG_META[code];
             return `
-                <button type="button" role="option" data-lang="${code}" aria-selected="false"
-                    class="bm-lang-option w-full flex items-center justify-between gap-2.5 px-3 py-2 rounded-xl text-left text-xs font-medium text-white/90 hover:bg-white/15 transition-all duration-150">
+                <button type="button" role="option" data-lang="${code}" aria-selected="false" style="--i:${idx}"
+                    class="bm-lang-option w-full flex items-center justify-between gap-2.5 px-3 py-2 rounded-full text-left text-xs font-medium text-gray-700 hover:bg-gray-100 transition-colors duration-150">
                     <span class="flex items-center gap-2.5 min-w-0">
                         ${m.flagSvg}
                         <span class="truncate">${m.native}</span>
                     </span>
-                    <svg class="bm-lang-check w-3.5 h-3.5 text-brandOrange shrink-0 opacity-0 transition-opacity" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24" aria-hidden="true">
+                    <svg class="bm-lang-check w-3.5 h-3.5 text-brandOrange shrink-0 opacity-0 transition-opacity duration-150" fill="none" stroke="currentColor" stroke-width="2.8" viewBox="0 0 24 24" aria-hidden="true">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
                     </svg>
                 </button>
@@ -861,8 +936,10 @@ function bmBuildLangDropdowns() {
 
             // Close mobile nav drawer if open so menus never overlap
             const mobileMenu = document.getElementById("mobile-menu");
-            if (mobileMenu && !mobileMenu.classList.contains("hidden")) {
-                mobileMenu.classList.add("hidden");
+            if (mobileMenu && mobileMenu.classList.contains("is-open")) {
+                mobileMenu.classList.remove("is-open");
+                const menuBtn = document.getElementById("mobile-menu-btn");
+                if (menuBtn) menuBtn.setAttribute("aria-expanded", "false");
             }
 
             if (!isOpen) {
