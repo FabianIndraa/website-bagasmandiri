@@ -11,10 +11,10 @@
     <meta property="og:description" content="Solusi transportasi & rantai pasok industri andal dengan armada CDD Long Wingbox, Engkel Box, dan Blindvan.">
     <meta property="og:type" content="website">
 
-    <!-- Google Fonts for Clean Latin + CJK (Chinese, Japanese, Korean) Rendering -->
+    <!-- Google Fonts: Editorial Display + Clean Sans + Full CJK Support -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&family=Noto+Sans+KR:wght@400;500;700;800&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&family=Noto+Sans+KR:wght@400;500;700;800&family=Noto+Sans+SC:wght@400;500;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
 
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -24,14 +24,16 @@
                 extend: {
                     colors: {
                         brandBlue: '#0A2540',
+                        brandMidnight: '#071729',
                         brandOrange: '#E07A5F',
+                        brandCream: '#FAF9F6',
                     }
                 }
             }
         }
     </script>
 
-    <!-- CJK Typography, Anti-Overflow & 8 Motion Words Choreography System -->
+    <!-- Editorial Typography, Anti-Overflow & 8 Motion Words Choreography System -->
     <style>
         :root {
             --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
@@ -49,24 +51,46 @@
         }
         body {
             font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+            background-color: #FAF9F6;
+            color: #0A2540;
         }
-        html[lang="zh"] body {
+        h1, h2, h3, .font-display {
+            font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+        }
+        html[lang="zh"] body,
+        html[lang="zh"] h1,
+        html[lang="zh"] h2,
+        html[lang="zh"] h3 {
             font-family: 'Inter', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
-            line-height: 1.7;
+            line-height: 1.65;
         }
-        html[lang="ja"] body {
+        html[lang="ja"] body,
+        html[lang="ja"] h1,
+        html[lang="ja"] h2,
+        html[lang="ja"] h3 {
             font-family: 'Inter', 'Noto Sans JP', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', sans-serif;
-            line-height: 1.75;
+            line-height: 1.7;
             word-break: break-word;
         }
-        html[lang="ko"] body {
+        html[lang="ko"] body,
+        html[lang="ko"] h1,
+        html[lang="ko"] h2,
+        html[lang="ko"] h3 {
             font-family: 'Inter', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
-            line-height: 1.7;
+            line-height: 1.65;
             word-break: keep-all;
         }
 
+        /* Editorial Eyebrow & Hairline Utility */
+        .editorial-kicker {
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+        }
+
         /* =========================================================
-           1. TACTILE CLEAN BUTTONS & SPRING MOTION (02/08)
+           1. TACTILE EDITORIAL BUTTONS & SPRING MOTION (02/08)
            ========================================================= */
         .motion-btn {
             position: relative;
@@ -93,41 +117,40 @@
         .btn-primary {
             background-color: #E07A5F;
             color: #ffffff;
-            box-shadow: 0 6px 18px -6px rgba(224, 122, 95, 0.55);
+            box-shadow: 0 8px 22px -8px rgba(224, 122, 95, 0.6);
         }
         .btn-primary:hover {
-            background-color: #d46a4e;
-            box-shadow: 0 10px 24px -6px rgba(224, 122, 95, 0.65);
+            background-color: #d4694c;
+            box-shadow: 0 12px 26px -8px rgba(224, 122, 95, 0.7);
         }
 
         .btn-navy {
             background-color: #0A2540;
             color: #ffffff;
-            box-shadow: 0 6px 18px -6px rgba(10, 37, 64, 0.42);
+            box-shadow: 0 8px 20px -8px rgba(10, 37, 64, 0.45);
         }
         .btn-navy:hover {
             background-color: #13385d;
-            box-shadow: 0 10px 24px -6px rgba(10, 37, 64, 0.52);
+            box-shadow: 0 12px 24px -8px rgba(10, 37, 64, 0.55);
         }
 
         .btn-surface-dark {
-            background-color: rgba(255, 255, 255, 0.12);
+            background-color: rgba(255, 255, 255, 0.08);
             color: #ffffff;
-            border: 1px solid rgba(255, 255, 255, 0.22);
+            border: 1px solid rgba(255, 255, 255, 0.2);
         }
         .btn-surface-dark:hover {
-            background-color: rgba(255, 255, 255, 0.2);
-            border-color: rgba(255, 255, 255, 0.38);
+            background-color: rgba(255, 255, 255, 0.16);
+            border-color: rgba(255, 255, 255, 0.36);
         }
 
         .btn-surface-light {
             background-color: #ffffff;
             color: #0A2540;
-            border: 1px solid #e2e8f0;
-            box-shadow: 0 2px 8px -2px rgba(10, 37, 64, 0.08);
+            border: 1px solid rgba(10, 37, 64, 0.14);
         }
         .btn-surface-light:hover {
-            border-color: #cbd5e1;
+            border-color: rgba(10, 37, 64, 0.32);
             background-color: #f8fafc;
         }
 
@@ -236,8 +259,8 @@
             display: inline-flex;
             flex-wrap: nowrap;
             align-items: center;
-            background-color: #eef2f6;
-            border: 1px solid #e2e8f0;
+            background-color: #f1efe9;
+            border: 1px solid rgba(10, 37, 64, 0.1);
             border-radius: 9999px;
             padding: 4px;
             max-width: 100%;
@@ -276,13 +299,13 @@
             color: #ffffff;
         }
 
-        /* RFQ Tactile Option Chips (inspired by Rp 10rb | Rp 25rb | Rp 50rb pills) */
+        /* RFQ Tactile Option Chips */
         .rfq-chip {
-            padding: 9px 14px;
+            padding: 9px 15px;
             border-radius: 9999px;
             font-size: 0.78rem;
             font-weight: 600;
-            border: 1px solid #cbd5e1;
+            border: 1px solid rgba(10, 37, 64, 0.16);
             background-color: #ffffff;
             color: #334155;
             transition: transform 320ms var(--ease-spring),
@@ -293,7 +316,7 @@
             cursor: pointer;
         }
         .rfq-chip:hover {
-            border-color: #94a3b8;
+            border-color: #0A2540;
             transform: translateY(-1px);
         }
         .rfq-chip:active {
@@ -303,7 +326,7 @@
             background-color: #0A2540;
             border-color: #0A2540;
             color: #ffffff;
-            box-shadow: 0 6px 14px -5px rgba(10, 37, 64, 0.45);
+            box-shadow: 0 6px 14px -5px rgba(10, 37, 64, 0.42);
         }
 
         /* =========================================================
@@ -318,8 +341,8 @@
         }
         .fleet-card:hover {
             transform: translateY(-4px);
-            box-shadow: 0 16px 32px -12px rgba(10, 37, 64, 0.16);
-            border-color: #cbd5e1;
+            box-shadow: 0 18px 36px -14px rgba(10, 37, 64, 0.15);
+            border-color: rgba(10, 37, 64, 0.28);
         }
         .fleet-card:active {
             transform: scale(0.98);
@@ -342,8 +365,8 @@
 
         /* Shared-Element Modal Backdrop & Dialog (250ms in / 150ms out) */
         #fleet-modal-backdrop {
-            background-color: rgba(10, 37, 64, 0.56);
-            backdrop-filter: blur(4px);
+            background-color: rgba(7, 23, 41, 0.62);
+            backdrop-filter: blur(5px);
             opacity: 0;
             visibility: hidden;
             transition: opacity var(--dur-exit) var(--ease-exit), visibility var(--dur-exit);
@@ -364,13 +387,13 @@
         .rolling-num {
             display: inline-flex;
             align-items: baseline;
-            justify-content: center;
+            justify-content: flex-start;
             font-variant-numeric: tabular-nums;
-            line-height: 1.1;
+            line-height: 1.05;
         }
         .roll-col {
             display: inline-block;
-            height: 1.1em;
+            height: 1.05em;
             overflow: hidden;
             vertical-align: bottom;
         }
@@ -383,8 +406,8 @@
             will-change: transform;
         }
         .roll-track span {
-            height: 1.1em;
-            line-height: 1.1em;
+            height: 1.05em;
+            line-height: 1.05em;
             display: block;
         }
 
@@ -393,8 +416,8 @@
            ========================================================= */
         .bm-lang-menu {
             background-color: #ffffff;
-            border: 1px solid #e2e8f0;
-            box-shadow: 0 18px 40px -12px rgba(10, 37, 64, 0.25);
+            border: 1px solid rgba(10, 37, 64, 0.12);
+            box-shadow: 0 20px 44px -12px rgba(7, 23, 41, 0.28);
             opacity: 0;
             visibility: hidden;
             transform: translateY(-6px) scale(0.95);
@@ -469,6 +492,26 @@
                         transform var(--dur-exit) var(--ease-exit);
         }
 
+        /* Globe Canvas Cursor & Glow */
+        #bm-globe-canvas {
+            cursor: grab;
+            touch-action: pan-y;
+        }
+        #bm-globe-canvas:active {
+            cursor: grabbing;
+        }
+        .globe-focus-pill {
+            transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease, transform 240ms var(--ease-spring);
+        }
+        .globe-focus-pill:active {
+            transform: scale(0.94);
+        }
+        .globe-focus-pill.is-active {
+            background-color: rgba(224, 122, 95, 0.22);
+            border-color: rgba(224, 122, 95, 0.7);
+            color: #ffffff;
+        }
+
         /* =========================================================
            8. REDUCED MOTION TOGGLE & ACCESSIBILITY (08/08)
            ========================================================= */
@@ -500,7 +543,6 @@
             transform: translateX(20px);
         }
 
-        /* When Reduced Motion is active: swap big physics/slides for subtle fades */
         html.reduce-motion *,
         html.reduce-motion *::before,
         html.reduce-motion *::after {
@@ -548,38 +590,38 @@
         }
     </style>
 </head>
-<body class="bg-gray-50 text-gray-800 font-sans antialiased selection:bg-brandOrange selection:text-white relative">
+<body class="bg-brandCream text-brandBlue font-sans antialiased selection:bg-brandOrange selection:text-white relative">
 
-    <!-- NAVIGATION BAR -->
-    <nav class="bg-brandBlue/95 backdrop-blur-md text-white sticky top-0 z-50 border-b border-white/10 shadow-sm w-full">
+    <!-- EDITORIAL STICKY NAVIGATION BAR -->
+    <nav class="bg-brandMidnight/92 backdrop-blur-md text-white sticky top-0 z-50 border-b border-white/10 w-full">
         <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-16 sm:h-20 gap-2">
-                <!-- Brand Logo & Name -->
+                <!-- Brand Identity -->
                 <div class="flex items-center min-w-0">
-                    <a href="#home" class="flex items-center space-x-2 sm:space-x-3 min-w-0">
-                        <img src="images/logo.jpeg" alt="Logo CV. Bagasmandiri" class="h-9 sm:h-12 w-auto object-contain rounded-lg bg-white p-0.5 sm:p-1 shrink-0 shadow-sm">
+                    <a href="#home" class="flex items-center space-x-2.5 sm:space-x-3 min-w-0">
+                        <img src="images/logo.jpeg" alt="Logo CV. Bagasmandiri" class="h-9 sm:h-11 w-auto object-contain rounded-lg bg-white p-0.5 sm:p-1 shrink-0 shadow-sm">
                         <div class="min-w-0">
-                            <span class="font-bold text-sm sm:text-lg block tracking-wide leading-tight truncate">CV. BAGASMANDIRI</span>
-                            <span data-i18n="nav_subtitle" class="text-[10px] sm:text-xs text-gray-300 block tracking-wider truncate">LOGISTIK &amp; TRUCKING</span>
+                            <span class="font-display font-extrabold text-sm sm:text-base block tracking-wide leading-tight truncate">CV. BAGASMANDIRI</span>
+                            <span data-i18n="nav_subtitle" class="text-[10px] text-gray-400 block tracking-[0.14em] uppercase truncate">LOGISTIK &amp; TRUCKING</span>
                         </div>
                     </a>
                 </div>
 
-                <!-- Desktop Menu + Tactile SVG Flag Language Switcher -->
-                <div class="hidden lg:flex items-center space-x-5 font-medium text-sm shrink-0">
-                    <a href="#home" data-i18n="nav_home" class="hover:text-brandOrange transition whitespace-nowrap">Home</a>
-                    <a href="#tentang" data-i18n="nav_about" class="hover:text-brandOrange transition whitespace-nowrap">Tentang Kami</a>
-                    <a href="#keunggulan" data-i18n="nav_advantages" class="hover:text-brandOrange transition whitespace-nowrap">Keunggulan</a>
-                    <a href="#armada" data-i18n="nav_fleet" class="hover:text-brandOrange transition whitespace-nowrap">Armada</a>
-                    <a href="#tracking" data-i18n="nav_tracking" class="hover:text-brandOrange transition whitespace-nowrap">Cek Resi</a>
-                    <a href="#testimoni" data-i18n="nav_testimonials" class="hover:text-brandOrange transition whitespace-nowrap">Testimoni</a>
-                    <a href="#rfq" data-i18n="nav_rfq" class="hover:text-brandOrange transition whitespace-nowrap">Minta Penawaran</a>
-                    <a href="#kontak" data-i18n="nav_contact" class="hover:text-brandOrange transition whitespace-nowrap">Kontak</a>
+                <!-- Desktop Editorial Menu + SVG Flag Language Switcher -->
+                <div class="hidden lg:flex items-center space-x-6 font-medium text-[13px] text-gray-200 shrink-0">
+                    <a href="#tentang" data-i18n="nav_about" class="hover:text-white transition whitespace-nowrap">Tentang Kami</a>
+                    <a href="#keunggulan" data-i18n="nav_advantages" class="hover:text-white transition whitespace-nowrap">Keunggulan</a>
+                    <a href="#armada" data-i18n="nav_fleet" class="hover:text-white transition whitespace-nowrap">Armada</a>
+                    <a href="#tracking" data-i18n="nav_tracking" class="hover:text-white transition whitespace-nowrap">Cek Resi</a>
+                    <a href="#testimoni" data-i18n="nav_testimonials" class="hover:text-white transition whitespace-nowrap">Testimoni</a>
+                    <a href="#kontak" data-i18n="nav_contact" class="hover:text-white transition whitespace-nowrap">Kontak</a>
+
+                    <a href="#rfq" data-i18n="nav_rfq" class="motion-btn btn-primary px-4 py-2 text-xs whitespace-nowrap">Minta Penawaran</a>
 
                     <!-- Desktop Custom SVG Flag Language Switcher -->
                     <div class="bm-lang-dropdown relative pl-2 border-l border-white/15">
                         <button type="button" aria-label="Select Language" aria-haspopup="listbox" aria-expanded="false"
-                            class="bm-lang-trigger motion-btn btn-surface-dark flex items-center gap-2 px-3.5 py-1.5 text-xs font-semibold cursor-pointer">
+                            class="bm-lang-trigger motion-btn btn-surface-dark flex items-center gap-2 px-3 py-1.5 text-xs font-semibold cursor-pointer">
                             <span class="bm-lang-current-flag flex items-center"></span>
                             <span class="bm-lang-current-code tracking-wide">ID</span>
                             <svg class="bm-lang-chevron w-3.5 h-3.5 text-white/80 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
@@ -614,7 +656,7 @@
         </div>
 
         <!-- Mobile Menu Dropdown (250ms Enter / 150ms Exit) -->
-        <div id="mobile-menu" class="mobile-drawer lg:hidden bg-brandBlue border-t border-white/10">
+        <div id="mobile-menu" class="mobile-drawer lg:hidden bg-brandMidnight border-t border-white/10">
             <div class="mobile-drawer-inner">
                 <div class="px-4 pt-3 pb-5 space-y-1 text-sm font-medium">
                     <a href="#home" data-i18n="nav_home" class="block py-2 px-3 rounded-full hover:bg-white/10 hover:text-brandOrange transition mobile-nav-link">Home</a>
@@ -630,211 +672,361 @@
         </div>
     </nav>
 
-    <!-- HERO SECTION -->
-    <section id="home" class="relative bg-brandBlue text-white py-20 sm:py-24 md:py-32 overflow-hidden">
-        <div class="absolute inset-0 opacity-15 bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&q=80&w=1200');"></div>
+    <!-- =========================================================
+         HERO SECTION: KENANGAN EDITORIAL + INTERACTIVE 3D GLOBE
+         ========================================================= -->
+    <section id="home" class="relative bg-brandMidnight text-white pt-14 pb-20 sm:pt-20 sm:pb-24 lg:pt-24 lg:pb-28 overflow-hidden">
+        <!-- Subtle Radial Depth & Fine Architectural Grid -->
+        <div aria-hidden="true" class="pointer-events-none absolute inset-0" style="background: radial-gradient(circle at 75% 45%, rgba(224, 122, 95, 0.14) 0%, rgba(16, 56, 98, 0.25) 38%, rgba(7, 23, 41, 0) 70%);"></div>
+
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div class="max-w-3xl" data-stagger-group>
-                <span data-stagger-item style="--i:0" data-i18n="hero_badge" class="text-brandOrange font-bold tracking-wider uppercase bg-orange-500/15 border border-orange-400/20 px-4 py-1.5 rounded-full text-xs sm:text-sm inline-block mb-4">Spesialis Jasa Pengiriman Logistik &amp; Trucking</span>
-                <h1 data-stagger-item style="--i:1" data-i18n="hero_title" class="text-3xl sm:text-5xl md:text-6xl font-extrabold my-4 leading-tight tracking-tight">
-                    Solusi Transportasi &amp; Rantai Pasok Industri Andal
-                </h1>
-                <p data-stagger-item style="--i:2" data-i18n="hero_desc" class="text-base sm:text-lg text-gray-300 mb-8 leading-relaxed">
-                    Berdiri sejak tahun 2015, CV. Bagasmandiri menghadirkan solusi logistik regional yang aman, efisien, dan tepat waktu untuk berbagai industri manufaktur dan otomotif terkemuka.
-                </p>
-                <div data-stagger-item style="--i:3" class="flex flex-wrap gap-3 items-center">
-                    <a href="https://wa.me/6281211345055?text=Halo%20CV.%20Bagasmandiri,%20saya%20ingin%20berkonsultasi%20mengenai%20kebutuhan%20jasa%20logistik%20dan%20trucking." data-i18n-wa="wa_msg_hero" target="_blank" rel="noopener noreferrer" class="motion-btn btn-primary px-7 py-3.5 text-sm sm:text-base space-x-2">
-                        <span data-i18n="hero_cta_wa">Hubungi via WhatsApp</span>
-                    </a>
-                    <a href="#rfq" data-i18n="hero_cta_rfq" class="motion-btn btn-surface-dark px-6 py-3.5 text-sm sm:text-base font-semibold">
-                        Minta Estimasi Tarif
-                    </a>
-                    <a href="images/compro-bagasmandiri.pdf" download="Company-Profile-CV-Bagasmandiri.pdf" target="_blank" class="motion-btn btn-surface-dark px-5 py-3.5 text-sm font-medium space-x-2 group">
-                        <svg class="w-4 h-4 text-brandOrange group-hover:scale-110 transition duration-200 fill-current shrink-0" viewBox="0 0 20 20">
-                            <path fill-rule="evenodd" d="M6 2a2 2 0 00-2 2v12a2 2 0 002 2h8a2 2 0 002-2V7.414A2 2 0 0015.414 6L12 2.586A2 2 0 0010.586 2H6zm5 2l3 3h-3V4zm-4 7a1 1 0 011-1h4a1 1 0 110 2H8a1 1 0 01-1-1zm1 3a1 1 0 100 2h4a1 1 0 100-2H8z" clip-rule="evenodd"/>
-                        </svg>
-                        <span data-i18n="hero_cta_pdf">Unduh Compro (PDF)</span>
-                    </a>
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+                <!-- Left Editorial Narrative Column -->
+                <div class="lg:col-span-7" data-stagger-group>
+                    <div data-stagger-item style="--i:0" class="inline-flex items-center gap-2.5 mb-6">
+                        <span class="w-2 h-2 rounded-full bg-brandOrange"></span>
+                        <span data-i18n="hero_eyebrow_editorial" class="editorial-kicker text-brandOrange">EST. 2015 · B2B INDUSTRIAL TRUCKING</span>
+                    </div>
+
+                    <h1 data-stagger-item style="--i:1" data-i18n="hero_title_editorial" class="font-display text-3xl sm:text-5xl lg:text-[54px] font-extrabold tracking-tight leading-[1.1] text-white mb-6">
+                        Dipercaya Pabrikan Global. Menguasai Koridor Industri Indonesia.
+                    </h1>
+
+                    <p data-stagger-item style="--i:2" data-i18n="hero_desc_editorial" class="text-base sm:text-lg text-gray-300 leading-relaxed max-w-2xl mb-8">
+                        Sejak 2015, CV. Bagasmandiri menjadi mitra angkutan darat antar-pabrik untuk perusahaan manufaktur dan otomotif PMA asal Jepang, Korea Selatan, dan China di koridor Bekasi, Karawang, hingga Jakarta.
+                    </p>
+
+                    <!-- Dual Editorial CTA Row -->
+                    <div data-stagger-item style="--i:3" class="flex flex-wrap items-center gap-3.5 mb-10">
+                        <a href="#rfq" class="motion-btn btn-primary px-7 py-3.5 text-sm sm:text-base gap-2">
+                            <span data-i18n="hero_cta_rfq">Minta Estimasi Tarif</span>
+                            <span aria-hidden="true">→</span>
+                        </a>
+                        <a href="https://wa.me/6281211345055?text=Halo%20CV.%20Bagasmandiri,%20saya%20ingin%20berkonsultasi%20mengenai%20kebutuhan%20jasa%20logistik%20dan%20trucking." data-i18n-wa="wa_msg_hero" target="_blank" rel="noopener noreferrer" class="motion-btn btn-surface-dark px-6 py-3.5 text-sm sm:text-base font-semibold">
+                            <span data-i18n="hero_cta_wa">Hubungi via WhatsApp</span>
+                        </a>
+                        <a href="images/compro-bagasmandiri.pdf" download="Company-Profile-CV-Bagasmandiri.pdf" target="_blank" class="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-gray-300 hover:text-brandOrange transition px-2 py-2">
+                            <svg class="w-4 h-4 text-brandOrange fill-current shrink-0" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M6 2a2 2 0 00-2 2v12a2 2 0 002 2h8a2 2 0 002-2V7.414A2 2 0 0015.414 6L12 2.586A2 2 0 0010.586 2H6zm5 2l3 3h-3V4zm-4 7a1 1 0 011-1h4a1 1 0 110 2H8a1 1 0 01-1-1zm1 3a1 1 0 100 2h4a1 1 0 100-2H8z" clip-rule="evenodd"/>
+                            </svg>
+                            <span data-i18n="hero_cta_pdf" class="underline underline-offset-4 decoration-white/30">Unduh Compro (PDF)</span>
+                        </a>
+                    </div>
+
+                    <!-- Compact Editorial Proof Line -->
+                    <div data-stagger-item style="--i:4" class="pt-6 border-t border-white/10 flex flex-wrap items-center gap-x-8 gap-y-3 text-xs text-gray-400">
+                        <div class="flex items-baseline gap-2">
+                            <span class="text-white font-display font-extrabold text-xl">10+</span>
+                            <span data-i18n="stat_exp_label">Tahun Pengalaman Logistik</span>
+                        </div>
+                        <div class="flex items-baseline gap-2">
+                            <span class="text-brandOrange font-display font-extrabold text-xl">99.5%</span>
+                            <span data-i18n="stat_ontime_label">Ketepatan Waktu (On-Time JIT)</span>
+                        </div>
+                        <div class="flex items-baseline gap-2">
+                            <span class="text-white font-display font-extrabold text-xl">100%</span>
+                            <span data-i18n="stat_kir_label">Armada Lulus Uji KIR</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Interactive 3D Spinning Dotted Globe (Zero-Dependency Canvas) -->
+                <div class="lg:col-span-5 flex flex-col items-center">
+                    <div class="relative w-full max-w-[390px] sm:max-w-[430px] aspect-square flex items-center justify-center">
+                        <!-- Subtle Orbital Halo -->
+                        <div aria-hidden="true" class="pointer-events-none absolute inset-4 rounded-full border border-white/[0.06]"></div>
+                        <canvas id="bm-globe-canvas" class="w-full h-full block" aria-label="Interactive globe showing multinational manufacturing partner origins connecting to Indonesia's Bekasi–Karawang–Jakarta industrial hub"></canvas>
+
+                        <!-- Top Floating Editorial Tag -->
+                        <div class="pointer-events-none absolute top-1 left-1/2 -translate-x-1/2 whitespace-nowrap bg-brandMidnight/85 backdrop-blur-md border border-white/15 px-3 py-1 rounded-full">
+                            <span data-i18n="globe_badge" class="text-[9px] sm:text-[10px] font-bold tracking-[0.14em] uppercase text-gray-200">STANDAR KLIEN MULTINASIONAL · OPERASIONAL DOMESTIK</span>
+                        </div>
+                    </div>
+
+                    <!-- Interactive Country Quick-Focus Pills + Caption -->
+                    <div class="w-full max-w-[420px] mt-2 text-center space-y-3">
+                        <div class="flex flex-wrap items-center justify-center gap-1.5" role="group" aria-label="Globe region focus">
+                            <button type="button" data-globe-focus="hub" class="globe-focus-pill is-active text-[11px] font-semibold px-3 py-1 rounded-full bg-white/5 border border-white/15 text-gray-300 hover:text-white cursor-pointer">
+                                Hub Bekasi–Karawang
+                            </button>
+                            <button type="button" data-globe-focus="jp" class="globe-focus-pill text-[11px] font-semibold px-3 py-1 rounded-full bg-white/5 border border-white/15 text-gray-300 hover:text-white cursor-pointer">
+                                Japan
+                            </button>
+                            <button type="button" data-globe-focus="kr" class="globe-focus-pill text-[11px] font-semibold px-3 py-1 rounded-full bg-white/5 border border-white/15 text-gray-300 hover:text-white cursor-pointer">
+                                Korea
+                            </button>
+                            <button type="button" data-globe-focus="cn" class="globe-focus-pill text-[11px] font-semibold px-3 py-1 rounded-full bg-white/5 border border-white/15 text-gray-300 hover:text-white cursor-pointer">
+                                China
+                            </button>
+                        </div>
+                        <div class="text-xs">
+                            <p data-i18n="globe_caption_title" class="font-semibold text-white">Koridor Pabrikan PMA → Hub Jawa Barat</p>
+                            <p class="text-[11px] text-gray-400 mt-0.5">
+                                <span data-i18n="globe_caption_sub">Jepang · Korea · China → Cikarang, Karawang &amp; Jakarta</span>
+                                <span class="mx-1.5 text-white/25">·</span>
+                                <span data-i18n="globe_drag_hint" class="text-brandOrange/90">Geser bola dunia</span>
+                            </p>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- METRIK STATISTIK PENCAPAIAN OPERASIONAL (ROLLING NUMBERS 06/08 + STAGGER 04/08) -->
-    <div class="px-4 sm:px-6 lg:px-8 relative z-20 -mt-7">
-        <section id="stats-section" data-stagger-group class="bg-white py-8 sm:py-10 border border-gray-200/80 shadow-md max-w-6xl mx-auto rounded-3xl">
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center divide-y md:divide-y-0 md:divide-x divide-gray-200">
-                <div data-stagger-item style="--i:0" class="px-3 sm:px-4">
-                    <span class="rolling-num text-3xl md:text-4xl font-extrabold text-brandBlue" data-roll-value="10+">10+</span>
-                    <span data-i18n="stat_exp_label" class="text-xs uppercase tracking-wider text-gray-500 font-medium block mt-1">Tahun Pengalaman Logistik</span>
+    <!-- =========================================================
+         TRUSTED BY STRIP (CLEAN EDITORIAL CLIENT BAR)
+         ========================================================= -->
+    <section id="klien" class="bg-white border-b border-brandBlue/10 py-10 sm:py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <p data-i18n="clients_title" class="editorial-kicker text-center text-gray-400 mb-8">
+                Telah Dipercaya Oleh Berbagai Perusahaan Terkemuka
+            </p>
+            <div class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-7 gap-6 sm:gap-8 items-center justify-items-center" data-stagger-group>
+                <div data-stagger-item style="--i:0" class="h-10 sm:h-11 flex items-center justify-center opacity-80 hover:opacity-100 transition duration-200">
+                    <img src="images/logo-ahm.png" alt="Logo PT. AHM" class="max-h-full max-w-full object-contain" loading="lazy">
                 </div>
-                <div data-stagger-item style="--i:1" class="px-3 sm:px-4 pt-4 md:pt-0">
-                    <span class="rolling-num text-3xl md:text-4xl font-extrabold text-brandOrange" data-roll-value="99.5%">99.5%</span>
-                    <span data-i18n="stat_ontime_label" class="text-xs uppercase tracking-wider text-gray-500 font-medium block mt-1">Ketepatan Waktu (On-Time JIT)</span>
+                <div data-stagger-item style="--i:1" class="h-10 sm:h-11 flex items-center justify-center opacity-80 hover:opacity-100 transition duration-200">
+                    <img src="images/logo-yamaha.png" alt="Logo Yamaha" class="max-h-full max-w-full object-contain" loading="lazy">
                 </div>
-                <div data-stagger-item style="--i:2" class="px-3 sm:px-4 pt-4 md:pt-0">
-                    <span class="rolling-num text-3xl md:text-4xl font-extrabold text-brandBlue" data-roll-value="100%">100%</span>
-                    <span data-i18n="stat_kir_label" class="text-xs uppercase tracking-wider text-gray-500 font-medium block mt-1">Armada Lulus Uji KIR</span>
+                <div data-stagger-item style="--i:2" class="h-10 sm:h-11 flex items-center justify-center opacity-80 hover:opacity-100 transition duration-200">
+                    <img src="images/logo-suzuki.png" alt="Logo Suzuki" class="max-h-full max-w-full object-contain" loading="lazy">
                 </div>
-                <div data-stagger-item style="--i:3" class="px-3 sm:px-4 pt-4 md:pt-0">
-                    <span data-i18n="stat_incident_val" class="text-3xl md:text-4xl font-extrabold text-brandOrange block leading-[1.1]">Zero</span>
-                    <span data-i18n="stat_incident_label" class="text-xs uppercase tracking-wider text-gray-500 font-medium block mt-1">Major Incident Record</span>
+                <div data-stagger-item style="--i:3" class="h-10 sm:h-11 flex items-center justify-center opacity-80 hover:opacity-100 transition duration-200">
+                    <img src="images/logo-kawasaki.png" alt="Logo Kawasaki" class="max-h-full max-w-full object-contain" loading="lazy">
+                </div>
+                <div data-stagger-item style="--i:4" class="h-10 sm:h-11 flex items-center justify-center opacity-80 hover:opacity-100 transition duration-200">
+                    <img src="images/logo-toyota.png" alt="Logo Toyota" class="max-h-full max-w-full object-contain" loading="lazy">
+                </div>
+                <div data-stagger-item style="--i:5" class="h-10 sm:h-11 flex items-center justify-center opacity-80 hover:opacity-100 transition duration-200">
+                    <img src="images/logo-daihatsu.png" alt="Logo Daihatsu" class="max-h-full max-w-full object-contain" loading="lazy">
+                </div>
+                <div data-stagger-item style="--i:6" class="h-10 sm:h-11 flex items-center justify-center opacity-80 hover:opacity-100 transition duration-200">
+                    <img src="images/Mitsubishi-logo.png" alt="Logo Mitsubishi" class="max-h-full max-w-full object-contain" loading="lazy">
                 </div>
             </div>
-        </section>
-    </div>
+        </div>
+    </section>
 
-    <!-- TENTANG KAMI, VISI, & MISI -->
-    <section id="tentang" class="py-20 bg-white">
+    <!-- =========================================================
+         01 / CERITA, LEGALITAS, KUTIPAN PIMPINAN, VISI & MISI
+         ========================================================= -->
+    <section id="tentang" class="py-20 sm:py-24 bg-brandCream border-b border-brandBlue/10">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-start">
-                <div>
-                    <h2 class="text-3xl font-bold text-brandBlue mb-6 pb-2 relative inline-block">
-                        <span data-i18n="about_title">Sejarah &amp; Profil Perusahaan</span>
-                        <span class="absolute bottom-0 left-0 w-16 h-1 bg-brandOrange rounded"></span>
-                    </h2>
-                    <p data-i18n="about_p1" class="text-gray-600 leading-relaxed mb-4">
+            <div class="mb-12">
+                <span data-i18n="sec_01_label" class="editorial-kicker text-brandOrange block mb-3">01 / CERITA &amp; KOMITMEN</span>
+                <h2 data-i18n="about_title" class="font-display text-3xl sm:text-4xl font-extrabold text-brandBlue tracking-tight max-w-2xl">
+                    Sejarah &amp; Profil Perusahaan
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+                <!-- Left Editorial Story + Legal NIB + Leadership Quote -->
+                <div class="lg:col-span-6 space-y-6">
+                    <p data-i18n="about_p1" class="text-base text-gray-600 leading-relaxed">
                         CV. Bagasmandiri berdiri sejak tahun 2015 dan bergerak di bidang jasa logistik, transportasi, dan trucking. Dengan pengalaman lebih dari 10 tahun melayani pengiriman barang dan sparepart perusahaan, kami telah dipercaya oleh berbagai perusahaan besar di sektor otomotif dan industri manufaktur.
                     </p>
-                    <p data-i18n="about_p2" class="text-gray-600 leading-relaxed mb-6">
+                    <p data-i18n="about_p2" class="text-base text-gray-600 leading-relaxed">
                         Kami berkomitmen untuk menghadirkan layanan pengiriman yang aman, tepat waktu, dan efisien dengan armada lengkap serta tim operasional yang berdedikasi tinggi.
                     </p>
-                    
-                    <!-- Legalitas Sederhana & Aman -->
-                    <div class="bg-gray-50 p-5 rounded-2xl border border-gray-200 flex flex-wrap gap-3 items-center justify-between">
+
+                    <!-- Editorial Leadership Quote -->
+                    <blockquote class="border-l-2 border-brandOrange pl-5 py-1 my-6">
+                        <p data-i18n="founder_quote" class="text-lg sm:text-xl font-medium italic text-brandBlue leading-relaxed">
+                            “Ketepatan waktu di gerbang pabrik bukan sekadar target operasional—itu adalah komitmen kami untuk menjaga lini produksi setiap mitra tetap berjalan tanpa henti.”
+                        </p>
+                        <footer data-i18n="founder_attrib" class="text-xs font-bold uppercase tracking-[0.12em] text-gray-500 mt-3">
+                            Manajemen Operasional · CV. Bagasmandiri
+                        </footer>
+                    </blockquote>
+
+                    <!-- Clean Official Legalitas Row -->
+                    <div class="bg-white p-5 rounded-2xl border border-brandBlue/10 flex flex-wrap gap-4 items-center justify-between">
                         <div>
-                            <h3 data-i18n="legal_title" class="font-bold text-brandBlue text-xs tracking-wider uppercase">Legalitas Resmi Perusahaan</h3>
-                            <p data-i18n="legal_nib" class="text-gray-500 text-xs mt-0.5">Nomor Induk Berusaha (NIB)</p>
+                            <h3 data-i18n="legal_title" class="font-bold text-brandBlue text-xs tracking-[0.12em] uppercase">Legalitas Resmi Perusahaan</h3>
+                            <p data-i18n="legal_nib" class="text-gray-500 text-xs mt-1">Nomor Induk Berusaha (NIB)</p>
                         </div>
-                        <div class="bg-white px-4 py-1.5 rounded-full border border-gray-200 shadow-sm">
-                            <span class="font-semibold text-gray-800 text-sm tracking-wide">0220206350423</span>
+                        <div class="bg-brandCream px-4 py-2 rounded-full border border-brandBlue/10">
+                            <span class="font-mono font-bold text-brandBlue text-sm tracking-wider">0220206350423</span>
                         </div>
                     </div>
                 </div>
 
-                <div class="space-y-6">
-                    <!-- Visi Card -->
-                    <div class="bg-brandBlue text-white p-8 rounded-3xl shadow-sm">
-                        <span data-i18n="vision_label" class="text-brandOrange font-bold text-xs uppercase tracking-wider block mb-2">VISI</span>
-                        <p data-i18n="vision_text" class="text-lg italic leading-relaxed text-gray-100">
+                <!-- Right Column: Vision + Numbered Editorial Mission List (01–05) -->
+                <div class="lg:col-span-6 space-y-6">
+                    <div class="bg-brandMidnight text-white p-8 rounded-3xl">
+                        <span data-i18n="vision_label" class="editorial-kicker text-brandOrange block mb-3">VISI</span>
+                        <p data-i18n="vision_text" class="text-lg sm:text-xl leading-relaxed text-gray-100 font-medium">
                             "Menjadi perusahaan logistik dan transportasi terpercaya di Indonesia yang mampu memberikan pelayanan terbaik, aman, tepat waktu, dan profesional kepada setiap pelanggan."
                         </p>
                     </div>
 
-                    <!-- Misi Card (Stagger 40ms) -->
-                    <div class="bg-gray-50 p-8 rounded-3xl border-l-8 border-brandOrange shadow-sm" data-stagger-group>
-                        <span data-i18n="mission_label" class="text-brandBlue font-bold text-xs uppercase tracking-wider block mb-4">MISI</span>
-                        <ul class="space-y-3 text-sm text-gray-700">
-                            <li data-stagger-item style="--i:0" class="flex items-start space-x-3">
-                                <span class="text-brandOrange font-bold">1.</span>
-                                <span data-i18n="mission_1">Memberikan layanan pengiriman yang cepat, aman, dan efisien.</span>
+                    <div class="bg-white p-7 sm:p-8 rounded-3xl border border-brandBlue/10" data-stagger-group>
+                        <span data-i18n="mission_label" class="editorial-kicker text-brandBlue/60 block mb-5">MISI</span>
+                        <ol class="divide-y divide-brandBlue/10 text-sm text-gray-700">
+                            <li data-stagger-item style="--i:0" class="py-3.5 first:pt-0 flex items-start gap-4">
+                                <span class="font-mono text-xs font-bold text-brandOrange pt-0.5 shrink-0">01</span>
+                                <span data-i18n="mission_1" class="leading-relaxed">Memberikan layanan pengiriman yang cepat, aman, dan efisien.</span>
                             </li>
-                            <li data-stagger-item style="--i:1" class="flex items-start space-x-3">
-                                <span class="text-brandOrange font-bold">2.</span>
-                                <span data-i18n="mission_2">Membangun kepercayaan dan hubungan jangka panjang dengan pelanggan melalui pelayanan yang berkualitas.</span>
+                            <li data-stagger-item style="--i:1" class="py-3.5 flex items-start gap-4">
+                                <span class="font-mono text-xs font-bold text-brandOrange pt-0.5 shrink-0">02</span>
+                                <span data-i18n="mission_2" class="leading-relaxed">Membangun kepercayaan dan hubungan jangka panjang dengan pelanggan melalui pelayanan yang berkualitas.</span>
                             </li>
-                            <li data-stagger-item style="--i:2" class="flex items-start space-x-3">
-                                <span class="text-brandOrange font-bold">3.</span>
-                                <span data-i18n="mission_3">Menyediakan armada yang terawat, modern, dan sesuai kebutuhan distribusi.</span>
+                            <li data-stagger-item style="--i:2" class="py-3.5 flex items-start gap-4">
+                                <span class="font-mono text-xs font-bold text-brandOrange pt-0.5 shrink-0">03</span>
+                                <span data-i18n="mission_3" class="leading-relaxed">Menyediakan armada yang terawat, modern, dan sesuai kebutuhan distribusi.</span>
                             </li>
-                            <li data-stagger-item style="--i:3" class="flex items-start space-x-3">
-                                <span class="text-brandOrange font-bold">4.</span>
-                                <span data-i18n="mission_4">Mendukung pertumbuhan bisnis pelanggan dengan solusi logistik yang andal.</span>
+                            <li data-stagger-item style="--i:3" class="py-3.5 flex items-start gap-4">
+                                <span class="font-mono text-xs font-bold text-brandOrange pt-0.5 shrink-0">04</span>
+                                <span data-i18n="mission_4" class="leading-relaxed">Mendukung pertumbuhan bisnis pelanggan dengan solusi logistik yang andal.</span>
                             </li>
-                            <li data-stagger-item style="--i:4" class="flex items-start space-x-3">
-                                <span class="text-brandOrange font-bold">5.</span>
-                                <span data-i18n="mission_5">Menjadi mitra strategis bagi perusahaan dalam memenuhi kebutuhan distribusi dan supply chain.</span>
+                            <li data-stagger-item style="--i:4" class="py-3.5 last:pb-0 flex items-start gap-4">
+                                <span class="font-mono text-xs font-bold text-brandOrange pt-0.5 shrink-0">05</span>
+                                <span data-i18n="mission_5" class="leading-relaxed">Menjadi mitra strategis bagi perusahaan dalam memenuhi kebutuhan distribusi dan supply chain.</span>
                             </li>
-                        </ul>
+                        </ol>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- SECTION KEUNGGULAN OPERASIONAL (STAGGER 40ms) -->
-    <section id="keunggulan" class="py-16 bg-gray-100 border-t border-b border-gray-200">
+    <!-- =========================================================
+         02 / STANDAR OPERASIONAL + ROLLING NUMBERS ODOMETER
+         ========================================================= -->
+    <section id="keunggulan" class="py-20 sm:py-24 bg-white border-b border-brandBlue/10">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-2xl mx-auto mb-12">
-                <span data-i18n="adv_eyebrow" class="text-brandOrange font-bold text-xs uppercase tracking-wider">Komitmen Pelayanan</span>
-                <h2 data-i18n="adv_title" class="text-3xl font-bold text-brandBlue mt-2">Mengapa Memilih CV. Bagasmandiri?</h2>
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+                <div>
+                    <span data-i18n="sec_02_label" class="editorial-kicker text-brandOrange block mb-3">02 / STANDAR OPERASIONAL</span>
+                    <h2 data-i18n="adv_title" class="font-display text-3xl sm:text-4xl font-extrabold text-brandBlue tracking-tight">
+                        Mengapa Memilih CV. Bagasmandiri?
+                    </h2>
+                </div>
+                <span data-i18n="adv_eyebrow" class="editorial-kicker text-gray-400">Komitmen Pelayanan</span>
             </div>
 
+            <!-- Rolling Numbers Editorial Metrics Strip (06/08) -->
+            <div id="stats-section" data-stagger-group class="grid grid-cols-2 md:grid-cols-4 border-y border-brandBlue/12 divide-y md:divide-y-0 md:divide-x divide-brandBlue/12 mb-14">
+                <div data-stagger-item style="--i:0" class="py-7 sm:py-8 pr-4 md:pr-6">
+                    <span class="rolling-num font-display text-4xl sm:text-5xl font-extrabold text-brandBlue" data-roll-value="10+">10+</span>
+                    <span data-i18n="stat_exp_label" class="text-xs uppercase tracking-wider text-gray-500 font-semibold block mt-2">Tahun Pengalaman Logistik</span>
+                </div>
+                <div data-stagger-item style="--i:1" class="py-7 sm:py-8 pl-4 md:px-6">
+                    <span class="rolling-num font-display text-4xl sm:text-5xl font-extrabold text-brandOrange" data-roll-value="99.5%">99.5%</span>
+                    <span data-i18n="stat_ontime_label" class="text-xs uppercase tracking-wider text-gray-500 font-semibold block mt-2">Ketepatan Waktu (On-Time JIT)</span>
+                </div>
+                <div data-stagger-item style="--i:2" class="py-7 sm:py-8 pr-4 md:px-6">
+                    <span class="rolling-num font-display text-4xl sm:text-5xl font-extrabold text-brandBlue" data-roll-value="100%">100%</span>
+                    <span data-i18n="stat_kir_label" class="text-xs uppercase tracking-wider text-gray-500 font-semibold block mt-2">Armada Lulus Uji KIR</span>
+                </div>
+                <div data-stagger-item style="--i:3" class="py-7 sm:py-8 pl-4 md:pl-6">
+                    <span data-i18n="stat_incident_val" class="font-display text-4xl sm:text-5xl font-extrabold text-brandOrange block leading-[1.05]">Zero</span>
+                    <span data-i18n="stat_incident_label" class="text-xs uppercase tracking-wider text-gray-500 font-semibold block mt-2">Major Incident Record</span>
+                </div>
+            </div>
+
+            <!-- 4 Numbered Operational Pillars (Kenangan-Style Clean Structure) -->
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6" data-stagger-group>
-                <div data-stagger-item style="--i:0" class="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm hover:-translate-y-1 transition-transform duration-300">
-                    <div class="w-12 h-12 bg-brandBlue/10 text-brandBlue flex items-center justify-center rounded-xl text-2xl mb-4">⏱️</div>
-                    <h3 data-i18n="adv_1_title" class="font-bold text-brandBlue mb-2">Presisi Waktu JIT</h3>
-                    <p data-i18n-html="adv_1_desc" class="text-xs text-gray-600 leading-relaxed">Mendukung sistem produksi <i>Just-In-Time</i> agar perakitan manufaktur berjalan tanpa jeda pengiriman.</p>
+                <div data-stagger-item style="--i:0" class="bg-brandCream p-7 rounded-2xl border border-brandBlue/10 hover:border-brandBlue/25 transition">
+                    <div class="flex items-center justify-between mb-5">
+                        <span class="font-mono text-xs font-bold text-brandOrange">01</span>
+                        <span class="text-xl" aria-hidden="true">⏱️</span>
+                    </div>
+                    <h3 data-i18n="adv_1_title" class="font-display font-bold text-lg text-brandBlue mb-2.5">Presisi Waktu JIT</h3>
+                    <p data-i18n-html="adv_1_desc" class="text-xs sm:text-sm text-gray-600 leading-relaxed">Mendukung sistem produksi <i>Just-In-Time</i> agar perakitan manufaktur berjalan tanpa jeda pengiriman.</p>
                 </div>
 
-                <div data-stagger-item style="--i:1" class="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm hover:-translate-y-1 transition-transform duration-300">
-                    <div class="w-12 h-12 bg-brandBlue/10 text-brandBlue flex items-center justify-center rounded-xl text-2xl mb-4">🛡️</div>
-                    <h3 data-i18n="adv_2_title" class="font-bold text-brandBlue mb-2">Standar K3 Pabrik</h3>
-                    <p data-i18n="adv_2_desc" class="text-xs text-gray-600 leading-relaxed">Pengemudi terlatih mematuhi regulasi keselamatan kerja dan APD lengkap saat bongkar muat di kawasan industri.</p>
+                <div data-stagger-item style="--i:1" class="bg-brandCream p-7 rounded-2xl border border-brandBlue/10 hover:border-brandBlue/25 transition">
+                    <div class="flex items-center justify-between mb-5">
+                        <span class="font-mono text-xs font-bold text-brandOrange">02</span>
+                        <span class="text-xl" aria-hidden="true">🛡️</span>
+                    </div>
+                    <h3 data-i18n="adv_2_title" class="font-display font-bold text-lg text-brandBlue mb-2.5">Standar K3 Pabrik</h3>
+                    <p data-i18n="adv_2_desc" class="text-xs sm:text-sm text-gray-600 leading-relaxed">Pengemudi terlatih mematuhi regulasi keselamatan kerja dan APD lengkap saat bongkar muat di kawasan industri.</p>
                 </div>
 
-                <div data-stagger-item style="--i:2" class="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm hover:-translate-y-1 transition-transform duration-300">
-                    <div class="w-12 h-12 bg-brandBlue/10 text-brandBlue flex items-center justify-center rounded-xl text-2xl mb-4">🔧</div>
-                    <h3 data-i18n="adv_3_title" class="font-bold text-brandBlue mb-2">Armada Prima &amp; Uji KIR</h3>
-                    <p data-i18n="adv_3_desc" class="text-xs text-gray-600 leading-relaxed">Pemeriksaan teknis rutin berkala memastikan unit selalu layak jalan dan siap untuk jadwal pengiriman intensif.</p>
+                <div data-stagger-item style="--i:2" class="bg-brandCream p-7 rounded-2xl border border-brandBlue/10 hover:border-brandBlue/25 transition">
+                    <div class="flex items-center justify-between mb-5">
+                        <span class="font-mono text-xs font-bold text-brandOrange">03</span>
+                        <span class="text-xl" aria-hidden="true">🔧</span>
+                    </div>
+                    <h3 data-i18n="adv_3_title" class="font-display font-bold text-lg text-brandBlue mb-2.5">Armada Prima &amp; Uji KIR</h3>
+                    <p data-i18n="adv_3_desc" class="text-xs sm:text-sm text-gray-600 leading-relaxed">Pemeriksaan teknis rutin berkala memastikan unit selalu layak jalan dan siap untuk jadwal pengiriman intensif.</p>
                 </div>
 
-                <div data-stagger-item style="--i:3" class="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm hover:-translate-y-1 transition-transform duration-300">
-                    <div class="w-12 h-12 bg-brandBlue/10 text-brandBlue flex items-center justify-center rounded-xl text-2xl mb-4">📍</div>
-                    <h3 data-i18n="adv_4_title" class="font-bold text-brandBlue mb-2">Spesialis Koridor Industri</h3>
-                    <p data-i18n="adv_4_desc" class="text-xs text-gray-600 leading-relaxed">Memahami rute efisien lintasan kawasan industri Cikarang, Karawang, Cibitung, hingga Jabodetabek.</p>
+                <div data-stagger-item style="--i:3" class="bg-brandCream p-7 rounded-2xl border border-brandBlue/10 hover:border-brandBlue/25 transition">
+                    <div class="flex items-center justify-between mb-5">
+                        <span class="font-mono text-xs font-bold text-brandOrange">04</span>
+                        <span class="text-xl" aria-hidden="true">📍</span>
+                    </div>
+                    <h3 data-i18n="adv_4_title" class="font-display font-bold text-lg text-brandBlue mb-2.5">Spesialis Koridor Industri</h3>
+                    <p data-i18n="adv_4_desc" class="text-xs sm:text-sm text-gray-600 leading-relaxed">Memahami rute efisien lintasan kawasan industri Cikarang, Karawang, Cibitung, hingga Jabodetabek.</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- LAYANAN & ARMADA SECTION (LAYOUT ANIMATION 05/08 + SHARED ELEMENT 01/08) -->
-    <section id="armada" class="py-20 bg-gray-50">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <h2 data-i18n="fleet_title" class="text-3xl font-bold text-brandBlue mb-4">Layanan &amp; Armada Tersedia</h2>
-            <p data-i18n="fleet_subtitle" class="text-gray-600 max-w-2xl mx-auto mb-3">Menyediakan pengiriman barang &amp; sparepart perusahaan, distribusi antar kawasan industri, serta trucking regional.</p>
-            <p data-i18n="fleet_area" class="text-sm font-semibold text-brandOrange mb-8">📍 Area Layanan Utama: Bekasi, Karawang, Jakarta, dan sekitarnya</p>
+    <!-- =========================================================
+         03 / KATALOG ARMADA (METADATA STYLE + FLIP + SHARED ELEMENT)
+         ========================================================= -->
+    <section id="armada" class="py-20 sm:py-24 bg-brandCream border-b border-brandBlue/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+                <div class="max-w-2xl">
+                    <span data-i18n="sec_03_label" class="editorial-kicker text-brandOrange block mb-3">03 / KATALOG ARMADA</span>
+                    <h2 data-i18n="fleet_title" class="font-display text-3xl sm:text-4xl font-extrabold text-brandBlue tracking-tight mb-3">
+                        Layanan &amp; Armada Tersedia
+                    </h2>
+                    <p data-i18n="fleet_subtitle" class="text-gray-600 text-sm sm:text-base leading-relaxed">
+                        Menyediakan pengiriman barang &amp; sparepart perusahaan, distribusi antar kawasan industri, serta trucking regional.
+                    </p>
+                    <p data-i18n="fleet_area" class="text-xs font-bold uppercase tracking-wider text-brandOrange mt-3">
+                        📍 Area Layanan Utama: Bekasi, Karawang, Jakarta, dan sekitarnya
+                    </p>
+                </div>
 
-            <!-- Sliding Pill Filter Tabs (Spring Indicator + FLIP Layout Animation) -->
-            <div class="flex justify-center mb-10">
-                <div id="fleet-filter-bar" role="tablist" aria-label="Filter kategori armada" class="segmented-track">
-                    <div id="fleet-filter-indicator" class="segmented-indicator" aria-hidden="true"></div>
-                    <button type="button" role="tab" aria-selected="true" data-filter="all" data-i18n="fleet_filter_all" class="segmented-tab">Semua Armada</button>
-                    <button type="button" role="tab" aria-selected="false" data-filter="heavy" data-i18n="fleet_filter_heavy" class="segmented-tab">Heavy (Wingbox)</button>
-                    <button type="button" role="tab" aria-selected="false" data-filter="medium" data-i18n="fleet_filter_medium" class="segmented-tab">Medium (Engkel)</button>
-                    <button type="button" role="tab" aria-selected="false" data-filter="light" data-i18n="fleet_filter_light" class="segmented-tab">Light (Pickup)</button>
+                <!-- Sliding Pill Filter Tabs (Spring Indicator + FLIP Layout Animation) -->
+                <div class="flex justify-start lg:justify-end">
+                    <div id="fleet-filter-bar" role="tablist" aria-label="Filter kategori armada" class="segmented-track">
+                        <div id="fleet-filter-indicator" class="segmented-indicator" aria-hidden="true"></div>
+                        <button type="button" role="tab" aria-selected="true" data-filter="all" data-i18n="fleet_filter_all" class="segmented-tab">Semua Armada</button>
+                        <button type="button" role="tab" aria-selected="false" data-filter="heavy" data-i18n="fleet_filter_heavy" class="segmented-tab">Heavy (Wingbox)</button>
+                        <button type="button" role="tab" aria-selected="false" data-filter="medium" data-i18n="fleet_filter_medium" class="segmented-tab">Medium (Engkel)</button>
+                        <button type="button" role="tab" aria-selected="false" data-filter="light" data-i18n="fleet_filter_light" class="segmented-tab">Light (Pickup)</button>
+                    </div>
                 </div>
             </div>
             
-            <div id="fleet-grid" class="grid grid-cols-1 md:grid-cols-3 gap-8" data-stagger-group>
+            <div id="fleet-grid" class="grid grid-cols-1 md:grid-cols-3 gap-7" data-stagger-group>
                 <!-- Card 1: CDD Long Wingbox -->
                 <article data-stagger-item style="--i:0" data-category="heavy" data-fleet-id="1" data-rfq-value="CDD Long Wingbox" tabindex="0" role="button"
-                    class="fleet-card bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden text-left flex flex-col focus:outline-none focus:ring-2 focus:ring-brandOrange">
-                    <div class="bg-gray-100 h-52 flex items-center justify-center text-gray-400 overflow-hidden">
+                    class="fleet-card bg-white rounded-3xl border border-brandBlue/10 overflow-hidden text-left flex flex-col focus:outline-none focus:ring-2 focus:ring-brandOrange">
+                    <div class="bg-gray-100 h-56 overflow-hidden">
                         <img src="images/truk-isuzu.jpeg" alt="Truck CDD Long Wingbox" class="w-full h-full object-cover" loading="lazy">
                     </div>
                     <div class="p-6 flex-1 flex flex-col justify-between">
                         <div>
-                            <span data-i18n="fleet_1_tag" class="text-xs font-bold uppercase tracking-wider text-brandOrange">Heavy Logistics</span>
-                            <h3 data-i18n="fleet_1_title" class="text-xl font-bold text-brandBlue mt-1 mb-2">Truck CDD Long Wingbox</h3>
-                            <p data-i18n="fleet_1_desc" class="text-gray-600 text-sm leading-relaxed mb-4">Armada kapasitas besar dengan akses buka samping fleksibel. Sangat ideal untuk distribusi logistik regional ritase tinggi produk industri.</p>
+                            <span data-i18n="fleet_1_meta" class="editorial-kicker text-brandOrange block mb-2">HEAVY LOGISTICS · 7 – 8 TON</span>
+                            <h3 data-i18n="fleet_1_title" class="font-display text-xl font-extrabold text-brandBlue mb-2">Truck CDD Long Wingbox</h3>
+                            <p data-i18n="fleet_1_desc" class="text-gray-600 text-sm leading-relaxed mb-5">Armada kapasitas besar dengan akses buka samping fleksibel. Sangat ideal untuk distribusi logistik regional ritase tinggi produk industri.</p>
                             
-                            <div class="bg-gray-50 p-3 rounded-xl border border-gray-200 space-y-1.5 text-xs text-gray-700">
+                            <!-- Editorial Metadata Spec Rows -->
+                            <div class="border-t border-brandBlue/10 pt-4 space-y-2 text-xs">
                                 <div class="flex justify-between gap-2">
-                                    <span data-i18n="spec_dim_label" class="text-gray-500 shrink-0">Estimasi Dimensi:</span>
-                                    <span class="font-semibold text-right">± 9.4m × 2.4m × 2.5m</span>
+                                    <span data-i18n="spec_dim_label" class="text-gray-400 font-medium shrink-0">Estimasi Dimensi:</span>
+                                    <span class="font-semibold text-brandBlue text-right font-mono">± 9.4m × 2.4m × 2.5m</span>
                                 </div>
                                 <div class="flex justify-between gap-2">
-                                    <span data-i18n="spec_cap_label" class="text-gray-500 shrink-0">Kapasitas Muatan:</span>
-                                    <span data-i18n="fleet_1_cap" class="font-semibold text-right">Hingga 7 – 8 Ton</span>
+                                    <span data-i18n="spec_cap_label" class="text-gray-400 font-medium shrink-0">Kapasitas Muatan:</span>
+                                    <span data-i18n="fleet_1_cap" class="font-semibold text-brandBlue text-right">Hingga 7 – 8 Ton</span>
                                 </div>
                                 <div class="flex justify-between gap-2">
-                                    <span data-i18n="spec_door_label" class="text-gray-500 shrink-0">Akses Pintu:</span>
-                                    <span data-i18n="fleet_1_door" class="font-semibold text-right">Full Wingbox (Buka Samping Kanan &amp; Kiri)</span>
+                                    <span data-i18n="spec_door_label" class="text-gray-400 font-medium shrink-0">Akses Pintu:</span>
+                                    <span data-i18n="fleet_1_door" class="font-semibold text-brandBlue text-right">Full Wingbox (Buka Samping Kanan &amp; Kiri)</span>
                                 </div>
                             </div>
                         </div>
-                        <div class="mt-4 pt-3 border-t border-gray-100 flex items-center justify-between text-xs font-semibold text-brandBlue">
+                        <div class="mt-5 pt-4 border-t border-brandBlue/10 flex items-center justify-between text-xs font-bold text-brandBlue">
                             <span data-i18n="fleet_tap_detail">Ketuk untuk detail &amp; spesifikasi</span>
                             <span aria-hidden="true" class="text-brandOrange text-sm">→</span>
                         </div>
@@ -843,32 +1035,32 @@
 
                 <!-- Card 2: Engkel Box -->
                 <article data-stagger-item style="--i:1" data-category="medium" data-fleet-id="2" data-rfq-value="Engkel Box" tabindex="0" role="button"
-                    class="fleet-card bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden text-left flex flex-col focus:outline-none focus:ring-2 focus:ring-brandOrange">
-                    <div class="bg-gray-100 h-52 flex items-center justify-center text-gray-400 overflow-hidden">
+                    class="fleet-card bg-white rounded-3xl border border-brandBlue/10 overflow-hidden text-left flex flex-col focus:outline-none focus:ring-2 focus:ring-brandOrange">
+                    <div class="bg-gray-100 h-56 overflow-hidden">
                         <img src="images/truk-engkel-box.jpeg" alt="Truk Engkel Box" class="w-full h-full object-cover" loading="lazy">
                     </div>
                     <div class="p-6 flex-1 flex flex-col justify-between">
                         <div>
-                            <span data-i18n="fleet_2_tag" class="text-xs font-bold uppercase tracking-wider text-brandOrange">Medium Truck</span>
-                            <h3 data-i18n="fleet_2_title" class="text-xl font-bold text-brandBlue mt-1 mb-2">Engkel Box</h3>
-                            <p data-i18n="fleet_2_desc" class="text-gray-600 text-sm leading-relaxed mb-4">Truk box tertutup untuk pengiriman material dan onderdil pabrik dengan jaminan proteksi penuh dari cuaca ekstrem selama perjalanan rute industri.</p>
+                            <span data-i18n="fleet_2_meta" class="editorial-kicker text-brandOrange block mb-2">MEDIUM TRUCK · 2 – 2.5 TON</span>
+                            <h3 data-i18n="fleet_2_title" class="font-display text-xl font-extrabold text-brandBlue mb-2">Engkel Box</h3>
+                            <p data-i18n="fleet_2_desc" class="text-gray-600 text-sm leading-relaxed mb-5">Truk box tertutup untuk pengiriman material dan onderdil pabrik dengan jaminan proteksi penuh dari cuaca ekstrem selama perjalanan rute industri.</p>
                             
-                            <div class="bg-gray-50 p-3 rounded-xl border border-gray-200 space-y-1.5 text-xs text-gray-700">
+                            <div class="border-t border-brandBlue/10 pt-4 space-y-2 text-xs">
                                 <div class="flex justify-between gap-2">
-                                    <span data-i18n="spec_dim_label" class="text-gray-500 shrink-0">Estimasi Dimensi:</span>
-                                    <span class="font-semibold text-right">± 3.1m × 1.6m × 1.7m</span>
+                                    <span data-i18n="spec_dim_label" class="text-gray-400 font-medium shrink-0">Estimasi Dimensi:</span>
+                                    <span class="font-semibold text-brandBlue text-right font-mono">± 3.1m × 1.6m × 1.7m</span>
                                 </div>
                                 <div class="flex justify-between gap-2">
-                                    <span data-i18n="spec_cap_label" class="text-gray-500 shrink-0">Kapasitas Muatan:</span>
-                                    <span data-i18n="fleet_2_cap" class="font-semibold text-right">Hingga 2 – 2.5 Ton</span>
+                                    <span data-i18n="spec_cap_label" class="text-gray-400 font-medium shrink-0">Kapasitas Muatan:</span>
+                                    <span data-i18n="fleet_2_cap" class="font-semibold text-brandBlue text-right">Hingga 2 – 2.5 Ton</span>
                                 </div>
                                 <div class="flex justify-between gap-2">
-                                    <span data-i18n="spec_door_label" class="text-gray-500 shrink-0">Akses Pintu:</span>
-                                    <span data-i18n="fleet_2_door" class="font-semibold text-right">Pintu Box Belakang Tertutup</span>
+                                    <span data-i18n="spec_door_label" class="text-gray-400 font-medium shrink-0">Akses Pintu:</span>
+                                    <span data-i18n="fleet_2_door" class="font-semibold text-brandBlue text-right">Pintu Box Belakang Tertutup</span>
                                 </div>
                             </div>
                         </div>
-                        <div class="mt-4 pt-3 border-t border-gray-100 flex items-center justify-between text-xs font-semibold text-brandBlue">
+                        <div class="mt-5 pt-4 border-t border-brandBlue/10 flex items-center justify-between text-xs font-bold text-brandBlue">
                             <span data-i18n="fleet_tap_detail">Ketuk untuk detail &amp; spesifikasi</span>
                             <span aria-hidden="true" class="text-brandOrange text-sm">→</span>
                         </div>
@@ -877,32 +1069,32 @@
 
                 <!-- Card 3: Pickup Box & Blindvan -->
                 <article data-stagger-item style="--i:2" data-category="light" data-fleet-id="3" data-rfq-value="Pickup Box / Blindvan" tabindex="0" role="button"
-                    class="fleet-card bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden text-left flex flex-col focus:outline-none focus:ring-2 focus:ring-brandOrange">
-                    <div class="bg-gray-100 h-52 flex items-center justify-center text-gray-400 overflow-hidden">
+                    class="fleet-card bg-white rounded-3xl border border-brandBlue/10 overflow-hidden text-left flex flex-col focus:outline-none focus:ring-2 focus:ring-brandOrange">
+                    <div class="bg-gray-100 h-56 overflow-hidden">
                         <img src="images/mobil-box-kecil.jpeg" alt="Pickup Box & Blindvan" class="w-full h-full object-cover" loading="lazy">
                     </div>
                     <div class="p-6 flex-1 flex flex-col justify-between">
                         <div>
-                            <span data-i18n="fleet_3_tag" class="text-xs font-bold uppercase tracking-wider text-brandOrange">Light Commercial</span>
-                            <h3 data-i18n="fleet_3_title" class="text-xl font-bold text-brandBlue mt-1 mb-2">Pickup Box &amp; Blindvan</h3>
-                            <p data-i18n="fleet_3_desc" class="text-gray-600 text-sm leading-relaxed mb-4">Armada komersial lincah untuk pengiriman pasokan komponen pabrik mendesak skala kecil rute area padat atau kawasan industri tertentu.</p>
+                            <span data-i18n="fleet_3_meta" class="editorial-kicker text-brandOrange block mb-2">LIGHT COMMERCIAL · 0.8 – 1 TON</span>
+                            <h3 data-i18n="fleet_3_title" class="font-display text-xl font-extrabold text-brandBlue mb-2">Pickup Box &amp; Blindvan</h3>
+                            <p data-i18n="fleet_3_desc" class="text-gray-600 text-sm leading-relaxed mb-5">Armada komersial lincah untuk pengiriman pasokan komponen pabrik mendesak skala kecil rute area padat atau kawasan industri tertentu.</p>
                             
-                            <div class="bg-gray-50 p-3 rounded-xl border border-gray-200 space-y-1.5 text-xs text-gray-700">
+                            <div class="border-t border-brandBlue/10 pt-4 space-y-2 text-xs">
                                 <div class="flex justify-between gap-2">
-                                    <span data-i18n="spec_dim_label" class="text-gray-500 shrink-0">Estimasi Dimensi:</span>
-                                    <span class="font-semibold text-right">± 2.4m × 1.5m × 1.3m</span>
+                                    <span data-i18n="spec_dim_label" class="text-gray-400 font-medium shrink-0">Estimasi Dimensi:</span>
+                                    <span class="font-semibold text-brandBlue text-right font-mono">± 2.4m × 1.5m × 1.3m</span>
                                 </div>
                                 <div class="flex justify-between gap-2">
-                                    <span data-i18n="spec_cap_label" class="text-gray-500 shrink-0">Kapasitas Muatan:</span>
-                                    <span data-i18n="fleet_3_cap" class="font-semibold text-right">Hingga 800 Kg – 1 Ton</span>
+                                    <span data-i18n="spec_cap_label" class="text-gray-400 font-medium shrink-0">Kapasitas Muatan:</span>
+                                    <span data-i18n="fleet_3_cap" class="font-semibold text-brandBlue text-right">Hingga 800 Kg – 1 Ton</span>
                                 </div>
                                 <div class="flex justify-between gap-2">
-                                    <span data-i18n="spec_door_label" class="text-gray-500 shrink-0">Akses Pintu:</span>
-                                    <span data-i18n="fleet_3_door" class="font-semibold text-right">Pintu Belakang &amp; Samping Geser</span>
+                                    <span data-i18n="spec_door_label" class="text-gray-400 font-medium shrink-0">Akses Pintu:</span>
+                                    <span data-i18n="fleet_3_door" class="font-semibold text-brandBlue text-right">Pintu Belakang &amp; Samping Geser</span>
                                 </div>
                             </div>
                         </div>
-                        <div class="mt-4 pt-3 border-t border-gray-100 flex items-center justify-between text-xs font-semibold text-brandBlue">
+                        <div class="mt-5 pt-4 border-t border-brandBlue/10 flex items-center justify-between text-xs font-bold text-brandBlue">
                             <span data-i18n="fleet_tap_detail">Ketuk untuk detail &amp; spesifikasi</span>
                             <span aria-hidden="true" class="text-brandOrange text-sm">→</span>
                         </div>
@@ -914,34 +1106,34 @@
 
     <!-- SHARED ELEMENT FLEET DETAIL MODAL (01/08 + EXIT ANIMATION 07/08) -->
     <div id="fleet-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="fleet-modal-title" class="fixed inset-0 z-50 flex items-center justify-center p-4">
-        <div id="fleet-modal-card" class="bg-white rounded-3xl shadow-2xl border border-gray-200 max-w-lg w-full overflow-hidden text-left">
+        <div id="fleet-modal-card" class="bg-white rounded-3xl shadow-2xl border border-brandBlue/10 max-w-lg w-full overflow-hidden text-left">
             <div class="relative h-56 bg-gray-100 overflow-hidden">
                 <img id="fleet-modal-img" src="images/truk-isuzu.jpeg" alt="" class="w-full h-full object-cover">
-                <button id="fleet-modal-close" type="button" aria-label="Tutup detail armada" class="motion-btn absolute top-3.5 right-3.5 w-9 h-9 bg-brandBlue/85 hover:bg-brandBlue text-white rounded-full shadow-md">
+                <button id="fleet-modal-close" type="button" aria-label="Tutup detail armada" class="motion-btn absolute top-3.5 right-3.5 w-9 h-9 bg-brandMidnight/85 hover:bg-brandMidnight text-white rounded-full shadow-md">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
                     </svg>
                 </button>
-                <span id="fleet-modal-tag" class="absolute bottom-3 left-4 bg-brandBlue/90 text-brandOrange text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full"></span>
+                <span id="fleet-modal-tag" class="absolute bottom-3 left-4 bg-brandMidnight/90 text-brandOrange text-[10px] font-bold uppercase tracking-[0.14em] px-3 py-1 rounded-full"></span>
             </div>
             <div class="p-6 space-y-4">
                 <div>
-                    <h3 id="fleet-modal-title" class="text-2xl font-extrabold text-brandBlue"></h3>
+                    <h3 id="fleet-modal-title" class="font-display text-2xl font-extrabold text-brandBlue"></h3>
                     <p id="fleet-modal-desc" class="text-sm text-gray-600 leading-relaxed mt-1.5"></p>
                 </div>
 
-                <div class="bg-gray-50 p-4 rounded-2xl border border-gray-200 space-y-2 text-xs text-gray-700">
+                <div class="bg-brandCream p-4 rounded-2xl border border-brandBlue/10 space-y-2 text-xs text-gray-700">
                     <div class="flex justify-between gap-2">
                         <span data-i18n="spec_dim_label" class="text-gray-500">Estimasi Dimensi:</span>
-                        <span id="fleet-modal-dim" class="font-bold text-gray-900 text-right"></span>
+                        <span id="fleet-modal-dim" class="font-bold text-brandBlue font-mono text-right"></span>
                     </div>
                     <div class="flex justify-between gap-2">
                         <span data-i18n="spec_cap_label" class="text-gray-500">Kapasitas Muatan:</span>
-                        <span id="fleet-modal-cap" class="font-bold text-gray-900 text-right"></span>
+                        <span id="fleet-modal-cap" class="font-bold text-brandBlue text-right"></span>
                     </div>
                     <div class="flex justify-between gap-2">
                         <span data-i18n="spec_door_label" class="text-gray-500">Akses Pintu:</span>
-                        <span id="fleet-modal-door" class="font-bold text-gray-900 text-right"></span>
+                        <span id="fleet-modal-door" class="font-bold text-brandBlue text-right"></span>
                     </div>
                 </div>
 
@@ -962,17 +1154,23 @@
         </div>
     </div>
 
-    <!-- SECTION FITUR CEK SURAT JALAN / RESI (MORPH BUTTON 03/08 + EXIT ANIMATION 07/08) -->
-    <section id="tracking" class="py-16 bg-white border-b border-gray-200">
+    <!-- =========================================================
+         04 / CEK SURAT JALAN (MORPH BUTTON 03/08)
+         ========================================================= -->
+    <section id="tracking" class="py-20 bg-white border-b border-brandBlue/10">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <span data-i18n="track_eyebrow" class="text-brandOrange font-bold text-xs uppercase tracking-wider">Live Check</span>
-            <h2 data-i18n="track_title" class="text-3xl font-bold text-brandBlue mt-1 mb-3">Cek Status Pengiriman Surat Jalan (SJ)</h2>
-            <p data-i18n="track_desc" class="text-gray-600 text-sm max-w-xl mx-auto mb-6">Masukkan nomor Surat Jalan atau nomor referensi DO pengiriman Anda untuk pengecekan cepat status unit operasional di rute.</p>
+            <span data-i18n="sec_04_label" class="editorial-kicker text-brandOrange block mb-3">04 / PELACAKAN SURAT JALAN</span>
+            <h2 data-i18n="track_title" class="font-display text-3xl sm:text-4xl font-extrabold text-brandBlue tracking-tight mb-3">
+                Cek Status Pengiriman Surat Jalan (SJ)
+            </h2>
+            <p data-i18n="track_desc" class="text-gray-600 text-sm sm:text-base max-w-xl mx-auto mb-8">
+                Masukkan nomor Surat Jalan atau nomor referensi DO pengiriman Anda untuk pengecekan cepat status unit operasional di rute.
+            </p>
 
-            <form id="tracking-form" class="flex flex-col sm:flex-row items-center gap-3 max-w-lg mx-auto">
-                <input type="text" id="tracking-input" required data-i18n-placeholder="track_placeholder" placeholder="Contoh: BM-2026-089 atau 80154" class="w-full sm:flex-1 h-12 text-sm px-5 rounded-full border border-gray-300 focus:outline-none focus:ring-2 focus:ring-brandOrange transition">
+            <form id="tracking-form" class="flex flex-col sm:flex-row items-center gap-3 max-w-xl mx-auto">
+                <input type="text" id="tracking-input" required data-i18n-placeholder="track_placeholder" placeholder="Contoh: BM-2026-089 atau 80154" class="w-full sm:flex-1 h-12 text-sm px-5 rounded-full bg-brandCream border border-brandBlue/15 focus:outline-none focus:ring-2 focus:ring-brandOrange transition">
                 <div class="morph-btn-wrap w-full sm:w-auto">
-                    <button type="submit" id="tracking-submit-btn" data-state="idle" class="morph-btn btn-navy font-bold text-sm w-full sm:w-[152px]">
+                    <button type="submit" id="tracking-submit-btn" data-state="idle" class="morph-btn btn-navy font-bold text-sm w-full sm:w-[158px]">
                         <span class="morph-label" data-i18n="track_btn">Lacak Status</span>
                         <span class="morph-spinner" aria-hidden="true"><span class="morph-ring"></span></span>
                         <span class="morph-success">
@@ -983,29 +1181,38 @@
                 </div>
             </form>
 
-            <div id="tracking-result" class="hidden mt-6 p-4 rounded-2xl max-w-lg mx-auto text-left border"></div>
+            <div id="tracking-result" class="hidden mt-6 p-4 rounded-2xl max-w-xl mx-auto text-left border"></div>
         </div>
     </section>
 
-    <!-- TESTIMONI KLIEN KORPORAT (STAGGER 40ms) -->
-    <section id="testimoni" class="py-20 bg-gray-50">
+    <!-- =========================================================
+         05 / KEPERCAYAAN MITRA (EDITORIAL TESTIMONIALS)
+         ========================================================= -->
+    <section id="testimoni" class="py-20 sm:py-24 bg-brandCream border-b border-brandBlue/10">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-2xl mx-auto mb-14">
-                <span data-i18n="testi_eyebrow" class="text-brandOrange font-bold text-xs uppercase tracking-wider">Social Proof</span>
-                <h2 data-i18n="testi_title" class="text-3xl font-bold text-brandBlue mt-1">Ulasan &amp; Kepercayaan Mitra Industri</h2>
-                <p data-i18n="testi_subtitle" class="text-gray-600 text-sm mt-2">Bukti dedikasi layanan operasional harian yang kami hadirkan untuk para praktisi supply chain dan manufaktur.</p>
+            <div class="max-w-2xl mb-14">
+                <span data-i18n="sec_05_label" class="editorial-kicker text-brandOrange block mb-3">05 / KEPERCAYAAN MITRA</span>
+                <h2 data-i18n="testi_title" class="font-display text-3xl sm:text-4xl font-extrabold text-brandBlue tracking-tight">
+                    Ulasan &amp; Kepercayaan Mitra Industri
+                </h2>
+                <p data-i18n="testi_subtitle" class="text-gray-600 text-sm sm:text-base mt-3">
+                    Bukti dedikasi layanan operasional harian yang kami hadirkan untuk para praktisi supply chain dan manufaktur.
+                </p>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8" data-stagger-group>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-7" data-stagger-group>
                 <!-- Testimoni 1 -->
-                <div data-stagger-item style="--i:0" class="bg-white p-8 rounded-2xl border border-gray-200 shadow-sm flex flex-col justify-between">
+                <div data-stagger-item style="--i:0" class="bg-white p-8 rounded-3xl border border-brandBlue/10 flex flex-col justify-between">
                     <div>
-                        <div class="flex text-amber-400 mb-4">★★★★★</div>
-                        <p data-i18n="testi_1_quote" class="text-sm text-gray-700 italic leading-relaxed mb-6">
+                        <div class="flex items-center justify-between mb-5">
+                            <span class="text-amber-400 tracking-widest text-sm">★★★★★</span>
+                            <span class="font-mono text-[11px] font-bold text-gray-400">01</span>
+                        </div>
+                        <p data-i18n="testi_1_quote" class="text-sm text-gray-700 leading-relaxed mb-7">
                             "Ritase pengiriman komponen tier-1 dari kawasan Cikarang ke Karawang berjalan konsisten. Koordinasi driver sangat disiplin terhadap APD dan prosedur K3 saat muat di pabrik kami."
                         </p>
                     </div>
-                    <div class="border-t border-gray-100 pt-4 flex items-center space-x-3">
+                    <div class="border-t border-brandBlue/10 pt-4 flex items-center space-x-3">
                         <div class="w-10 h-10 rounded-full bg-brandBlue text-white font-bold flex items-center justify-center text-xs shrink-0">LOG</div>
                         <div>
                             <h4 data-i18n="testi_1_role" class="font-bold text-xs text-brandBlue">Logistics Section Head</h4>
@@ -1015,14 +1222,17 @@
                 </div>
 
                 <!-- Testimoni 2 -->
-                <div data-stagger-item style="--i:1" class="bg-white p-8 rounded-2xl border border-gray-200 shadow-sm flex flex-col justify-between">
+                <div data-stagger-item style="--i:1" class="bg-white p-8 rounded-3xl border border-brandBlue/10 flex flex-col justify-between">
                     <div>
-                        <div class="flex text-amber-400 mb-4">★★★★★</div>
-                        <p data-i18n="testi_2_quote" class="text-sm text-gray-700 italic leading-relaxed mb-6">
+                        <div class="flex items-center justify-between mb-5">
+                            <span class="text-amber-400 tracking-widest text-sm">★★★★★</span>
+                            <span class="font-mono text-[11px] font-bold text-gray-400">02</span>
+                        </div>
+                        <p data-i18n="testi_2_quote" class="text-sm text-gray-700 leading-relaxed mb-7">
                             "Unit CDD Long Wingbox selalu dalam kondisi bersih dan terawat. Sangat membantu menjaga kargo sparepart paletan tetap aman dari cuaca dan debu jalan raya."
                         </p>
                     </div>
-                    <div class="border-t border-gray-100 pt-4 flex items-center space-x-3">
+                    <div class="border-t border-brandBlue/10 pt-4 flex items-center space-x-3">
                         <div class="w-10 h-10 rounded-full bg-brandOrange text-white font-bold flex items-center justify-center text-xs shrink-0">SCM</div>
                         <div>
                             <h4 data-i18n="testi_2_role" class="font-bold text-xs text-brandBlue">Supply Chain Coordinator</h4>
@@ -1032,14 +1242,17 @@
                 </div>
 
                 <!-- Testimoni 3 -->
-                <div data-stagger-item style="--i:2" class="bg-white p-8 rounded-2xl border border-gray-200 shadow-sm flex flex-col justify-between">
+                <div data-stagger-item style="--i:2" class="bg-white p-8 rounded-3xl border border-brandBlue/10 flex flex-col justify-between">
                     <div>
-                        <div class="flex text-amber-400 mb-4">★★★★★</div>
-                        <p data-i18n="testi_3_quote" class="text-sm text-gray-700 italic leading-relaxed mb-6">
+                        <div class="flex items-center justify-between mb-5">
+                            <span class="text-amber-400 tracking-widest text-sm">★★★★★</span>
+                            <span class="font-mono text-[11px] font-bold text-gray-400">03</span>
+                        </div>
+                        <p data-i18n="testi_3_quote" class="text-sm text-gray-700 leading-relaxed mb-7">
                             "Respon penawaran kontrak cepat dan fleksibel saat kami membutuhkan armada tambahan mendadak untuk pengiriman pasokan darurat antar kawasan industri."
                         </p>
                     </div>
-                    <div class="border-t border-gray-100 pt-4 flex items-center space-x-3">
+                    <div class="border-t border-brandBlue/10 pt-4 flex items-center space-x-3">
                         <div class="w-10 h-10 rounded-full bg-brandBlue text-white font-bold flex items-center justify-center text-xs shrink-0">OPS</div>
                         <div>
                             <h4 data-i18n="testi_3_role" class="font-bold text-xs text-brandBlue">Plant Operations Lead</h4>
@@ -1051,24 +1264,30 @@
         </div>
     </section>
 
-    <!-- FORMULIR RFQ DENGAN SPRING FLEET CHIPS & MORPH SUBMIT BUTTON -->
-    <section id="rfq" class="py-16 bg-white border-t border-gray-200">
+    <!-- =========================================================
+         06 / PERMINTAAN PENAWARAN (RFQ + SPRING CHIPS + MORPH)
+         ========================================================= -->
+    <section id="rfq" class="py-20 sm:py-24 bg-white border-b border-brandBlue/10">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-8">
-                <span data-i18n="rfq_eyebrow" class="text-brandOrange font-bold text-xs uppercase tracking-wider">Fast Quotation</span>
-                <h2 data-i18n="rfq_title" class="text-3xl font-bold text-brandBlue mt-1">Minta Estimasi Tarif Pengiriman</h2>
-                <p data-i18n="rfq_subtitle" class="text-gray-600 text-sm mt-2">Isi detail kebutuhan rute pengiriman industri Anda. Data penawaran akan langsung tercatat dan terhubung ke WhatsApp resmi operasional.</p>
+            <div class="text-center mb-10">
+                <span data-i18n="sec_06_label" class="editorial-kicker text-brandOrange block mb-3">06 / PERMINTAAN PENAWARAN</span>
+                <h2 data-i18n="rfq_title" class="font-display text-3xl sm:text-4xl font-extrabold text-brandBlue tracking-tight">
+                    Minta Estimasi Tarif Pengiriman
+                </h2>
+                <p data-i18n="rfq_subtitle" class="text-gray-600 text-sm sm:text-base mt-3 max-w-2xl mx-auto">
+                    Isi detail kebutuhan rute pengiriman industri Anda. Data penawaran akan langsung tercatat dan terhubung ke WhatsApp resmi operasional.
+                </p>
             </div>
 
-            <form id="rfq-form" class="bg-gray-50 p-6 sm:p-8 rounded-3xl border border-gray-200 shadow-sm space-y-5">
+            <form id="rfq-form" class="bg-brandCream p-6 sm:p-9 rounded-3xl border border-brandBlue/10 space-y-5">
                 <div>
-                    <label for="rfq-name" data-i18n="rfq_name_label" class="block text-xs font-semibold text-gray-700 mb-1.5">Nama Perusahaan / PIC *</label>
-                    <input type="text" id="rfq-name" required data-i18n-placeholder="rfq_name_ph" placeholder="PT / Bpk. ..." class="w-full text-sm px-4 py-2.5 rounded-xl bg-white border border-gray-300 focus:outline-none focus:ring-2 focus:ring-brandOrange">
+                    <label for="rfq-name" data-i18n="rfq_name_label" class="block text-xs font-bold uppercase tracking-wider text-brandBlue/75 mb-2">Nama Perusahaan / PIC *</label>
+                    <input type="text" id="rfq-name" required data-i18n-placeholder="rfq_name_ph" placeholder="PT / Bpk. ..." class="w-full text-sm px-4 py-3 rounded-xl bg-white border border-brandBlue/15 focus:outline-none focus:ring-2 focus:ring-brandOrange">
                 </div>
 
-                <!-- Spring Tactile Fleet Selector Chips (Synced with select#rfq-armada) -->
+                <!-- Spring Tactile Fleet Selector Chips -->
                 <div>
-                    <label for="rfq-armada" data-i18n="rfq_fleet_label" class="block text-xs font-semibold text-gray-700 mb-2">Pilihan Unit Armada *</label>
+                    <label for="rfq-armada" data-i18n="rfq_fleet_label" class="block text-xs font-bold uppercase tracking-wider text-brandBlue/75 mb-2">Pilihan Unit Armada *</label>
                     <select id="rfq-armada" class="sr-only" tabindex="-1" aria-hidden="true">
                         <option value="CDD Long Wingbox" data-i18n="rfq_opt_1">Truck CDD Long Wingbox</option>
                         <option value="Engkel Box" data-i18n="rfq_opt_2">Engkel Box</option>
@@ -1085,22 +1304,22 @@
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                        <label for="rfq-origin" data-i18n="rfq_origin_label" class="block text-xs font-semibold text-gray-700 mb-1.5">Titik Asal Muat (Origin) *</label>
-                        <input type="text" id="rfq-origin" required data-i18n-placeholder="rfq_origin_ph" placeholder="Contoh: Kawasan MM2100 Cikarang" class="w-full text-sm px-4 py-2.5 rounded-xl bg-white border border-gray-300 focus:outline-none focus:ring-2 focus:ring-brandOrange">
+                        <label for="rfq-origin" data-i18n="rfq_origin_label" class="block text-xs font-bold uppercase tracking-wider text-brandBlue/75 mb-2">Titik Asal Muat (Origin) *</label>
+                        <input type="text" id="rfq-origin" required data-i18n-placeholder="rfq_origin_ph" placeholder="Contoh: Kawasan MM2100 Cikarang" class="w-full text-sm px-4 py-3 rounded-xl bg-white border border-brandBlue/15 focus:outline-none focus:ring-2 focus:ring-brandOrange">
                     </div>
                     <div>
-                        <label for="rfq-destination" data-i18n="rfq_dest_label" class="block text-xs font-semibold text-gray-700 mb-1.5">Titik Tujuan Bongkar (Destination) *</label>
-                        <input type="text" id="rfq-destination" required data-i18n-placeholder="rfq_dest_ph" placeholder="Contoh: KIIC Karawang Barat" class="w-full text-sm px-4 py-2.5 rounded-xl bg-white border border-gray-300 focus:outline-none focus:ring-2 focus:ring-brandOrange">
+                        <label for="rfq-destination" data-i18n="rfq_dest_label" class="block text-xs font-bold uppercase tracking-wider text-brandBlue/75 mb-2">Titik Tujuan Bongkar (Destination) *</label>
+                        <input type="text" id="rfq-destination" required data-i18n-placeholder="rfq_dest_ph" placeholder="Contoh: KIIC Karawang Barat" class="w-full text-sm px-4 py-3 rounded-xl bg-white border border-brandBlue/15 focus:outline-none focus:ring-2 focus:ring-brandOrange">
                     </div>
                 </div>
 
                 <div>
-                    <label for="rfq-notes" data-i18n="rfq_notes_label" class="block text-xs font-semibold text-gray-700 mb-1.5">Keterangan Tambahan / Jenis Muatan</label>
-                    <textarea id="rfq-notes" rows="2" data-i18n-placeholder="rfq_notes_ph" placeholder="Contoh: Muatan sparepart otomotif palet, estimasi 2 ritase/minggu" class="w-full text-sm px-4 py-2.5 rounded-xl bg-white border border-gray-300 focus:outline-none focus:ring-2 focus:ring-brandOrange"></textarea>
+                    <label for="rfq-notes" data-i18n="rfq_notes_label" class="block text-xs font-bold uppercase tracking-wider text-brandBlue/75 mb-2">Keterangan Tambahan / Jenis Muatan</label>
+                    <textarea id="rfq-notes" rows="2" data-i18n-placeholder="rfq_notes_ph" placeholder="Contoh: Muatan sparepart otomotif palet, estimasi 2 ritase/minggu" class="w-full text-sm px-4 py-3 rounded-xl bg-white border border-brandBlue/15 focus:outline-none focus:ring-2 focus:ring-brandOrange"></textarea>
                 </div>
 
                 <!-- Morph Button: Idle Pill -> Circular Spinner -> Success Pill -->
-                <div class="morph-btn-wrap pt-1">
+                <div class="morph-btn-wrap pt-2">
                     <button type="submit" id="rfq-submit-btn" data-state="idle" class="morph-btn btn-primary w-full font-bold text-sm">
                         <span class="morph-label" data-i18n="rfq_submit_btn">Kirim Permintaan Tarif via WhatsApp</span>
                         <span class="morph-spinner" aria-hidden="true"><span class="morph-ring"></span></span>
@@ -1114,83 +1333,53 @@
         </div>
     </section>
 
-    <!-- KLIEN KAMI SECTION (STAGGER 40ms) -->
-    <section id="klien" class="py-16 bg-white border-t border-b border-gray-100">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <h3 data-i18n="clients_title" class="text-xs font-bold uppercase tracking-widest text-gray-400 mb-10">
-                Telah Dipercaya Oleh Berbagai Perusahaan Terkemuka
-            </h3>
-            
-            <div class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-7 gap-8 items-center justify-items-center" data-stagger-group>
-                <div data-stagger-item style="--i:0" class="h-12 flex items-center justify-center">
-                    <img src="images/logo-ahm.png" alt="Logo PT. AHM" class="max-h-full max-w-full object-contain" loading="lazy">
-                </div>
-                <div data-stagger-item style="--i:1" class="h-12 flex items-center justify-center">
-                    <img src="images/logo-yamaha.png" alt="Logo Yamaha" class="max-h-full max-w-full object-contain" loading="lazy">
-                </div>
-                <div data-stagger-item style="--i:2" class="h-12 flex items-center justify-center">
-                    <img src="images/logo-suzuki.png" alt="Logo Suzuki" class="max-h-full max-w-full object-contain" loading="lazy">
-                </div>
-                <div data-stagger-item style="--i:3" class="h-12 flex items-center justify-center">
-                    <img src="images/logo-kawasaki.png" alt="Logo Kawasaki" class="max-h-full max-w-full object-contain" loading="lazy">
-                </div>
-                <div data-stagger-item style="--i:4" class="h-12 flex items-center justify-center">
-                    <img src="images/logo-toyota.png" alt="Logo Toyota" class="max-h-full max-w-full object-contain" loading="lazy">
-                </div>
-                <div data-stagger-item style="--i:5" class="h-12 flex items-center justify-center">
-                    <img src="images/logo-daihatsu.png" alt="Logo Daihatsu" class="max-h-full max-w-full object-contain" loading="lazy">
-                </div>
-                <div data-stagger-item style="--i:6" class="h-12 flex items-center justify-center">
-                    <img src="images/Mitsubishi-logo.png" alt="Logo Mitsubishi" class="max-h-full max-w-full object-contain" loading="lazy">
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- KONTAK SECTION -->
-    <section id="kontak" class="py-20 bg-white">
+    <!-- =========================================================
+         07 / HUB OPERASIONAL (KONTAK & LOKASI)
+         ========================================================= -->
+    <section id="kontak" class="py-20 sm:py-24 bg-brandCream">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="bg-brandBlue text-white rounded-3xl p-6 sm:p-8 md:p-12 shadow-xl grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
-                <div>
-                    <h2 data-i18n="contact_title" class="text-3xl font-bold mb-4">Mulai Kerja Sama Dengan Kami</h2>
-                    <p data-i18n="contact_desc" class="text-gray-300 mb-8">Butuh penawaran harga kontrak pengiriman atau informasi ketersediaan rute? Hubungi tim admin &amp; operasional kami.</p>
+            <div class="bg-brandMidnight text-white rounded-3xl p-6 sm:p-10 md:p-12 shadow-xl grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                <div class="lg:col-span-6">
+                    <span data-i18n="sec_07_label" class="editorial-kicker text-brandOrange block mb-3">07 / HUB OPERASIONAL</span>
+                    <h2 data-i18n="contact_title" class="font-display text-3xl sm:text-4xl font-extrabold mb-4 tracking-tight">Mulai Kerja Sama Dengan Kami</h2>
+                    <p data-i18n="contact_desc" class="text-gray-300 text-sm sm:text-base mb-8 leading-relaxed">Butuh penawaran harga kontrak pengiriman atau informasi ketersediaan rute? Hubungi tim admin &amp; operasional kami.</p>
                     
-                    <div class="space-y-5 text-sm">
-                        <div class="flex items-start space-x-4">
-                            <span class="text-brandOrange text-xl">📞</span>
+                    <div class="divide-y divide-white/10 text-sm">
+                        <div class="py-4 first:pt-0 flex items-start gap-4">
+                            <span class="text-brandOrange text-lg shrink-0">📞</span>
                             <div>
-                                <h4 data-i18n="contact_phone_label" class="font-bold">Telepon Kantor</h4>
-                                <a href="tel:02189907478" class="text-gray-300 hover:text-white transition">(021) 89907478</a>
+                                <h4 data-i18n="contact_phone_label" class="font-bold text-xs uppercase tracking-wider text-gray-400">Telepon Kantor</h4>
+                                <a href="tel:02189907478" class="text-white hover:text-brandOrange transition font-medium mt-0.5 inline-block">(021) 89907478</a>
                             </div>
                         </div>
-                        <div class="flex items-start space-x-4">
-                            <span class="text-brandOrange text-xl">💬</span>
+                        <div class="py-4 flex items-start gap-4">
+                            <span class="text-brandOrange text-lg shrink-0">💬</span>
                             <div>
-                                <h4 data-i18n="contact_wa_label" class="font-bold">WhatsApp Bisnis</h4>
-                                <div class="space-y-0.5 text-gray-300">
-                                    <p><a href="https://wa.me/6281211345055?text=Halo%20CV.%20Bagasmandiri" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">0812-1134-5055</a> &bull; <a href="https://wa.me/6285716327656?text=Halo%20CV.%20Bagasmandiri" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">0857-1632-7656</a></p>
+                                <h4 data-i18n="contact_wa_label" class="font-bold text-xs uppercase tracking-wider text-gray-400">WhatsApp Bisnis</h4>
+                                <div class="space-y-0.5 text-white mt-0.5">
+                                    <p><a href="https://wa.me/6281211345055?text=Halo%20CV.%20Bagasmandiri" target="_blank" rel="noopener noreferrer" class="hover:text-brandOrange transition font-medium">0812-1134-5055</a> &bull; <a href="https://wa.me/6285716327656?text=Halo%20CV.%20Bagasmandiri" target="_blank" rel="noopener noreferrer" class="hover:text-brandOrange transition font-medium">0857-1632-7656</a></p>
                                     <p class="text-gray-400 text-xs"><span data-i18n="contact_wa_alt">Alternatif:</span> <a href="https://wa.me/6285888240976?text=Halo%20CV.%20Bagasmandiri" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">0858-8824-0976</a></p>
                                 </div>
                             </div>
                         </div>
-                        <div class="flex items-start space-x-4">
-                            <span class="text-brandOrange text-xl">📧</span>
+                        <div class="py-4 flex items-start gap-4">
+                            <span class="text-brandOrange text-lg shrink-0">📧</span>
                             <div>
-                                <h4 data-i18n="contact_email_label" class="font-bold">Email Resmi</h4>
-                                <a href="mailto:bagasmandiri39@gmail.com" class="text-gray-300 hover:text-white transition break-all">bagasmandiri39@gmail.com</a>
+                                <h4 data-i18n="contact_email_label" class="font-bold text-xs uppercase tracking-wider text-gray-400">Email Resmi</h4>
+                                <a href="mailto:bagasmandiri39@gmail.com" class="text-white hover:text-brandOrange transition break-all font-medium mt-0.5 inline-block">bagasmandiri39@gmail.com</a>
                             </div>
                         </div>
-                        <div class="flex items-start space-x-4">
-                            <span class="text-brandOrange text-xl">📍</span>
+                        <div class="py-4 last:pb-0 flex items-start gap-4">
+                            <span class="text-brandOrange text-lg shrink-0">📍</span>
                             <div>
-                                <h4 data-i18n="contact_office_label" class="font-bold">Kantor Operasional</h4>
-                                <p class="text-gray-300">Jalan Melati XI No.39, Taman Sari, Lippo Cikarang, Kabupaten Bekasi, Jawa Barat 17530</p>
+                                <h4 data-i18n="contact_office_label" class="font-bold text-xs uppercase tracking-wider text-gray-400">Kantor Operasional</h4>
+                                <p class="text-gray-200 mt-0.5 leading-relaxed">Jalan Melati XI No.39, Taman Sari, Lippo Cikarang, Kabupaten Bekasi, Jawa Barat 17530</p>
                             </div>
                         </div>
                     </div>
                 </div>
 
-                <div class="flex flex-col items-stretch justify-center bg-white/5 p-5 sm:p-6 rounded-2xl border border-white/10">
+                <div class="lg:col-span-6 flex flex-col items-stretch justify-center bg-white/[0.04] p-5 sm:p-6 rounded-2xl border border-white/10">
                     <!-- Google Maps Embed -->
                     <iframe 
                         src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d495.66615601643116!2d107.1373699977994!3d-6.351402332062754!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e699a37944d006d%3A0xf5002d0a3f092a50!2sCv.Bagas%20mandiri!5e0!3m2!1sid!2sid!4v1784084039471!5m2!1sid!2sid" 
@@ -1225,12 +1414,12 @@
     </section>
 
     <!-- FOOTER + REDUCED MOTION TOGGLE (08/08) -->
-    <footer class="bg-gray-950 text-gray-400 py-8 border-t border-gray-900 text-xs">
+    <footer class="bg-brandMidnight text-gray-400 py-8 border-t border-white/10 text-xs">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
             <p data-i18n="footer_copyright">&copy; 2026 CV. Bagasmandiri. All Rights Reserved.</p>
 
             <!-- Accessible Reduced Motion Spring Toggle -->
-            <div class="inline-flex items-center gap-3 bg-gray-900 border border-gray-800 px-3.5 py-1.5 rounded-full">
+            <div class="inline-flex items-center gap-3 bg-white/[0.05] border border-white/10 px-3.5 py-1.5 rounded-full">
                 <span data-i18n="reduced_motion_label" class="text-gray-300 font-medium text-[11px]">Kurangi gerakan</span>
                 <button id="reduced-motion-toggle" type="button" role="switch" aria-checked="false" aria-label="Kurangi gerakan" class="spring-toggle focus:outline-none focus:ring-2 focus:ring-brandOrange">
                     <span class="spring-toggle-thumb"></span>
@@ -1252,7 +1441,7 @@
     <!-- MULTI-LANGUAGE DICTIONARY & ENGINE -->
     <script src="translations.js"></script>
 
-    <!-- SCRIPTS INTERAKTIF & 8 MOTION WORDS ENGINE -->
+    <!-- INTERACTIVE 3D GLOBE + 8 MOTION WORDS ENGINE -->
     <script>
         // ============================================================
         // 0. REDUCED MOTION ENGINE (08/08)
@@ -1268,6 +1457,7 @@
             document.documentElement.classList.toggle('reduce-motion', enabled);
             if (rmToggle) rmToggle.setAttribute('aria-checked', enabled ? 'true' : 'false');
             if (persist) localStorage.setItem('bm_reduce_motion', enabled ? '1' : '0');
+            window.dispatchEvent(new CustomEvent('bmReducedMotionChanged', { detail: { enabled } }));
         }
 
         const savedRM = localStorage.getItem('bm_reduce_motion');
@@ -1283,6 +1473,420 @@
                 setReducedMotion(e.matches, false);
             }
         });
+
+        // ============================================================
+        // 0B. INTERACTIVE 3D DOTTED SPINNING GLOBE (PURE CANVAS)
+        //     Highlights Japan, South Korea, China -> Indonesia Hub
+        // ============================================================
+        (function initBagasmandiriGlobe() {
+            const canvas = document.getElementById('bm-globe-canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            const DEG = Math.PI / 180;
+
+            // Simplified accurate landmass polygons (lon, lat) for crisp dotted continents
+            const LAND_POLYGONS = [
+                // Eurasia & China & India & Indochina
+                [[30,70],[60,72],[105,74],[140,68],[162,60],[142,52],[135,44],[129,40],[124,40],[121,37],[122,31],[120,25],[114,22],[108,20],[109,12],[104,10],[102,13],[100,6],[103,1],[98,10],[96,17],[90,22],[85,20],[80,10],[77,8],[72,20],[68,24],[60,25],[50,29],[44,13],[36,28],[35,36],[26,38],[16,40],[10,44],[2,43],[-9,37],[-9,43],[0,49],[8,54],[14,55],[24,60],[30,70]],
+                // Korean Peninsula
+                [[125,40],[129,40],[129.5,35.2],[126.2,34.8],[125.5,38]],
+                // Japan (Honshu, Hokkaido, Kyushu)
+                [[130,31],[134,34],[140.5,35.5],[141.5,41],[145,44],[141,45],[139.5,40],[136,37],[131,34]],
+                // Taiwan & Philippines
+                [[120,22],[122,25],[121.8,22]],
+                [[120,18],[123,14],[126,7],[122,7],[120,14]],
+                // Sumatra
+                [[95.2,5.5],[99.5,2.5],[104.5,-2],[105.8,-5.8],[103.5,-5.5],[99,-1],[95.5,3]],
+                // Java & Bali & Nusa Tenggara
+                [[105.2,-6.0],[114.6,-7.8],[119.5,-8.5],[114.4,-8.7],[106.2,-7.3]],
+                // Kalimantan (Borneo)
+                [[109,1.5],[117.5,6.5],[119,1],[116,-3.5],[111,-3.2],[109,-1]],
+                // Sulawesi
+                [[119,-5.2],[121.5,-4],[125,1.5],[121,1],[119,-1.5]],
+                // Papua
+                [[131,-1],[141,-2.5],[148,-9.5],[139,-8],[134,-4]],
+                // Australia
+                [[114,-22],[130,-12],[142,-11],[153,-28],[149,-37],[138,-35],[115,-34]],
+                // Africa
+                [[-17,15],[-6,35],[10,37],[32,31],[43,12],[51,11],[40,-10],[32,-26],[20,-35],[12,-16],[9,4],[-8,5],[-17,15]],
+                // North America
+                [[-165,65],[-130,70],[-95,68],[-60,47],[-75,35],[-81,25],[-97,22],[-84,10],[-105,20],[-117,32],[-125,49],[-150,60]],
+                // South America
+                [[-80,10],[-62,10],[-35,-6],[-40,-22],[-58,-38],[-68,-54],[-74,-46],[-71,-18],[-81,-5]]
+            ];
+
+            function pointInPoly(lon, lat, poly) {
+                let inside = false;
+                for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+                    const xi = poly[i][0], yi = poly[i][1];
+                    const xj = poly[j][0], yj = poly[j][1];
+                    const intersect = ((yi > lat) !== (yj > lat)) &&
+                        (lon < (xj - xi) * (lat - yi) / (yj - yi + 1e-9) + xi);
+                    if (intersect) inside = !inside;
+                }
+                return inside;
+            }
+
+            function isLand(lat, lon) {
+                for (let p = 0; p < LAND_POLYGONS.length; p++) {
+                    if (pointInPoly(lon, lat, LAND_POLYGONS[p])) return true;
+                }
+                return false;
+            }
+
+            function latLonToVec(lat, lon, r = 1) {
+                const phi = (90 - lat) * DEG;
+                const theta = (lon + 180) * DEG;
+                return {
+                    x: -r * Math.sin(phi) * Math.cos(theta),
+                    y:  r * Math.cos(phi),
+                    z:  r * Math.sin(phi) * Math.sin(theta)
+                };
+            }
+
+            // Generate Fibonacci sphere dots
+            const TOTAL_DOTS = 1150;
+            const dots = [];
+            const goldenAngle = Math.PI * (3 - Math.sqrt(5));
+            for (let i = 0; i < TOTAL_DOTS; i++) {
+                const y = 1 - (i / (TOTAL_DOTS - 1)) * 2;
+                const radiusAtY = Math.sqrt(Math.max(0, 1 - y * y));
+                const theta = goldenAngle * i;
+                const x = Math.cos(theta) * radiusAtY;
+                const z = Math.sin(theta) * radiusAtY;
+                const lat = Math.asin(y) / DEG;
+                let lon = Math.atan2(z, -x) / DEG - 180;
+                if (lon < -180) lon += 360;
+                if (lon > 180) lon -= 360;
+                const land = isLand(lat, lon);
+                const isEastAsiaHub = land && lon >= 94 && lon <= 148 && lat >= -12 && lat <= 46;
+                dots.push({ x, y, z, land, isEastAsiaHub });
+            }
+
+            // Partner origins & West Java Industrial Hub
+            const NODES = {
+                hub: { lat: -6.35, lon: 107.14, label: 'Bekasi · Karawang', isHub: true },
+                jp:  { lat: 35.68, lon: 139.69, label: 'Japan', isHub: false },
+                kr:  { lat: 37.56, lon: 126.97, label: 'Korea', isHub: false },
+                cn:  { lat: 31.23, lon: 121.47, label: 'China', isHub: false }
+            };
+            Object.values(NODES).forEach((n) => {
+                n.vec = latLonToVec(n.lat, n.lon, 1);
+            });
+
+            // Build curved great-circle arcs converging into Bekasi–Karawang Hub
+            function buildArc(fromVec, toVec, steps = 32, lift = 0.17) {
+                const pts = [];
+                for (let i = 0; i <= steps; i++) {
+                    const t = i / steps;
+                    const x = fromVec.x * (1 - t) + toVec.x * t;
+                    const y = fromVec.y * (1 - t) + toVec.y * t;
+                    const z = fromVec.z * (1 - t) + toVec.z * t;
+                    const len = Math.hypot(x, y, z) || 1;
+                    const alt = 1 + Math.sin(t * Math.PI) * lift;
+                    pts.push({ x: (x / len) * alt, y: (y / len) * alt, z: (z / len) * alt });
+                }
+                return pts;
+            }
+
+            const ARCS = [
+                { key: 'jp', pts: buildArc(NODES.jp.vec, NODES.hub.vec, 34, 0.19), offset: 0.0 },
+                { key: 'kr', pts: buildArc(NODES.kr.vec, NODES.hub.vec, 32, 0.16), offset: 0.33 },
+                { key: 'cn', pts: buildArc(NODES.cn.vec, NODES.hub.vec, 30, 0.13), offset: 0.66 }
+            ];
+
+            // Camera rotation state (rotY aligns target longitude to face front +Z)
+            function lonToRotY(lon) {
+                return (90 - (lon + 180)) * DEG;
+            }
+
+            const FOCUS_TARGETS = {
+                hub: { rotY: lonToRotY(118), rotX: 0.24 },
+                jp:  { rotY: lonToRotY(130), rotX: 0.42 },
+                kr:  { rotY: lonToRotY(122), rotX: 0.42 },
+                cn:  { rotY: lonToRotY(116), rotX: 0.36 }
+            };
+
+            let rotY = FOCUS_TARGETS.hub.rotY;
+            let rotX = FOCUS_TARGETS.hub.rotX;
+            let targetRotY = null;
+            let targetRotX = null;
+            let activeFocus = 'hub';
+            let isDragging = false;
+            let lastPtrX = 0;
+            let lastPtrY = 0;
+            let velY = 0;
+            let pulseTime = 0;
+            let cssSize = 360;
+
+            function resizeCanvas() {
+                const rect = canvas.getBoundingClientRect();
+                cssSize = Math.max(240, Math.min(rect.width || 360, 440));
+                const dpr = Math.min(window.devicePixelRatio || 1, 2);
+                canvas.width = Math.round(cssSize * dpr);
+                canvas.height = Math.round(cssSize * dpr);
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            }
+
+            function project(vec, cx, cy, R) {
+                // Rotate around Y then X
+                const cosY = Math.cos(rotY), sinY = Math.sin(rotY);
+                const x1 = vec.x * cosY + vec.z * sinY;
+                const z1 = -vec.x * sinY + vec.z * cosY;
+
+                const cosX = Math.cos(rotX), sinX = Math.sin(rotX);
+                const y2 = vec.y * cosX - z1 * sinX;
+                const z2 = vec.y * sinX + z1 * cosX;
+
+                return {
+                    sx: cx + x1 * R,
+                    sy: cy - y2 * R,
+                    z: z2
+                };
+            }
+
+            function drawFrame() {
+                const w = cssSize;
+                const h = cssSize;
+                const cx = w / 2;
+                const cy = h / 2;
+                const R = w * 0.41;
+
+                ctx.clearRect(0, 0, w, h);
+
+                // Subtle sphere body + atmospheric rim glow
+                const bgGrad = ctx.createRadialGradient(cx - R * 0.28, cy - R * 0.28, R * 0.1, cx, cy, R);
+                bgGrad.addColorStop(0, 'rgba(24, 62, 108, 0.45)');
+                bgGrad.addColorStop(0.72, 'rgba(9, 30, 56, 0.72)');
+                bgGrad.addColorStop(1, 'rgba(5, 17, 32, 0.92)');
+                ctx.beginPath();
+                ctx.arc(cx, cy, R, 0, Math.PI * 2);
+                ctx.fillStyle = bgGrad;
+                ctx.fill();
+
+                ctx.beginPath();
+                ctx.arc(cx, cy, R, 0, Math.PI * 2);
+                ctx.strokeStyle = 'rgba(255, 255, 255, 0.14)';
+                ctx.lineWidth = 1;
+                ctx.stroke();
+
+                // Draw dots (back hemisphere faintly, front hemisphere sharply)
+                for (let i = 0; i < dots.length; i++) {
+                    const d = dots[i];
+                    const p = project(d, cx, cy, R);
+                    if (p.z < -0.15) continue;
+
+                    const depth = Math.max(0, (p.z + 0.15) / 1.15);
+                    if (d.land) {
+                        const rDot = d.isEastAsiaHub ? (1.2 + depth * 1.1) : (0.95 + depth * 0.85);
+                        ctx.beginPath();
+                        ctx.arc(p.sx, p.sy, rDot, 0, Math.PI * 2);
+                        ctx.fillStyle = d.isEastAsiaHub
+                            ? `rgba(255, 245, 238, ${0.32 + depth * 0.65})`
+                            : `rgba(186, 212, 242, ${0.14 + depth * 0.46})`;
+                        ctx.fill();
+                    } else if (p.z > 0.1) {
+                        ctx.beginPath();
+                        ctx.arc(p.sx, p.sy, 0.65, 0, Math.PI * 2);
+                        ctx.fillStyle = `rgba(148, 184, 224, ${0.06 + depth * 0.1})`;
+                        ctx.fill();
+                    }
+                }
+
+                // Draw Great-Circle Arcs converging into Bekasi-Karawang Hub
+                ARCS.forEach((arc) => {
+                    const isEmphasized = activeFocus === 'hub' || activeFocus === arc.key;
+                    ctx.beginPath();
+                    let started = false;
+                    const projectedPts = [];
+                    for (let i = 0; i < arc.pts.length; i++) {
+                        const p = project(arc.pts[i], cx, cy, R);
+                        projectedPts.push(p);
+                        if (p.z > -0.05) {
+                            if (!started) {
+                                ctx.moveTo(p.sx, p.sy);
+                                started = true;
+                            } else {
+                                ctx.lineTo(p.sx, p.sy);
+                            }
+                        } else {
+                            started = false;
+                        }
+                    }
+                    ctx.strokeStyle = isEmphasized
+                        ? 'rgba(224, 122, 95, 0.72)'
+                        : 'rgba(224, 122, 95, 0.28)';
+                    ctx.lineWidth = isEmphasized ? 1.8 : 1.1;
+                    ctx.stroke();
+
+                    // Moving luminous signal pulse traveling toward Indonesia hub
+                    if (!isReducedMotion()) {
+                        const t = (pulseTime * 0.28 + arc.offset) % 1;
+                        const idx = Math.min(projectedPts.length - 1, Math.floor(t * (projectedPts.length - 1)));
+                        const pp = projectedPts[idx];
+                        if (pp && pp.z > 0) {
+                            ctx.beginPath();
+                            ctx.arc(pp.sx, pp.sy, 3.0, 0, Math.PI * 2);
+                            ctx.fillStyle = '#FFE4D9';
+                            ctx.fill();
+                        }
+                    }
+                });
+
+                // Draw Nodes & Labels
+                Object.entries(NODES).forEach(([key, node]) => {
+                    const p = project(node.vec, cx, cy, R);
+                    if (p.z < 0.05) return;
+
+                    const alpha = Math.min(1, (p.z - 0.05) * 2.2);
+                    const isSelected = activeFocus === key;
+
+                    // Pulsing halo ring
+                    const ringPulse = isReducedMotion() ? 0.5 : (Math.sin(pulseTime * 3 + (node.isHub ? 0 : 1.5)) * 0.5 + 0.5);
+                    const ringRadius = (node.isHub ? 7 : 5) + ringPulse * (node.isHub ? 6 : 4);
+                    ctx.beginPath();
+                    ctx.arc(p.sx, p.sy, ringRadius, 0, Math.PI * 2);
+                    ctx.strokeStyle = node.isHub
+                        ? `rgba(224, 122, 95, ${(0.75 - ringPulse * 0.45) * alpha})`
+                        : `rgba(255, 255, 255, ${(0.55 - ringPulse * 0.35) * alpha})`;
+                    ctx.lineWidth = node.isHub ? 1.8 : 1.2;
+                    ctx.stroke();
+
+                    // Solid core dot
+                    ctx.beginPath();
+                    ctx.arc(p.sx, p.sy, node.isHub ? 4.4 : (isSelected ? 3.8 : 3.0), 0, Math.PI * 2);
+                    ctx.fillStyle = node.isHub
+                        ? `rgba(224, 122, 95, ${alpha})`
+                        : `rgba(255, 255, 255, ${alpha})`;
+                    ctx.fill();
+
+                    // Crisp editorial label pill
+                    ctx.font = `${node.isHub ? '700 10.5px' : '600 9.5px'} Inter, sans-serif`;
+                    const text = node.label;
+                    const tw = ctx.measureText(text).width;
+                    const offsetX = key === 'cn' ? -(tw + 14) : 9;
+                    const offsetY = node.isHub ? 14 : -8;
+                    const lx = p.sx + offsetX;
+                    const ly = p.sy + offsetY;
+
+                    ctx.fillStyle = node.isHub
+                        ? `rgba(224, 122, 95, ${0.92 * alpha})`
+                        : `rgba(7, 23, 41, ${0.84 * alpha})`;
+                    ctx.beginPath();
+                    ctx.roundRect(lx - 5, ly - 10, tw + 10, 15, 7);
+                    ctx.fill();
+
+                    if (!node.isHub) {
+                        ctx.strokeStyle = `rgba(255, 255, 255, ${0.22 * alpha})`;
+                        ctx.lineWidth = 0.8;
+                        ctx.stroke();
+                    }
+
+                    ctx.fillStyle = `rgba(255, 255, 255, ${alpha})`;
+                    ctx.fillText(text, lx, ly + 1);
+                });
+            }
+
+            // Smooth focus switcher (buttons & language change)
+            const focusPills = document.querySelectorAll('[data-globe-focus]');
+            function focusGlobe(key) {
+                if (!FOCUS_TARGETS[key]) key = 'hub';
+                activeFocus = key;
+                targetRotY = FOCUS_TARGETS[key].rotY;
+                targetRotX = FOCUS_TARGETS[key].rotX;
+                focusPills.forEach((btn) => {
+                    btn.classList.toggle('is-active', btn.dataset.globeFocus === key);
+                });
+                if (isReducedMotion()) {
+                    rotY = targetRotY;
+                    rotX = targetRotX;
+                    targetRotY = null;
+                    targetRotX = null;
+                    drawFrame();
+                }
+            }
+
+            focusPills.forEach((btn) => {
+                btn.addEventListener('click', () => focusGlobe(btn.dataset.globeFocus));
+            });
+
+            // React when visitor switches language (JP -> Japan, KO -> Korea, ZH -> China, ID/EN -> Hub)
+            window.addEventListener('bmLanguageChanged', (e) => {
+                const langMap = { ja: 'jp', ko: 'kr', zh: 'cn', id: 'hub', en: 'hub' };
+                focusGlobe(langMap[e.detail?.lang] || 'hub');
+            });
+
+            // Pointer drag interaction
+            canvas.addEventListener('pointerdown', (e) => {
+                isDragging = true;
+                targetRotY = null;
+                targetRotX = null;
+                lastPtrX = e.clientX;
+                lastPtrY = e.clientY;
+                canvas.setPointerCapture(e.pointerId);
+            });
+            canvas.addEventListener('pointermove', (e) => {
+                if (!isDragging) return;
+                const dx = e.clientX - lastPtrX;
+                const dy = e.clientY - lastPtrY;
+                lastPtrX = e.clientX;
+                lastPtrY = e.clientY;
+                rotY += dx * 0.008;
+                rotX = Math.max(-0.75, Math.min(0.85, rotX + dy * 0.006));
+                velY = dx * 0.005;
+                if (isReducedMotion()) drawFrame();
+            });
+            const endDrag = () => { isDragging = false; };
+            canvas.addEventListener('pointerup', endDrag);
+            canvas.addEventListener('pointercancel', endDrag);
+
+            // Animation loop (stops cleanly in Reduced Motion)
+            let rafId = null;
+            function tick() {
+                if (!isReducedMotion()) {
+                    pulseTime += 0.016;
+                    if (!isDragging) {
+                        if (targetRotY !== null && targetRotX !== null) {
+                            // Shortest angular path lerp
+                            let diffY = targetRotY - rotY;
+                            while (diffY > Math.PI) diffY -= Math.PI * 2;
+                            while (diffY < -Math.PI) diffY += Math.PI * 2;
+                            rotY += diffY * 0.08;
+                            rotX += (targetRotX - rotX) * 0.08;
+                            if (Math.abs(diffY) < 0.004 && Math.abs(targetRotX - rotX) < 0.004) {
+                                targetRotY = null;
+                                targetRotX = null;
+                            }
+                        } else {
+                            // Gentle continuous editorial rotation + inertia damping
+                            rotY += 0.0022 + velY;
+                            velY *= 0.92;
+                        }
+                    }
+                    drawFrame();
+                    rafId = requestAnimationFrame(tick);
+                } else {
+                    drawFrame();
+                    rafId = null;
+                }
+            }
+
+            window.addEventListener('bmReducedMotionChanged', () => {
+                if (!isReducedMotion() && !rafId) {
+                    rafId = requestAnimationFrame(tick);
+                } else {
+                    drawFrame();
+                }
+            });
+
+            resizeCanvas();
+            window.addEventListener('resize', () => {
+                resizeCanvas();
+                drawFrame();
+            });
+            drawFrame();
+            if (!isReducedMotion()) rafId = requestAnimationFrame(tick);
+        })();
 
         // ============================================================
         // 1. MOBILE DRAWER (EXIT ANIMATION: 250ms IN / 150ms OUT)
@@ -1317,7 +1921,7 @@
                     staggerObserver.unobserve(entry.target);
                 }
             });
-        }, { threshold: 0.12, rootMargin: '0px 0px -24px 0px' });
+        }, { threshold: 0.1, rootMargin: '0px 0px -20px 0px' });
 
         staggerGroups.forEach((group) => staggerObserver.observe(group));
 
@@ -1399,7 +2003,6 @@
         }
 
         function applyFleetFilter(filterKey) {
-            // 1. FIRST: snapshot current positions of currently visible cards
             const firstRects = new Map();
             fleetCards.forEach((card) => {
                 if (!card.classList.contains('hidden')) {
@@ -1419,7 +2022,6 @@
                 else if (match && !isHidden) staying.push(card);
             });
 
-            // 2. EXIT ANIMATION (150ms) for outgoing cards before collapsing them
             toHide.forEach((card) => card.classList.add('is-exiting'));
 
             const exitDelay = toHide.length > 0 ? 150 : 0;
@@ -1436,7 +2038,6 @@
                     setTimeout(() => card.classList.remove('is-entering'), 360 + idx * 40);
                 });
 
-                // 3. LAST + INVERT + PLAY (FLIP) for staying cards so they glide, never jump
                 if (!isReducedMotion()) {
                     staying.forEach((card) => {
                         const first = firstRects.get(card);
@@ -1447,7 +2048,7 @@
                         if (Math.abs(dx) > 1 || Math.abs(dy) > 1) {
                             card.style.transition = 'none';
                             card.style.transform = `translate3d(${dx}px, ${dy}px, 0)`;
-                            card.offsetHeight; // force reflow
+                            card.offsetHeight;
                             card.style.transition = 'transform 380ms cubic-bezier(0.22, 1.24, 0.36, 1)';
                             card.style.transform = 'translate3d(0, 0, 0)';
                             setTimeout(() => {
@@ -1469,7 +2070,6 @@
             });
         });
 
-        // Position indicator on initial load, resize, and language change
         function syncActiveFilterIndicator() {
             const active = filterTabs.find((t) => t.getAttribute('aria-selected') === 'true') || filterTabs[0];
             requestAnimationFrame(() => updateFilterIndicator(active));
@@ -1484,7 +2084,7 @@
         const FLEET_DATA = {
             '1': {
                 img: 'images/truk-isuzu.jpeg',
-                tagKey: 'fleet_1_tag',
+                tagKey: 'fleet_1_meta',
                 titleKey: 'fleet_1_title',
                 descKey: 'fleet_1_desc',
                 dim: '± 9.4m × 2.4m × 2.5m',
@@ -1495,7 +2095,7 @@
             },
             '2': {
                 img: 'images/truk-engkel-box.jpeg',
-                tagKey: 'fleet_2_tag',
+                tagKey: 'fleet_2_meta',
                 titleKey: 'fleet_2_title',
                 descKey: 'fleet_2_desc',
                 dim: '± 3.1m × 1.6m × 1.7m',
@@ -1506,7 +2106,7 @@
             },
             '3': {
                 img: 'images/mobil-box-kecil.jpeg',
-                tagKey: 'fleet_3_tag',
+                tagKey: 'fleet_3_meta',
                 titleKey: 'fleet_3_title',
                 descKey: 'fleet_3_desc',
                 dim: '± 2.4m × 1.5m × 1.3m',
@@ -1555,7 +2155,6 @@
                 return;
             }
 
-            // Shared-element FLIP: grow smoothly from tapped card's exact center & scale
             const dstRect = modalCard.getBoundingClientRect();
             const dx = (srcRect.left + srcRect.width / 2) - (dstRect.left + dstRect.width / 2);
             const dy = (srcRect.top + srcRect.height / 2) - (dstRect.top + dstRect.height / 2);
@@ -1565,7 +2164,7 @@
             modalCard.style.transition = 'none';
             modalCard.style.transform = `translate3d(${dx}px, ${dy}px, 0) scale(${sx}, ${sy})`;
             modalCard.style.opacity = '0.5';
-            modalCard.offsetHeight; // force reflow
+            modalCard.offsetHeight;
 
             modalCard.style.transition = 'transform 340ms cubic-bezier(0.22, 1.24, 0.36, 1), opacity 250ms cubic-bezier(0.16, 1, 0.3, 1)';
             modalCard.style.transform = 'translate3d(0, 0, 0) scale(1)';
@@ -1612,7 +2211,6 @@
             if (e.key === 'Escape') closeFleetModal();
         });
 
-        // Re-translate open modal if user switches language
         window.addEventListener('bmLanguageChanged', () => {
             if (activeFleetId) populateFleetModal(activeFleetId);
         });
@@ -1671,7 +2269,7 @@
                 '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;', "'": '&#39;'
             }[c]));
 
-            trackingResult.className = "mt-6 p-4 rounded-2xl max-w-lg mx-auto text-left border bg-emerald-50 border-emerald-200 text-emerald-800 text-xs space-y-1.5 shadow-sm";
+            trackingResult.className = "mt-6 p-4 rounded-2xl max-w-xl mx-auto text-left border bg-emerald-50 border-emerald-200 text-emerald-800 text-xs space-y-1.5 shadow-sm";
             trackingResult.innerHTML = `
                 <div class="flex items-center justify-between gap-2 mb-1">
                     <span class="font-bold">${bmGetTranslation('track_res_sj')} ${safeQuery}</span>
@@ -1702,7 +2300,6 @@
             clearTimeout(trackResetTimer);
             lastTrackedQuery = trackingInput.value.trim().toUpperCase();
 
-            // Morph: Idle -> Loading Circle -> Success Pill
             trackingBtn.dataset.state = 'loading';
             trackingBtn.disabled = true;
 
@@ -1745,11 +2342,9 @@
 
             const armadaLabel = rfqSelect.options[rfqSelect.selectedIndex]?.text || payload.armada;
 
-            // Morph: Full Pill -> 48px Spinner Circle
             submitBtn.dataset.state = 'loading';
             submitBtn.disabled = true;
 
-            // Kirim ke Google Apps Script (payload tetap standar agar kompatibel dengan sheet)
             if (!SCRIPT_URL.includes('GANTI_DENGAN_DEPLOYMENT_ID_ANDA')) {
                 fetch(SCRIPT_URL, {
                     method: 'POST',
@@ -1759,7 +2354,6 @@
                 }).catch(err => console.log('Log local sync:', err));
             }
 
-            // Susun template WhatsApp sesuai bahasa aktif
             const rawMessage = [
                 bmGetTranslation('wa_rfq_intro'),
                 `- *${bmGetTranslation('wa_rfq_name')}:* ${payload.name}`,
@@ -1771,7 +2365,6 @@
                 bmGetTranslation('wa_rfq_outro')
             ].join('\n');
 
-            // Morph: Spinner Circle -> Emerald Success Pill & Open WhatsApp
             setTimeout(() => {
                 submitBtn.dataset.state = 'success';
                 window.open(`https://wa.me/6281211345055?text=${encodeURIComponent(rawMessage)}`, '_blank');
